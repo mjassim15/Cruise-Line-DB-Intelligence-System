@@ -79,7 +79,7 @@ python3 run_method2.py  # http://127.0.0.1:8015
 python3 run_method3.py  # http://127.0.0.1:8014
 ```
 
-Tests: `python3 -m unittest discover -s tests` (some tests need the local database and Playwright).
+Tests: `pip install -r requirements-dev.txt`, then `python3 -m unittest discover -s tests` (some tests need the local database and Playwright).
 
 The setup scripts assume a Homebrew PostgreSQL path on macOS (`/opt/homebrew/opt/postgresql@17`). Change `PSQL_BIN` / `PG_BIN` if yours is elsewhere.
 
@@ -89,7 +89,7 @@ Done:
 
 - Synthetic cruise database with data checks
 - All three methods built, each with a local chat-style app
-- 10-question build check (Method 1: 9/10, Method 2: 10/10, Method 3: 10/10)
+- 10-question build check (Method 1: 9/10, Method 2: 10/10, Method 3: 10/10). Method 1 first scored 7/10; two of its answers were marked wrong by an answer key that asked for more than the question did, and the key was corrected before re-scoring. See [`method-1-final-build-run.md`](docs/benchmark/method-1-final-build-run.md).
 - Frozen 100-question benchmark with separate answer keys, run once per method
 
 Not done yet:

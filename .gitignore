@@ -5,13 +5,6 @@
 *.pem
 *.key
 
-# Unrelated personal/project context
-01_mcc_core_context.md
-02_response_style.md
-
-# Private meeting material
-docs/meetings/
-
 # Local databases and generated data
 *.db
 *.sqlite
