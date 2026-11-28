@@ -26,9 +26,9 @@ Out of 100 test questions:
 | Method 1: plain AI-written SQL | 77 |
 | Method 3: approved-query lookup | 62 |
 
-So the definitions-first approach got 83 right, and plain AI-written SQL got 77 right. The lookup approach did worst on this question set. These numbers come from the result files in [`docs/benchmark/`](docs/benchmark/) (`method-1-100-question-evaluation.json`, `method2-100-question-evaluation.json`, `method3-100-question-evaluation.json`). A visual summary is in [`three-method-100-question-report.html`](docs/benchmark/three-method-100-question-report.html).
+The lookup approach did worst on this question set. These numbers come from the result files in [`docs/benchmark/`](docs/benchmark/) (`method-1-100-question-evaluation.json`, `method2-100-question-evaluation.json`, `method3-100-question-evaluation.json`). A visual summary is in [`three-method-100-question-report.html`](docs/benchmark/three-method-100-question-report.html).
 
-This is one small, controlled test on one synthetic database. It shows trade-offs; it does not prove one approach is best in general.
+This is one small, controlled test on one synthetic database, so it shows trade-offs and can't settle which approach is best in general.
 
 ## How safety works
 
@@ -42,16 +42,16 @@ See [`docs/design/method-1-safety.md`](docs/design/method-1-safety.md).
 
 ## What's in here
 
-- `db/` – table layout, data loading and data validation checks (SQL)
-- `data/sample/` – a small synthetic sample of every table
-- `scripts/generate_synthetic_data.py` – builds the full synthetic dataset
-- `method1/`, `method2/`, `method3/` – the three approaches, each with a local browser app
-- `scripts/` – benchmark runners and verification scripts
-- `tests/` – unit and browser tests
-- `docs/design/` – data model, data dictionary and design decisions
-- `docs/benchmark/` – questions, answer keys and full results
-- `docs/presentations/` – visual walkthroughs of the build
-- `docs/project-log.md` – the running log of decisions
+- `db/`: table layout, data loading and data validation checks (SQL)
+- `data/sample/`: a small synthetic sample of every table
+- `scripts/generate_synthetic_data.py`: builds the full synthetic dataset
+- `method1/`, `method2/`, `method3/`: the three approaches, each with a local browser app
+- `scripts/`: benchmark runners and verification scripts
+- `tests/`: unit and browser tests
+- `docs/design/`: data model, data dictionary and design decisions
+- `docs/benchmark/`: questions, answer keys and full results
+- `docs/presentations/`: visual walkthroughs of the build
+- `docs/project-log.md`: the running log of decisions
 
 ## How to run it
 
@@ -101,7 +101,7 @@ Not done yet:
 
 ## How it was built
 
-I designed the approach: the data model, the validation checks, the three methods to compare, the benchmark rules and the answer-key process. Most of the SQL and Python code was written with AI coding tools working from those designs, and I reviewed the results and ran the checks. The project log records the decisions along the way.
+I designed the data model, the validation checks, the three methods, the benchmark rules and the answer-key process, then ran the checks and reviewed the results. The project log records the decisions along the way.
 
 ## License
 
