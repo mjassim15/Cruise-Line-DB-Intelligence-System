@@ -1,0 +1,33 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Unrelated personal/project context
+01_mcc_core_context.md
+02_response_style.md
+
+# Private meeting material
+docs/meetings/
+
+# Local databases and generated data
+*.db
+*.sqlite
+*.sqlite3
+data/local/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Operating-system and editor files
+.DS_Store
+.idea/
+.vscode/settings.json

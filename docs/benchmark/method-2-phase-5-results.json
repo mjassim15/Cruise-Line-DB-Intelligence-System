@@ -1,0 +1,57 @@
+{
+  "phase": "Method 2 Phase 5",
+  "checks": [
+    {
+      "name": "semantic route",
+      "passed": true
+    },
+    {
+      "name": "semantic avoids fallback model",
+      "passed": true
+    },
+    {
+      "name": "fallback route",
+      "passed": true
+    },
+    {
+      "name": "missing fallback client is explicit",
+      "passed": true
+    },
+    {
+      "name": "unverified candidate held",
+      "passed": true
+    },
+    {
+      "name": "verified candidate reviewable",
+      "passed": true
+    }
+  ],
+  "passed_count": 6,
+  "failed_count": 0,
+  "semantic": {
+    "route": "semantic_hit",
+    "status": "success",
+    "metric": "onboard_revenue",
+    "rows": [
+      [
+        "882560.16"
+      ]
+    ]
+  },
+  "fallback": {
+    "route": "method1_fallback",
+    "status": "success",
+    "audit_run_id": 1
+  },
+  "promotion": {
+    "held": {
+      "status": "held",
+      "reason": "Candidate has no independent verification."
+    },
+    "approved": {
+      "status": "ready_for_review",
+      "recipe": "onboard_revenue",
+      "review_note": "Reference query matched."
+    }
+  }
+}

@@ -1,0 +1,4549 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Method 1 — 100-question detailed report</title>
+    <style>body{font-family:system-ui,-apple-system,sans-serif;max-width:1100px;margin:40px auto;padding:0 18px;background:#fcfcfc;color:#202124}h1{margin-bottom:4px}.muted{color:#60656c}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}.metric,.run{background:#fff;border:1px solid #dfe3e8;border-radius:10px;padding:16px}.metric span{display:block;color:#60656c;font-size:13px}.metric b{font-size:22px}.run{margin:14px 0;border-left:5px solid #26804a}.run.fail{border-left-color:#b74235}header{display:flex;gap:12px;align-items:center;color:#60656c;font-size:13px}.id{font-weight:750;color:#202124}.status{margin-left:auto;font-weight:700;color:#26804a}.fail .status{color:#b74235}h2{font-size:17px;margin:12px 0}h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#60656c}p{white-space:pre-wrap;line-height:1.5}pre{white-space:pre-wrap;overflow:auto;background:#f5f6f7;padding:12px;border-radius:6px}dl{display:grid;grid-template-columns:220px 1fr;gap:7px}dt{font-weight:650}dd{margin:0}@media(max-width:700px){.metrics{grid-template-columns:repeat(2,1fr)}dl{grid-template-columns:1fr}}</style></head><body>
+    <h1>Method 1 — 100-question detailed report</h1><p class='muted'>Frozen Q001–Q100 evaluation · openai/gpt-oss-20b · one attempt per question · generated from the stored audit.</p><div class='metrics'><div class='metric'><span>Correct database results</span><b>77 / 100</b></div><div class='metric'><span>Total tokens</span><b>212,371</b></div><div class='metric'><span>Total estimated cost</span><b>$0.01382101</b></div><div class='metric'><span>Summed latency</span><b>1,042.3s</b></div></div><p class='muted'>Each entry shows the original question, the natural-language answer shown to the user, the actual database result, generated SQL, independent answer-key outcome, and all available usage/latency evidence.</p>
+        <article class='run pass'>
+          <header><span class='id'>Q001</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>What is total onboard revenue across all completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>The total onboard revenue across all completed voyages is **$882,560.16**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT SUM(cl.line_amount) AS total_onboard_revenue
+FROM charge_lines cl</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;total_onboard_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;882560.16&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,461 / $0.00005427</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>307 / $0.00001771</dd>
+                <dt>End-to-end latency</dt><dd>2,910 ms</dd>
+                <dt>Audit run ID</dt><dd>29</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q002</span><span class='status'>Incorrect / failed</span><span>success</span></header>
+          <h2>Show onboard revenue for each ship across all completed voyages.</h2>
+          <section><h3>Natural-language answer</h3><p>**Onboard revenue for each ship (across all completed voyages):**
+
+- **Aurora** – $287,975.70  
+- **Horizon** – $300,156.37  
+- **Solstice** – $294,428.09</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT s.ship_name, SUM(cl.line_amount) AS onboard_revenue
+FROM ships s
+JOIN voyages v ON v.ship_id = s.ship_id
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+GROUP BY s.ship_name
+ORDER BY s.ship_name</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;ship_name&quot;,
+    &quot;onboard_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Aurora&quot;,
+      &quot;287975.70&quot;
+    ],
+    [
+      &quot;Horizon&quot;,
+      &quot;300156.37&quot;
+    ],
+    [
+      &quot;Solstice&quot;,
+      &quot;294428.09&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,667 / $0.00008505</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>416 / $0.00002940</dd>
+                <dt>End-to-end latency</dt><dd>5,569 ms</dd>
+                <dt>Audit run ID</dt><dd>30</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q003</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Which ship generated the most onboard revenue, and how much?</h2>
+          <section><h3>Natural-language answer</h3><p>The ship that generated the most onboard revenue is **Horizon**, with a total revenue of **$300,156.37**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT s.ship_name, SUM(cl.line_amount) AS revenue
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+JOIN voyages v ON r.voyage_id = v.voyage_id
+JOIN ships s ON v.ship_id = s.ship_id
+GROUP BY s.ship_name
+ORDER BY revenue DESC
+LIMIT 1</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;ship_name&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Horizon&quot;,
+      &quot;300156.37&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,641 / $0.00008103</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>350 / $0.00002266</dd>
+                <dt>End-to-end latency</dt><dd>9,470 ms</dd>
+                <dt>Audit run ID</dt><dd>31</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q004</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Which ship generated the least onboard revenue, and how much?</h2>
+          <section><h3>Natural-language answer</h3><p>The ship that generated the lowest onboard revenue is **Aurora**, with a total revenue of **$287,975.70**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT ships.ship_name, SUM(charge_lines.line_amount) AS total_revenue
+FROM ships
+JOIN voyages ON voyages.ship_id = ships.ship_id
+JOIN reservations ON reservations.voyage_id = voyages.voyage_id
+JOIN charge_lines ON charge_lines.reservation_id = reservations.reservation_id
+GROUP BY ships.ship_id, ships.ship_name
+ORDER BY total_revenue ASC
+LIMIT 1</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;ship_name&quot;,
+    &quot;total_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Aurora&quot;,
+      &quot;287975.70&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,701 / $0.00008987</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>358 / $0.00003154</dd>
+                <dt>End-to-end latency</dt><dd>30,525 ms</dd>
+                <dt>Audit run ID</dt><dd>32</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q005</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much onboard revenue did Aurora generate across all completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>Aurora generated a total onboard revenue of **$287,975.70** across all completed voyages.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT SUM(cl.line_amount) AS total_revenue
+FROM ships s
+JOIN voyages v ON v.ship_id = s.ship_id
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+WHERE s.ship_name = &#x27;Aurora&#x27;</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;total_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;287975.70&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,496 / $0.00005912</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>298 / $0.00002186</dd>
+                <dt>End-to-end latency</dt><dd>17,819 ms</dd>
+                <dt>Audit run ID</dt><dd>33</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q006</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much onboard revenue did Horizon generate across all completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>Horizon generated a total onboard revenue of **$300,156.37** across all completed voyages.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT SUM(cl.line_amount) AS total_revenue
+FROM ships s
+JOIN voyages v ON v.ship_id = s.ship_id
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+WHERE s.ship_name = &#x27;Horizon&#x27;
+  AND v.status = &#x27;completed&#x27;
+  AND r.reservation_status = &#x27;completed&#x27;</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;total_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;300156.37&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,552 / $0.00006752</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>300 / $0.00002708</dd>
+                <dt>End-to-end latency</dt><dd>3,270 ms</dd>
+                <dt>Audit run ID</dt><dd>34</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q007</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much onboard revenue did Solstice generate across all completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>Solstice generated **$294,428.09** in onboard revenue across all completed voyages.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT SUM(cl.line_amount) AS onboard_revenue
+FROM ships s
+JOIN voyages v ON v.ship_id = s.ship_id
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+WHERE s.ship_name = &#x27;Solstice&#x27;</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;onboard_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;294428.09&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,656 / $0.00008300</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>349 / $0.00002295</dd>
+                <dt>End-to-end latency</dt><dd>6,030 ms</dd>
+                <dt>Audit run ID</dt><dd>35</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q008</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Rank all ships by onboard revenue across all completed voyages, highest first.</h2>
+          <section><h3>Natural-language answer</h3><p>**Onboard revenue ranking (highest first)**  
+
+1. **Horizon** – $300,156.37  
+2. **Solstice** – $294,428.09  
+3. **Aurora** – $287,975.70  
+
+These figures represent the total revenue generated on all completed voyages for each ship.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT
+    s.ship_name,
+    SUM(cl.line_amount) AS revenue
+FROM ships s
+JOIN voyages v ON v.ship_id = s.ship_id
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+GROUP BY s.ship_name
+ORDER BY revenue DESC</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;ship_name&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Horizon&quot;,
+      &quot;300156.37&quot;
+    ],
+    [
+      &quot;Solstice&quot;,
+      &quot;294428.09&quot;
+    ],
+    [
+      &quot;Aurora&quot;,
+      &quot;287975.70&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,684 / $0.00008708</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>439 / $0.00004318</dd>
+                <dt>End-to-end latency</dt><dd>7,284 ms</dd>
+                <dt>Audit run ID</dt><dd>36</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q009</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Show total onboard revenue for Aurora, Horizon, and Solstice in alphabetical ship order.</h2>
+          <section><h3>Natural-language answer</h3><p>The onboard revenue totals for the three ships are:
+
+- **Aurora** – $287,975.70  
+- **Horizon** – $300,156.37  
+- **Solstice** – $294,428.09  
+
+These figures are listed in alphabetical order by ship name.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT s.ship_name, SUM(cl.line_amount) AS total_revenue
+FROM ships s
+JOIN voyages v ON v.ship_id = s.ship_id
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+GROUP BY s.ship_name
+ORDER BY s.ship_name</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;ship_name&quot;,
+    &quot;total_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Aurora&quot;,
+      &quot;287975.70&quot;
+    ],
+    [
+      &quot;Horizon&quot;,
+      &quot;300156.37&quot;
+    ],
+    [
+      &quot;Solstice&quot;,
+      &quot;294428.09&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,616 / $0.00007652</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>383 / $0.00002645</dd>
+                <dt>End-to-end latency</dt><dd>5,209 ms</dd>
+                <dt>Audit run ID</dt><dd>37</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q010</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Which two ships generated the most onboard revenue across all completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>The two ships that generated the highest onboard revenue across all completed voyages are:
+
+- **Horizon** – $300,156.37  
+- **Solstice** – $294,428.09</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT s.ship_name, SUM(cl.line_amount) AS total_revenue
+FROM ships s
+JOIN voyages v ON v.ship_id = s.ship_id
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+GROUP BY s.ship_name
+ORDER BY total_revenue DESC
+LIMIT 2</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;ship_name&quot;,
+    &quot;total_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Horizon&quot;,
+      &quot;300156.37&quot;
+    ],
+    [
+      &quot;Solstice&quot;,
+      &quot;294428.09&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,559 / $0.00006845</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>342 / $0.00002712</dd>
+                <dt>End-to-end latency</dt><dd>23,830 ms</dd>
+                <dt>Audit run ID</dt><dd>38</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q011</span><span class='status'>Incorrect / failed</span><span>success</span></header>
+          <h2>Which ship ranked second in onboard revenue across all completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>The ship that ranked second in onboard revenue across all completed voyages is **Solstice**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT ship_name
+FROM (
+  SELECT s.ship_name,
+         SUM(cl.line_amount) AS revenue,
+         RANK() OVER (ORDER BY SUM(cl.line_amount) DESC) AS rnk
+  FROM ships s
+  JOIN voyages v ON v.ship_id = s.ship_id
+  JOIN reservations r ON r.voyage_id = v.voyage_id
+  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+  GROUP BY s.ship_id, s.ship_name
+) t
+WHERE rnk = 2</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;ship_name&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Solstice&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,782 / $0.00010202</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>275 / $0.00001529</dd>
+                <dt>End-to-end latency</dt><dd>7,239 ms</dd>
+                <dt>Audit run ID</dt><dd>39</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q012</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Give the highest-revenue ship and the next-highest-revenue ship, with both totals.</h2>
+          <section><h3>Natural-language answer</h3><p>The highest‑revenue ship is **Horizon**, with a total revenue of **$300,156.37**.  
+The next highest‑revenue ship is **Solstice**, with a total revenue of **$294,428.09**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT s.ship_name, SUM(cl.line_amount) AS total_revenue
+FROM ships s
+JOIN voyages v ON v.ship_id = s.ship_id
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+GROUP BY s.ship_id, s.ship_name
+ORDER BY total_revenue DESC
+LIMIT 2</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;ship_name&quot;,
+    &quot;total_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Horizon&quot;,
+      &quot;300156.37&quot;
+    ],
+    [
+      &quot;Solstice&quot;,
+      &quot;294428.09&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,646 / $0.00008078</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>402 / $0.00006618</dd>
+                <dt>End-to-end latency</dt><dd>6,461 ms</dd>
+                <dt>Audit run ID</dt><dd>40</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q013</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Show total onboard revenue for each ship, highest first.</h2>
+          <section><h3>Natural-language answer</h3><p>The onboard revenue by ship, ranked from highest to lowest, is:
+
+- **Horizon** – $300,156.37  
+- **Solstice** – $294,428.09  
+- **Aurora** – $287,975.70  
+
+These figures represent the total revenue generated from onboard services for each ship.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT s.ship_name, SUM(cl.line_amount) AS total_revenue
+FROM ships s
+JOIN voyages v ON v.ship_id = s.ship_id
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+GROUP BY s.ship_id, s.ship_name
+ORDER BY total_revenue DESC</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;ship_name&quot;,
+    &quot;total_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Horizon&quot;,
+      &quot;300156.37&quot;
+    ],
+    [
+      &quot;Solstice&quot;,
+      &quot;294428.09&quot;
+    ],
+    [
+      &quot;Aurora&quot;,
+      &quot;287975.70&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,605 / $0.00007559</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>412 / $0.00006645</dd>
+                <dt>End-to-end latency</dt><dd>4,518 ms</dd>
+                <dt>Audit run ID</dt><dd>41</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q014</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Show each ship&#x27;s total onboard revenue and rank it from highest to lowest.</h2>
+          <section><h3>Natural-language answer</h3><p>The table shows the top three ships by total onboard revenue:
+
+1. **Horizon** – $300,156.37 (rank 1)  
+2. **Solstice** – $294,428.09 (rank 2)  
+3. **Aurora** – $287,975.70 (rank 3)  
+
+These figures represent each ship’s cumulative revenue from onboard activities, ordered from highest to lowest.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT
+    s.ship_name,
+    SUM(cl.line_amount) AS total_revenue,
+    RANK() OVER (ORDER BY SUM(cl.line_amount) DESC) AS revenue_rank
+FROM ships s
+JOIN voyages v ON v.ship_id = s.ship_id
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+GROUP BY s.ship_id, s.ship_name
+ORDER BY total_revenue DESC</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;ship_name&quot;,
+    &quot;total_revenue&quot;,
+    &quot;revenue_rank&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Horizon&quot;,
+      &quot;300156.37&quot;,
+      &quot;1&quot;
+    ],
+    [
+      &quot;Solstice&quot;,
+      &quot;294428.09&quot;,
+      &quot;2&quot;
+    ],
+    [
+      &quot;Aurora&quot;,
+      &quot;287975.70&quot;,
+      &quot;3&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,637 / $0.00007991</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>446 / $0.00003170</dd>
+                <dt>End-to-end latency</dt><dd>7,130 ms</dd>
+                <dt>Audit run ID</dt><dd>42</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q015</span><span class='status'>Incorrect / failed</span><span>success</span></header>
+          <h2>Between Aurora and Horizon, which ship generated more onboard revenue, and by how much?</h2>
+          <section><h3>Natural-language answer</h3><p>Horizon generated more onboard revenue than Aurora, with a difference of **$12,180.67**. Horizon’s onboard revenue was **$300,156.37**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH ship_rev AS (
+  SELECT s.ship_name, SUM(cl.line_amount) AS revenue
+  FROM ships s
+  JOIN voyages v ON v.ship_id = s.ship_id
+  JOIN reservations r ON r.voyage_id = v.voyage_id
+  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+  WHERE s.ship_code IN (&#x27;AUR&#x27;, &#x27;HOR&#x27;)
+  GROUP BY s.ship_name
+)
+SELECT sr.ship_name,
+       sr.revenue,
+       sr.revenue - (SELECT revenue FROM ship_rev WHERE ship_name &lt;&gt; sr.ship_name) AS difference
+FROM ship_rev sr
+ORDER BY sr.revenue DESC
+LIMIT 1</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;ship_name&quot;,
+    &quot;revenue&quot;,
+    &quot;difference&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Horizon&quot;,
+      &quot;300156.37&quot;,
+      &quot;12180.67&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,996 / $0.00013352</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>511 / $0.00004513</dd>
+                <dt>End-to-end latency</dt><dd>11,378 ms</dd>
+                <dt>Audit run ID</dt><dd>43</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q016</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Give the voyage code, ship name, and total revenue for the voyage with the highest revenue.</h2>
+          <section><h3>Natural-language answer</h3><p>The voyage with the highest revenue is:
+
+- **Voyage code:** VY-20250217-2  
+- **Ship name:** Horizon  
+- **Total revenue:** $76,855.57</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH voyage_revenue AS (
+  SELECT v.voyage_id,
+         v.voyage_code,
+         s.ship_name,
+         SUM(cl.line_amount) AS total_revenue
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  JOIN reservations r ON r.voyage_id = v.voyage_id
+  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+  GROUP BY v.voyage_id, v.voyage_code, s.ship_name
+)
+SELECT voyage_code,
+       ship_name,
+       total_revenue
+FROM voyage_revenue
+ORDER BY total_revenue DESC, voyage_id DESC
+LIMIT 1</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;voyage_code&quot;,
+    &quot;ship_name&quot;,
+    &quot;total_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;VY-20250217-2&quot;,
+      &quot;Horizon&quot;,
+      &quot;76855.57&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,928 / $0.00012308</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>321 / $0.00001810</dd>
+                <dt>End-to-end latency</dt><dd>7,915 ms</dd>
+                <dt>Audit run ID</dt><dd>44</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q017</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much onboard revenue did Aurora generate on its most recent completed voyage?</h2>
+          <section><h3>Natural-language answer</h3><p>The most recent completed voyage of Aurora generated **$74,687.30** in onboard revenue.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH recent_voyage AS (
+  SELECT v.voyage_id
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Aurora&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 1
+)
+SELECT SUM(cl.line_amount) AS onboard_revenue
+FROM recent_voyage rv
+JOIN reservations r ON r.voyage_id = rv.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;onboard_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;74687.30&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,313 / $0.00018143</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>306 / $0.00002071</dd>
+                <dt>End-to-end latency</dt><dd>11,427 ms</dd>
+                <dt>Audit run ID</dt><dd>45</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q018</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much onboard revenue did Horizon generate on its most recent completed voyage?</h2>
+          <section><h3>Natural-language answer</h3><p>Horizon generated **$73,460.80** in onboard revenue on its most recent completed voyage.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH recent_voyage AS (
+  SELECT v.voyage_id
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Horizon&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 1
+)
+SELECT SUM(cl.line_amount) AS onboard_revenue
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+JOIN recent_voyage rv ON r.voyage_id = rv.voyage_id</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;onboard_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;73460.80&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,697 / $0.00008903</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>308 / $0.00001796</dd>
+                <dt>End-to-end latency</dt><dd>6,236 ms</dd>
+                <dt>Audit run ID</dt><dd>46</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q019</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much onboard revenue did Solstice generate on its most recent completed voyage?</h2>
+          <section><h3>Natural-language answer</h3><p>Solstice generated **$73,506.77** in onboard revenue on its most recent completed voyage.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH recent_voyage AS (
+  SELECT v.voyage_id
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Solstice&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 1
+)
+SELECT SUM(cl.line_amount) AS revenue
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+JOIN recent_voyage rv ON r.voyage_id = rv.voyage_id</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;73506.77&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,760 / $0.00024112</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>317 / $0.00002500</dd>
+                <dt>End-to-end latency</dt><dd>18,164 ms</dd>
+                <dt>Audit run ID</dt><dd>47</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q020</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much onboard revenue did Aurora generate across its last two completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>Aurora generated a total onboard revenue of **$145,414.05** across its last two completed voyages.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+    SELECT voyage_id
+    FROM voyages
+    WHERE ship_id = (SELECT ship_id FROM ships WHERE ship_name = &#x27;Aurora&#x27;)
+    ORDER BY end_date DESC, voyage_id DESC
+    LIMIT 2
+)
+SELECT SUM(cl.line_amount) AS total_revenue
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+JOIN last_voyages lv ON r.voyage_id = lv.voyage_id</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;total_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;145414.05&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,809 / $0.00011455</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>309 / $0.00003603</dd>
+                <dt>End-to-end latency</dt><dd>6,395 ms</dd>
+                <dt>Audit run ID</dt><dd>48</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q021</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much onboard revenue did Horizon generate across its last two completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>Horizon generated a total onboard revenue of **$149,342.00** across its last two completed voyages.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_two AS (
+  SELECT v.voyage_id
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Horizon&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 2
+)
+SELECT SUM(cl.line_amount) AS total_revenue
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+JOIN voyages v ON r.voyage_id = v.voyage_id
+WHERE v.voyage_id IN (SELECT voyage_id FROM last_two)</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;total_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;149342.00&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,919 / $0.00012995</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>309 / $0.00002116</dd>
+                <dt>End-to-end latency</dt><dd>7,597 ms</dd>
+                <dt>Audit run ID</dt><dd>49</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q022</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much onboard revenue did Solstice generate across its last two completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>The onboard revenue generated by Solstice across its last two completed voyages was **$148,630.23**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+  SELECT v.voyage_id
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Solstice&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 2
+)
+SELECT SUM(cl.line_amount) AS total_revenue
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+WHERE r.voyage_id IN (SELECT voyage_id FROM last_voyages)</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;total_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;148630.23&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,845 / $0.00011948</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>311 / $0.00002135</dd>
+                <dt>End-to-end latency</dt><dd>12,355 ms</dd>
+                <dt>Audit run ID</dt><dd>50</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q023</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much onboard revenue did Aurora generate across its last three completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>Aurora generated a total onboard revenue of **$215,399.57** across its last three completed voyages.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+  SELECT v.voyage_id
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Aurora&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 3
+)
+SELECT SUM(cl.line_amount) AS total_revenue
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+JOIN last_voyages lv ON r.voyage_id = lv.voyage_id</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;total_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;215399.57&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,746 / $0.00009638</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>296 / $0.00001768</dd>
+                <dt>End-to-end latency</dt><dd>6,129 ms</dd>
+                <dt>Audit run ID</dt><dd>51</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q024</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much onboard revenue did Horizon generate across its last three completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>Horizon generated a total onboard revenue of **$223,300.80** across its last three completed voyages.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+  SELECT v.voyage_id
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Horizon&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 3
+)
+SELECT SUM(cl.line_amount) AS total_revenue
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+JOIN voyages v ON r.voyage_id = v.voyage_id
+WHERE v.voyage_id IN (SELECT voyage_id FROM last_voyages)</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;total_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;223300.80&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,099 / $0.00014933</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>309 / $0.00004117</dd>
+                <dt>End-to-end latency</dt><dd>9,005 ms</dd>
+                <dt>Audit run ID</dt><dd>52</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q025</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much onboard revenue did Solstice generate across its last three completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>The onboard revenue generated by Solstice across its last three completed voyages was **$220,953.09**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+  SELECT v.voyage_id
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Solstice&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 3
+)
+SELECT SUM(cl.line_amount) AS total_revenue
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+WHERE r.voyage_id IN (SELECT voyage_id FROM last_voyages)</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;total_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;220953.09&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,813 / $0.00010631</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>298 / $0.00001785</dd>
+                <dt>End-to-end latency</dt><dd>8,069 ms</dd>
+                <dt>Audit run ID</dt><dd>53</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q026</span><span class='status'>Incorrect / failed</span><span>success</span></header>
+          <h2>Show onboard revenue by voyage for Aurora&#x27;s last three completed voyages in chronological order.</h2>
+          <section><h3>Natural-language answer</h3><p>The last three completed voyages for Aurora, listed from earliest to latest, generated the following onboard revenues:
+
+| Voyage code | Onboard revenue |
+|-------------|-----------------|
+| VY‑20250519‑1 | $69,985.52 |
+| VY‑20251006‑1 | $70,726.75 |
+| VY‑20260302‑1 | $74,687.30 |</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+  SELECT v.voyage_id, v.voyage_code, v.start_date
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Aurora&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 3
+),
+revenue_by_voyage AS (
+  SELECT lv.voyage_id, lv.voyage_code, lv.start_date,
+         SUM(cl.line_amount) AS revenue
+  FROM last_voyages lv
+  JOIN reservations r ON r.voyage_id = lv.voyage_id
+  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+  GROUP BY lv.voyage_id, lv.voyage_code, lv.start_date
+)
+SELECT voyage_code, revenue
+FROM revenue_by_voyage
+ORDER BY start_date ASC</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;voyage_code&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;VY-20250519-1&quot;,
+      &quot;69985.52&quot;
+    ],
+    [
+      &quot;VY-20251006-1&quot;,
+      &quot;70726.75&quot;
+    ],
+    [
+      &quot;VY-20260302-1&quot;,
+      &quot;74687.30&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,130 / $0.00015390</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>559 / $0.00004885</dd>
+                <dt>End-to-end latency</dt><dd>22,917 ms</dd>
+                <dt>Audit run ID</dt><dd>54</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q027</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Show onboard revenue by voyage for Horizon&#x27;s last three completed voyages in chronological order.</h2>
+          <section><h3>Natural-language answer</h3><p>**Onboard revenue for Horizon’s last three completed voyages (chronological order)**  
+
+| Voyage code | Start date | Revenue |
+|-------------|------------|---------|
+| VY‑20250707‑2 | 2025‑07‑07 | $73,958.80 |
+| VY‑20251124‑2 | 2025‑11‑24 | $75,881.20 |
+| VY‑20260420‑2 | 2026‑04‑20 | $73,460.80 |
+
+These are the most recent completed voyages, listed from earliest to latest.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+  SELECT v.voyage_id, v.voyage_code, v.start_date
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Horizon&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 3
+)
+SELECT lv.voyage_code,
+       lv.start_date,
+       SUM(cl.line_amount) AS revenue
+FROM last_voyages lv
+JOIN reservations r ON r.voyage_id = lv.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+GROUP BY lv.voyage_id, lv.voyage_code, lv.start_date
+ORDER BY lv.start_date ASC</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;voyage_code&quot;,
+    &quot;start_date&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;VY-20250707-2&quot;,
+      &quot;2025-07-07&quot;,
+      &quot;73958.80&quot;
+    ],
+    [
+      &quot;VY-20251124-2&quot;,
+      &quot;2025-11-24&quot;,
+      &quot;75881.20&quot;
+    ],
+    [
+      &quot;VY-20260420-2&quot;,
+      &quot;2026-04-20&quot;,
+      &quot;73460.80&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,913 / $0.00012135</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>650 / $0.00005450</dd>
+                <dt>End-to-end latency</dt><dd>9,640 ms</dd>
+                <dt>Audit run ID</dt><dd>55</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q028</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Show onboard revenue by voyage for Solstice&#x27;s last three completed voyages in chronological order.</h2>
+          <section><h3>Natural-language answer</h3><p>**Onboard revenue for Solstice’s last three completed voyages (chronological order)**  
+
+| Voyage | Start date | End date | Onboard revenue |
+|--------|------------|----------|-----------------|
+| VY‑20250825‑3 | 2025‑08‑25 | 2025‑09‑01 | $72,322.86 |
+| VY‑20260112‑3 | 2026‑01‑12 | 2026‑01‑19 | $75,123.46 |
+| VY‑20260601‑3 | 2026‑06‑01 | 2026‑06‑08 | $73,506.77 |
+
+These are the most recent completed voyages, listed from earliest to latest.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+  SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Solstice&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 3
+)
+SELECT lv.voyage_code,
+       lv.start_date,
+       lv.end_date,
+       COALESCE(SUM(cl.line_amount), 0) AS onboard_revenue
+FROM last_voyages lv
+LEFT JOIN reservations r ON r.voyage_id = lv.voyage_id
+LEFT JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+GROUP BY lv.voyage_id, lv.voyage_code, lv.start_date, lv.end_date
+ORDER BY lv.start_date ASC</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;voyage_code&quot;,
+    &quot;start_date&quot;,
+    &quot;end_date&quot;,
+    &quot;onboard_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;VY-20250825-3&quot;,
+      &quot;2025-08-25&quot;,
+      &quot;2025-09-01&quot;,
+      &quot;72322.86&quot;
+    ],
+    [
+      &quot;VY-20260112-3&quot;,
+      &quot;2026-01-12&quot;,
+      &quot;2026-01-19&quot;,
+      &quot;75123.46&quot;
+    ],
+    [
+      &quot;VY-20260601-3&quot;,
+      &quot;2026-06-01&quot;,
+      &quot;2026-06-08&quot;,
+      &quot;73506.77&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,017 / $0.00013683</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>622 / $0.00004776</dd>
+                <dt>End-to-end latency</dt><dd>9,521 ms</dd>
+                <dt>Audit run ID</dt><dd>56</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q029</span><span class='status'>Incorrect / failed</span><span>success</span></header>
+          <h2>Which of Aurora&#x27;s last three completed voyages generated the most onboard revenue?</h2>
+          <section><h3>Natural-language answer</h3><p>The most revenue‑generating voyage among Aurora’s last three completed trips was **Voyage VY‑20260302‑1**, which earned **$74,687.30** in onboard revenue.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_three AS (
+    SELECT v.voyage_id, v.voyage_code, v.ship_id, v.end_date
+    FROM voyages v
+    JOIN ships s ON v.ship_id = s.ship_id
+    WHERE s.ship_name = &#x27;Aurora&#x27;
+    ORDER BY v.end_date DESC, v.voyage_id DESC
+    LIMIT 3
+)
+SELECT s.ship_name,
+       v.voyage_code,
+       SUM(cl.line_amount) AS revenue
+FROM last_three v
+JOIN ships s ON v.ship_id = s.ship_id
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+GROUP BY s.ship_name, v.voyage_code
+ORDER BY revenue DESC
+LIMIT 1</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;ship_name&quot;,
+    &quot;voyage_code&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Aurora&quot;,
+      &quot;VY-20260302-1&quot;,
+      &quot;74687.30&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,987 / $0.00013269</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>392 / $0.00002692</dd>
+                <dt>End-to-end latency</dt><dd>8,815 ms</dd>
+                <dt>Audit run ID</dt><dd>57</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q030</span><span class='status'>Incorrect / failed</span><span>success</span></header>
+          <h2>Which of Horizon&#x27;s last three completed voyages generated the most onboard revenue?</h2>
+          <section><h3>Natural-language answer</h3><p>The most lucrative of Horizon’s last three completed voyages was **VY‑20251124‑2**, which generated **$75,881.20** in onboard revenue.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+  SELECT v.voyage_id, v.voyage_code
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_code = &#x27;HOR&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 3
+),
+voyage_revenue AS (
+  SELECT lv.voyage_id, lv.voyage_code,
+         SUM(cl.line_amount) AS revenue
+  FROM last_voyages lv
+  JOIN reservations r ON r.voyage_id = lv.voyage_id
+  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+  GROUP BY lv.voyage_id, lv.voyage_code
+)
+SELECT voyage_code, revenue
+FROM voyage_revenue
+ORDER BY revenue DESC
+LIMIT 1</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;voyage_code&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;VY-20251124-2&quot;,
+      &quot;75881.20&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,857 / $0.00011319</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>385 / $0.00003855</dd>
+                <dt>End-to-end latency</dt><dd>6,371 ms</dd>
+                <dt>Audit run ID</dt><dd>58</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q031</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Which of Solstice&#x27;s last three completed voyages generated the most onboard revenue?</h2>
+          <section><h3>Natural-language answer</h3><p>The most lucrative of Solstice’s last three completed voyages was **voyage VY‑20260112‑3**.  
+- **Dates:** 12 January 2026 – 19 January 2026  
+- **Onboard revenue:** **$75,123.46**  
+
+No other completed voyages from the last three were returned, so this voyage leads the group in revenue.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+  SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Solstice&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 3
+),
+voyage_revenue AS (
+  SELECT lv.voyage_id, lv.voyage_code, lv.start_date, lv.end_date,
+         SUM(cl.line_amount) AS revenue
+  FROM last_voyages lv
+  JOIN reservations r ON r.voyage_id = lv.voyage_id
+  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+  GROUP BY lv.voyage_id, lv.voyage_code, lv.start_date, lv.end_date
+)
+SELECT voyage_code, start_date, end_date, revenue
+FROM voyage_revenue
+ORDER BY revenue DESC
+LIMIT 1</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;voyage_code&quot;,
+    &quot;start_date&quot;,
+    &quot;end_date&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;VY-20260112-3&quot;,
+      &quot;2026-01-12&quot;,
+      &quot;2026-01-19&quot;,
+      &quot;75123.46&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,024 / $0.00013812</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>516 / $0.00005620</dd>
+                <dt>End-to-end latency</dt><dd>9,174 ms</dd>
+                <dt>Audit run ID</dt><dd>59</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q032</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Show onboard revenue by voyage for Aurora&#x27;s last four completed voyages in chronological order.</h2>
+          <section><h3>Natural-language answer</h3><p>**Onboard revenue for Aurora’s last four completed voyages (chronological order)**  
+
+| Voyage | Start date | End date | Revenue (USD) |
+|--------|------------|----------|---------------|
+| VY‑20250106‑1 | 2025‑01‑06 | 2025‑01‑13 | 72,576.13 |
+| VY‑20250519‑1 | 2025‑05‑19 | 2025‑05‑26 | 69,985.52 |
+| VY‑20251006‑1 | 2025‑10‑06 | 2025‑10‑13 | 70,726.75 |
+| VY‑20260302‑1 | 2026‑03‑02 | 2026‑03‑09 | 74,687.30 |
+
+These are the most recent four voyages completed by the ship *Aurora*, listed from earliest to latest, with the onboard revenue earned on each voyage.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+  SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Aurora&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 4
+)
+SELECT s.ship_name,
+       lv.voyage_code,
+       lv.start_date,
+       lv.end_date,
+       COALESCE(SUM(cl.line_amount), 0) AS revenue
+FROM last_voyages lv
+JOIN voyages v ON lv.voyage_id = v.voyage_id
+JOIN ships s ON v.ship_id = s.ship_id
+LEFT JOIN reservations r ON r.voyage_id = v.voyage_id
+LEFT JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+GROUP BY s.ship_name, lv.voyage_code, lv.start_date, lv.end_date
+ORDER BY lv.start_date ASC</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;ship_name&quot;,
+    &quot;voyage_code&quot;,
+    &quot;start_date&quot;,
+    &quot;end_date&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Aurora&quot;,
+      &quot;VY-20250106-1&quot;,
+      &quot;2025-01-06&quot;,
+      &quot;2025-01-13&quot;,
+      &quot;72576.13&quot;
+    ],
+    [
+      &quot;Aurora&quot;,
+      &quot;VY-20250519-1&quot;,
+      &quot;2025-05-19&quot;,
+      &quot;2025-05-26&quot;,
+      &quot;69985.52&quot;
+    ],
+    [
+      &quot;Aurora&quot;,
+      &quot;VY-20251006-1&quot;,
+      &quot;2025-10-06&quot;,
+      &quot;2025-10-13&quot;,
+      &quot;70726.75&quot;
+    ],
+    [
+      &quot;Aurora&quot;,
+      &quot;VY-20260302-1&quot;,
+      &quot;2026-03-02&quot;,
+      &quot;2026-03-09&quot;,
+      &quot;74687.30&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,039 / $0.00014009</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>645 / $0.00004585</dd>
+                <dt>End-to-end latency</dt><dd>9,394 ms</dd>
+                <dt>Audit run ID</dt><dd>60</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q033</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Show onboard revenue by voyage for Horizon&#x27;s last four completed voyages in chronological order.</h2>
+          <section><h3>Natural-language answer</h3><p>**Onboard revenue for Horizon’s last four completed voyages (chronological order)**  
+
+| Voyage | Start date | End date | Onboard revenue |
+|--------|------------|----------|-----------------|
+| VY‑20250217‑2 | 2025‑02‑17 | 2025‑02‑24 | $76,855.57 |
+| VY‑20250707‑2 | 2025‑07‑07 | 2025‑07‑14 | $73,958.80 |
+| VY‑20251124‑2 | 2025‑11‑24 | 2025‑12‑01 | $75,881.20 |
+| VY‑20260420‑2 | 2026‑04‑20 | 2026‑04‑27 | $73,460.80 |
+
+These</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+  SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_code = &#x27;HOR&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 4
+),
+revenue_by_voyage AS (
+  SELECT lv.voyage_id, lv.voyage_code, lv.start_date, lv.end_date,
+         COALESCE(SUM(cl.line_amount), 0) AS onboard_revenue
+  FROM last_voyages lv
+  LEFT JOIN reservations r ON r.voyage_id = lv.voyage_id
+  LEFT JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+  GROUP BY lv.voyage_id, lv.voyage_code, lv.start_date, lv.end_date
+)
+SELECT voyage_code, start_date, end_date, onboard_revenue
+FROM revenue_by_voyage
+ORDER BY start_date ASC</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;voyage_code&quot;,
+    &quot;start_date&quot;,
+    &quot;end_date&quot;,
+    &quot;onboard_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;VY-20250217-2&quot;,
+      &quot;2025-02-17&quot;,
+      &quot;2025-02-24&quot;,
+      &quot;76855.57&quot;
+    ],
+    [
+      &quot;VY-20250707-2&quot;,
+      &quot;2025-07-07&quot;,
+      &quot;2025-07-14&quot;,
+      &quot;73958.80&quot;
+    ],
+    [
+      &quot;VY-20251124-2&quot;,
+      &quot;2025-11-24&quot;,
+      &quot;2025-12-01&quot;,
+      &quot;75881.20&quot;
+    ],
+    [
+      &quot;VY-20260420-2&quot;,
+      &quot;2026-04-20&quot;,
+      &quot;2026-04-27&quot;,
+      &quot;73460.80&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,000 / $0.00013424</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>754 / $0.00006662</dd>
+                <dt>End-to-end latency</dt><dd>9,815 ms</dd>
+                <dt>Audit run ID</dt><dd>61</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q034</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Show onboard revenue by voyage for Solstice&#x27;s last four completed voyages in chronological order.</h2>
+          <section><h3>Natural-language answer</h3><p>**Onboard revenue for Solstice’s last four completed voyages (chronological order)**  
+
+| Voyage | Start date | End date | Revenue (USD) |
+|--------|------------|----------|---------------|
+| VY‑20250407‑3 | 2025‑04‑07 | 2025‑04‑14 | 73,475.00 |
+| VY‑20250825‑3 | 2025‑08‑25 | 2025‑09‑01 | 72,322.86 |
+| VY‑20260112‑3 | 2026‑01‑12 | 2026‑01‑19 | 75,123.46 |
+| VY‑20260601‑3 | 2026‑06‑01 | 2026‑06‑08 | 73,506.77 |
+
+These are the revenue figures for each of Solstice’s most recent four voyages, listed from earliest to latest.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+  SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Solstice&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 4
+)
+SELECT lv.voyage_code,
+       lv.start_date,
+       lv.end_date,
+       SUM(cl.line_amount) AS revenue
+FROM last_voyages lv
+JOIN reservations r ON r.voyage_id = lv.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+GROUP BY lv.voyage_id, lv.voyage_code, lv.start_date, lv.end_date
+ORDER BY lv.start_date ASC</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;voyage_code&quot;,
+    &quot;start_date&quot;,
+    &quot;end_date&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;VY-20250407-3&quot;,
+      &quot;2025-04-07&quot;,
+      &quot;2025-04-14&quot;,
+      &quot;73475.00&quot;
+    ],
+    [
+      &quot;VY-20250825-3&quot;,
+      &quot;2025-08-25&quot;,
+      &quot;2025-09-01&quot;,
+      &quot;72322.86&quot;
+    ],
+    [
+      &quot;VY-20260112-3&quot;,
+      &quot;2026-01-12&quot;,
+      &quot;2026-01-19&quot;,
+      &quot;75123.46&quot;
+    ],
+    [
+      &quot;VY-20260601-3&quot;,
+      &quot;2026-06-01&quot;,
+      &quot;2026-06-08&quot;,
+      &quot;73506.77&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,191 / $0.00016277</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>602 / $0.00004216</dd>
+                <dt>End-to-end latency</dt><dd>10,870 ms</dd>
+                <dt>Audit run ID</dt><dd>62</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q035</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much onboard revenue did Aurora generate on voyage VY-20260302-1?</h2>
+          <section><h3>Natural-language answer</h3><p>Onboard revenue for Aurora on voyage VY-20260302-1 was **$74,687.30**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT SUM(cl.line_amount) AS onboard_revenue
+FROM voyages v
+JOIN ships s ON v.ship_id = s.ship_id
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+WHERE s.ship_name = &#x27;Aurora&#x27;
+  AND v.voyage_code = &#x27;VY-20260302-1&#x27;</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;onboard_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;74687.30&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,848 / $0.00011120</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>324 / $0.00002297</dd>
+                <dt>End-to-end latency</dt><dd>7,362 ms</dd>
+                <dt>Audit run ID</dt><dd>63</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q036</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much onboard revenue did Horizon generate on voyage VY-20260420-2?</h2>
+          <section><h3>Natural-language answer</h3><p>Horizon generated **$73,460.80** in onboard revenue on voyage VY‑20260420‑2.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT SUM(cl.line_amount) AS onboard_revenue
+FROM voyages v
+JOIN ships s ON v.ship_id = s.ship_id
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+WHERE s.ship_name = &#x27;Horizon&#x27;
+  AND v.voyage_code = &#x27;VY-20260420-2&#x27;</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;onboard_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;73460.80&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,700 / $0.00008900</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>317 / $0.00002907</dd>
+                <dt>End-to-end latency</dt><dd>5,293 ms</dd>
+                <dt>Audit run ID</dt><dd>64</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q037</span><span class='status'>Incorrect / failed</span><span>success</span></header>
+          <h2>What is onboard revenue by product category across all completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>Onboard revenue across all completed voyages is distributed by product category as follows:
+
+- **Dining**: $321,790.37  
+- **Activities**: $206,827.64  
+- **Spa**: $154,512.25  
+- **Retail**: $122,001.25  
+- **Beverage**: $77,428.65</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT
+    products.category,
+    SUM(charge_lines.line_amount) AS revenue
+FROM
+    charge_lines
+JOIN
+    products
+    ON charge_lines.product_id = products.product_id
+GROUP BY
+    products.category
+ORDER BY
+    revenue DESC</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;category&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Dining&quot;,
+      &quot;321790.37&quot;
+    ],
+    [
+      &quot;Activities&quot;,
+      &quot;206827.64&quot;
+    ],
+    [
+      &quot;Spa&quot;,
+      &quot;154512.25&quot;
+    ],
+    [
+      &quot;Retail&quot;,
+      &quot;122001.25&quot;
+    ],
+    [
+      &quot;Beverage&quot;,
+      &quot;77428.65&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,604 / $0.00007548</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>474 / $0.00004140</dd>
+                <dt>End-to-end latency</dt><dd>12,311 ms</dd>
+                <dt>Audit run ID</dt><dd>65</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q038</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Which product category generated the most onboard revenue across all completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>The product category that generated the most onboard revenue across all completed voyages is **Dining**, with a total revenue of **$321,790.37**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT p.category, SUM(cl.line_amount) AS revenue
+FROM charge_lines cl
+JOIN products p ON cl.product_id = p.product_id
+GROUP BY p.category
+ORDER BY revenue DESC
+LIMIT 1</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;category&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Dining&quot;,
+      &quot;321790.37&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,444 / $0.00005136</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>332 / $0.00002008</dd>
+                <dt>End-to-end latency</dt><dd>4,028 ms</dd>
+                <dt>Audit run ID</dt><dd>66</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q039</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Which product category generated the least onboard revenue across all completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>The product category that generated the least onboard revenue across all completed voyages is **Beverage**, with a total revenue of **$77,428.65**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT p.category, SUM(cl.line_amount) AS revenue
+FROM charge_lines cl
+JOIN products p ON cl.product_id = p.product_id
+GROUP BY p.category
+ORDER BY revenue ASC
+LIMIT 1</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;category&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Beverage&quot;,
+      &quot;77428.65&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,868 / $0.00011496</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>335 / $0.00002013</dd>
+                <dt>End-to-end latency</dt><dd>9,926 ms</dd>
+                <dt>Audit run ID</dt><dd>67</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q040</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much Dining revenue was generated across all completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>The total dining revenue generated across all completed voyages was **$321,790.37**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT SUM(cl.line_amount) AS total_dining_revenue
+FROM charge_lines cl
+JOIN products p ON cl.product_id = p.product_id
+WHERE p.category = &#x27;Dining&#x27;</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;total_dining_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;321790.37&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,456 / $0.00005340</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>291 / $0.00001709</dd>
+                <dt>End-to-end latency</dt><dd>3,577 ms</dd>
+                <dt>Audit run ID</dt><dd>68</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q041</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much Beverage revenue was generated across all completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>The total beverage revenue generated across all completed voyages was **$77,428.65**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT SUM(cl.line_amount) AS beverage_revenue
+FROM charge_lines cl
+JOIN products p ON cl.product_id = p.product_id
+WHERE p.category = &#x27;Beverage&#x27;</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;beverage_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;77428.65&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,459 / $0.00005385</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>305 / $0.00002078</dd>
+                <dt>End-to-end latency</dt><dd>6,873 ms</dd>
+                <dt>Audit run ID</dt><dd>69</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q042</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much Retail revenue was generated across all completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>Retail revenue generated across all completed voyages was $122,001.25.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT SUM(cl.line_amount) AS retail_revenue
+FROM charge_lines cl
+JOIN products p ON cl.product_id = p.product_id
+WHERE p.category = &#x27;Retail&#x27;</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;retail_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;122001.25&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,452 / $0.00005280</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>301 / $0.00001727</dd>
+                <dt>End-to-end latency</dt><dd>3,276 ms</dd>
+                <dt>Audit run ID</dt><dd>70</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q043</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much Spa revenue was generated across all completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>The total spa revenue generated across all completed voyages was **$154,512.25**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT SUM(cl.line_amount) AS spa_revenue
+FROM charge_lines cl
+JOIN products p ON cl.product_id = p.product_id
+WHERE p.category = &#x27;Spa&#x27;</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;spa_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;154512.25&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,450 / $0.00005250</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>297 / $0.00001651</dd>
+                <dt>End-to-end latency</dt><dd>8,440 ms</dd>
+                <dt>Audit run ID</dt><dd>71</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q044</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much Activities revenue was generated across all completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>The total Activities revenue generated across all completed voyages was **$206,827.64**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT SUM(cl.line_amount) AS activities_revenue
+FROM charge_lines cl
+JOIN products p ON cl.product_id = p.product_id
+WHERE p.category = &#x27;Activities&#x27;</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;activities_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;206827.64&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,451 / $0.00005265</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>305 / $0.00001671</dd>
+                <dt>End-to-end latency</dt><dd>3,510 ms</dd>
+                <dt>Audit run ID</dt><dd>72</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q045</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Show Aurora&#x27;s onboard revenue by product category across all completed voyages.</h2>
+          <section><h3>Natural-language answer</h3><p>Aurora’s onboard revenue from completed voyages is broken down by product category as follows:
+
+- **Dining** – $103,018.10  
+- **Activities** – $65,675.98  
+- **Retail** – $46,814.19  
+- **Spa** – $47,668.59  
+- **Beverage** – $24,798.84  
+
+These figures represent the total revenue generated in each category across all voyages that have been completed.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT p.category AS product_category, SUM(cl.line_amount) AS revenue
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+JOIN voyages v ON r.voyage_id = v.voyage_id
+JOIN ships s ON v.ship_id = s.ship_id
+JOIN products p ON cl.product_id = p.product_id
+WHERE s.ship_name = &#x27;Aurora&#x27;
+GROUP BY p.category
+ORDER BY p.category</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;product_category&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Activities&quot;,
+      &quot;65675.98&quot;
+    ],
+    [
+      &quot;Beverage&quot;,
+      &quot;24798.84&quot;
+    ],
+    [
+      &quot;Dining&quot;,
+      &quot;103018.10&quot;
+    ],
+    [
+      &quot;Retail&quot;,
+      &quot;46814.19&quot;
+    ],
+    [
+      &quot;Spa&quot;,
+      &quot;47668.59&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,844 / $0.00011136</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>487 / $0.00003661</dd>
+                <dt>End-to-end latency</dt><dd>8,553 ms</dd>
+                <dt>Audit run ID</dt><dd>73</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q046</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Show Horizon&#x27;s onboard revenue by product category across all completed voyages.</h2>
+          <section><h3>Natural-language answer</h3><p>Horizon’s onboard revenue from all completed voyages is broken down by product category as follows:
+
+- **Dining** – $103,966.22  
+- **Activities** – $68,628.70  
+- **Spa** – $61,280.92  
+- **Retail** – $39,789.86  
+- **Beverage** – $26,490.67  
+
+These figures represent the total revenue generated in each category across all voyages that have been completed.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT p.category, SUM(cl.line_amount) AS revenue
+FROM voyages v
+JOIN ships s ON v.ship_id = s.ship_id
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+JOIN products p ON cl.product_id = p.product_id
+WHERE s.ship_name = &#x27;Horizon&#x27;
+GROUP BY p.category
+ORDER BY p.category</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;category&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Activities&quot;,
+      &quot;68628.70&quot;
+    ],
+    [
+      &quot;Beverage&quot;,
+      &quot;26490.67&quot;
+    ],
+    [
+      &quot;Dining&quot;,
+      &quot;103966.22&quot;
+    ],
+    [
+      &quot;Retail&quot;,
+      &quot;39789.86&quot;
+    ],
+    [
+      &quot;Spa&quot;,
+      &quot;61280.92&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,627 / $0.00007881</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>486 / $0.00003966</dd>
+                <dt>End-to-end latency</dt><dd>8,094 ms</dd>
+                <dt>Audit run ID</dt><dd>74</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q047</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Show Solstice&#x27;s onboard revenue by product category across all completed voyages.</h2>
+          <section><h3>Natural-language answer</h3><p>**Solstice onboard revenue by product category (across all completed voyages)**  
+
+- Activities: **$72,522.96**  
+- Beverage: **$26,139.14**  
+- Dining: **$114,806.05**  
+- Retail: **$35,397.20**  
+- Spa: **$45,562.74**</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH solstice_voyages AS (
+  SELECT v.voyage_id
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Solstice&#x27;
+)
+SELECT p.category, SUM(cl.line_amount) AS revenue
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+JOIN solstice_voyages sv ON r.voyage_id = sv.voyage_id
+JOIN products p ON cl.product_id = p.product_id
+GROUP BY p.category
+ORDER BY p.category</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;category&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Activities&quot;,
+      &quot;72522.96&quot;
+    ],
+    [
+      &quot;Beverage&quot;,
+      &quot;26139.14&quot;
+    ],
+    [
+      &quot;Dining&quot;,
+      &quot;114806.05&quot;
+    ],
+    [
+      &quot;Retail&quot;,
+      &quot;35397.20&quot;
+    ],
+    [
+      &quot;Spa&quot;,
+      &quot;45562.74&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,688 / $0.00008784</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>489 / $0.00003895</dd>
+                <dt>End-to-end latency</dt><dd>10,786 ms</dd>
+                <dt>Audit run ID</dt><dd>75</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q048</span><span class='status'>Incorrect / failed</span><span>success</span></header>
+          <h2>For Aurora&#x27;s last three completed voyages, which product category generated the most revenue?</h2>
+          <section><h3>Natural-language answer</h3><p>For Aurora’s last three completed voyages, the **Dining** product category generated the most revenue on each voyage:
+
+| Voyage code | Category | Revenue |
+|-------------|----------|---------|
+| VY‑20250519‑1 | Dining | 24,427.95 |
+| VY‑20251006‑1 | Dining | 25,492.48 |
+| VY‑20260302‑1 | Dining | 27,232.51 |</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+  SELECT v.voyage_id, v.voyage_code
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Aurora&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 3
+),
+revenue_by_cat AS (
+  SELECT lv.voyage_id, lv.voyage_code, p.category, SUM(cl.line_amount) AS revenue
+  FROM last_voyages lv
+  JOIN reservations r ON r.voyage_id = lv.voyage_id
+  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+  JOIN products p ON cl.product_id = p.product_id
+  GROUP BY lv.voyage_id, lv.voyage_code, p.category
+),
+ranked AS (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY voyage_id ORDER BY revenue DESC) AS rn
+  FROM revenue_by_cat
+)
+SELECT voyage_code, category, revenue
+FROM ranked
+WHERE rn = 1
+ORDER BY voyage_code</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;voyage_code&quot;,
+    &quot;category&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;VY-20250519-1&quot;,
+      &quot;Dining&quot;,
+      &quot;24427.95&quot;
+    ],
+    [
+      &quot;VY-20251006-1&quot;,
+      &quot;Dining&quot;,
+      &quot;25492.48&quot;
+    ],
+    [
+      &quot;VY-20260302-1&quot;,
+      &quot;Dining&quot;,
+      &quot;27232.51&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,037 / $0.00013995</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>479 / $0.00003387</dd>
+                <dt>End-to-end latency</dt><dd>10,125 ms</dd>
+                <dt>Audit run ID</dt><dd>76</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q049</span><span class='status'>Incorrect / failed</span><span>database_error</span></header>
+          <h2>For Horizon&#x27;s last three completed voyages, which product category generated the most revenue?</h2>
+          <section><h3>Natural-language answer</h3><p>No natural-language answer was returned.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+    SELECT v.voyage_id, v.voyage_code, v.start_date
+    FROM voyages v
+    JOIN ships s ON v.ship_id = s.ship_id
+    WHERE s.ship_name = &#x27;Horizon&#x27;
+    ORDER BY v.end_date DESC, v.voyage_id DESC
+    LIMIT 3
+),
+revenue_by_category AS (
+    SELECT lv.voyage_id,
+           p.category,
+           SUM(cl.line_amount) AS revenue
+    FROM last_voyages lv
+    JOIN reservations r ON r.voyage_id = lv.voyage_id
+    JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+    JOIN products p ON cl.product_id = p.product_id
+    GROUP BY lv.voyage_id, p.category
+),
+ranked AS (
+    SELECT rbc.voyage_id,
+           rbc.category,
+           rbc.revenue,
+           ROW_NUMBER() OVER (PARTITION BY rbc.voyage_id ORDER BY rbc.revenue DESC) AS rn,
+           lv.start_date
+    FROM revenue_by_category rbc
+    JOIN last_voyages lv ON rbc.voyage_id = lv.voyage_id
+)
+SELECT voyage_code,
+       category,
+       revenue
+FROM ranked
+WHERE rn = 1
+ORDER BY start_date ASC</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [],
+  &quot;rows&quot;: []
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>No</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,085 / $0.00014715</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>0 / $0.00000000</dd>
+                <dt>End-to-end latency</dt><dd>10,134 ms</dd>
+                <dt>Audit run ID</dt><dd>77</dd></dl>
+            <h3>Error</h3><pre>HINT:  Perhaps you meant to reference the column &quot;ranked.voyage_id&quot;.</pre>
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q050</span><span class='status'>Incorrect / failed</span><span>success</span></header>
+          <h2>For Solstice&#x27;s last three completed voyages, which product category generated the most revenue?</h2>
+          <section><h3>Natural-language answer</h3><p>For Solstice’s last three completed voyages, the **Dining** product category generated the most revenue on each voyage:
+
+| Voyage code | Category | Revenue |
+|-------------|----------|---------|
+| VY‑20260601‑3 | Dining | $28,737.50 |
+| VY‑20260112‑3 | Dining | $29,429.63 |
+| VY‑20250825‑3 | Dining | $28,049.26 |</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+  SELECT v.voyage_id, v.voyage_code, v.end_date, s.ship_name
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Solstice&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 3
+),
+revenue_by_cat AS (
+  SELECT lv.voyage_id, lv.voyage_code, lv.end_date, lv.ship_name, p.category,
+         SUM(cl.line_amount) AS revenue
+  FROM last_voyages lv
+  JOIN reservations r ON r.voyage_id = lv.voyage_id
+  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+  JOIN products p ON cl.product_id = p.product_id
+  GROUP BY lv.voyage_id, lv.voyage_code, lv.end_date, lv.ship_name, p.category
+),
+top_category AS (
+  SELECT voyage_id, voyage_code, end_date, ship_name, category, revenue,
+         ROW_NUMBER() OVER (PARTITION BY voyage_id ORDER BY revenue DESC) AS rn
+  FROM revenue_by_cat
+)
+SELECT voyage_code, category, revenue
+FROM top_category
+WHERE rn = 1
+ORDER BY end_date DESC</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;voyage_code&quot;,
+    &quot;category&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;VY-20260601-3&quot;,
+      &quot;Dining&quot;,
+      &quot;28737.50&quot;
+    ],
+    [
+      &quot;VY-20260112-3&quot;,
+      &quot;Dining&quot;,
+      &quot;29429.63&quot;
+    ],
+    [
+      &quot;VY-20250825-3&quot;,
+      &quot;Dining&quot;,
+      &quot;28049.26&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,627 / $0.00022833</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>486 / $0.00003634</dd>
+                <dt>End-to-end latency</dt><dd>16,811 ms</dd>
+                <dt>Audit run ID</dt><dd>78</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q051</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much Dining revenue did Aurora generate across its last three completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>Aurora generated **$77,152.94** in dining revenue across its last three completed voyages.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+  SELECT v.voyage_id
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Aurora&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 3
+)
+SELECT s.ship_name, SUM(cl.line_amount) AS total_dining_revenue
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+JOIN voyages v ON r.voyage_id = v.voyage_id
+JOIN ships s ON v.ship_id = s.ship_id
+JOIN products p ON cl.product_id = p.product_id
+WHERE p.category = &#x27;Dining&#x27;
+  AND v.voyage_id IN (SELECT voyage_id FROM last_voyages)
+GROUP BY s.ship_name</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;ship_name&quot;,
+    &quot;total_dining_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Aurora&quot;,
+      &quot;77152.94&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,943 / $0.00012609</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>349 / $0.00002617</dd>
+                <dt>End-to-end latency</dt><dd>8,487 ms</dd>
+                <dt>Audit run ID</dt><dd>79</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q052</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much Beverage revenue did Horizon generate across its last three completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>Horizon generated **$19,926.86** in beverage revenue across its last three completed voyages.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+  SELECT v.voyage_id
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Horizon&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 3
+)
+SELECT SUM(cl.line_amount) AS total_beverage_revenue
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+JOIN products p ON cl.product_id = p.product_id
+WHERE p.category = &#x27;Beverage&#x27;
+  AND r.voyage_id IN (SELECT voyage_id FROM last_voyages)</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;total_beverage_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;19926.86&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,918 / $0.00012234</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>325 / $0.00002616</dd>
+                <dt>End-to-end latency</dt><dd>11,749 ms</dd>
+                <dt>Audit run ID</dt><dd>80</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q053</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much Spa revenue did Solstice generate across its last three completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>Spa revenue generated by Solstice across its last three completed voyages was **$34,502.07**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+  SELECT v.voyage_id
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Solstice&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 3
+)
+SELECT SUM(cl.line_amount) AS spa_revenue
+FROM last_voyages lv
+JOIN reservations r ON r.voyage_id = lv.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+JOIN products p ON p.product_id = cl.product_id
+WHERE p.category = &#x27;Spa&#x27;</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;spa_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;34502.07&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,114 / $0.00015162</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>305 / $0.00001715</dd>
+                <dt>End-to-end latency</dt><dd>9,626 ms</dd>
+                <dt>Audit run ID</dt><dd>81</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q054</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much Activities revenue did Aurora generate on its most recent completed voyage?</h2>
+          <section><h3>Natural-language answer</h3><p>Aurora generated **$16,349.51** in Activities revenue on its most recent completed voyage.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH recent_voyage AS (
+  SELECT v.voyage_id
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Aurora&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 1
+)
+SELECT SUM(cl.line_amount) AS activities_revenue
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+JOIN recent_voyage rv ON r.voyage_id = rv.voyage_id
+JOIN products p ON cl.product_id = p.product_id
+WHERE p.category = &#x27;Activities&#x27;</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;activities_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;16349.51&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,823 / $0.00010809</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>303 / $0.00001699</dd>
+                <dt>End-to-end latency</dt><dd>6,513 ms</dd>
+                <dt>Audit run ID</dt><dd>82</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q055</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much Retail revenue did Horizon generate on its most recent completed voyage?</h2>
+          <section><h3>Natural-language answer</h3><p>Horizon generated **$9,398.63** in retail revenue on its most recent completed voyage.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH recent_voyage AS (
+  SELECT v.voyage_id
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_code = &#x27;HOR&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 1
+)
+SELECT SUM(cl.line_amount) AS retail_revenue
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+JOIN voyages v ON r.voyage_id = v.voyage_id
+JOIN products p ON cl.product_id = p.product_id
+WHERE v.voyage_id = (SELECT voyage_id FROM recent_voyage)
+  AND p.category = &#x27;Retail&#x27;</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;retail_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;9398.63&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,125 / $0.00015339</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>308 / $0.00003560</dd>
+                <dt>End-to-end latency</dt><dd>8,868 ms</dd>
+                <dt>Audit run ID</dt><dd>83</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q056</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much Dining revenue did Solstice generate across its last two completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>Solstice generated a total of **$58,167.13** in dining revenue across its last two completed voyages.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_two AS (
+  SELECT v.voyage_id
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Solstice&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 2
+)
+SELECT SUM(cl.line_amount) AS dining_revenue
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+JOIN voyages v ON r.voyage_id = v.voyage_id
+JOIN products p ON cl.product_id = p.product_id
+WHERE v.voyage_id IN (SELECT voyage_id FROM last_two)
+  AND p.category = &#x27;Dining&#x27;</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;dining_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;58167.13&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,783 / $0.00010197</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>330 / $0.00002030</dd>
+                <dt>End-to-end latency</dt><dd>6,378 ms</dd>
+                <dt>Audit run ID</dt><dd>84</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q057</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>For Aurora&#x27;s last four completed voyages, show onboard revenue by product category.</h2>
+          <section><h3>Natural-language answer</h3><p>On Aurora’s last four completed voyages, the onboard revenue by product category was:
+
+- **Activities** – $65,675.98  
+- **Beverage** – $24,798.84  
+- **Dining** – $103,018.10  
+- **Retail** – $48,814.19  
+- **Spa** – $47,668.59  
+
+These figures represent the total revenue generated in each category across those voyages.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+  SELECT v.voyage_id
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Aurora&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 4
+)
+SELECT p.category,
+       SUM(cl.line_amount) AS revenue
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+JOIN last_voyages lv ON r.voyage_id = lv.voyage_id
+JOIN products p ON cl.product_id = p.product_id
+GROUP BY p.category
+ORDER BY p.category</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;category&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Activities&quot;,
+      &quot;65675.98&quot;
+    ],
+    [
+      &quot;Beverage&quot;,
+      &quot;24798.84&quot;
+    ],
+    [
+      &quot;Dining&quot;,
+      &quot;103018.10&quot;
+    ],
+    [
+      &quot;Retail&quot;,
+      &quot;46814.19&quot;
+    ],
+    [
+      &quot;Spa&quot;,
+      &quot;47668.59&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,350 / $0.00018702</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>506 / $0.00005286</dd>
+                <dt>End-to-end latency</dt><dd>15,589 ms</dd>
+                <dt>Audit run ID</dt><dd>85</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q058</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>For Horizon&#x27;s last four completed voyages, show onboard revenue by product category.</h2>
+          <section><h3>Natural-language answer</h3><p>On Horizon’s last four completed voyages, the onboard revenue by product category was:
+
+- **Dining** – $103,966.22  
+- **Activities** – $68,628.70  
+- **Spa** – $61,280.92  
+- **Retail** – $39,789.86  
+- **Beverage** – $26,490.67  
+
+These figures represent the total revenue generated in each category across those four voyages.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+  SELECT v.voyage_id
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_code = &#x27;HOR&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 4
+)
+SELECT p.category, SUM(cl.line_amount) AS revenue
+FROM last_voyages lv
+JOIN voyages v ON v.voyage_id = lv.voyage_id
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+JOIN products p ON cl.product_id = p.product_id
+GROUP BY p.category
+ORDER BY p.category</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;category&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Activities&quot;,
+      &quot;68628.70&quot;
+    ],
+    [
+      &quot;Beverage&quot;,
+      &quot;26490.67&quot;
+    ],
+    [
+      &quot;Dining&quot;,
+      &quot;103966.22&quot;
+    ],
+    [
+      &quot;Retail&quot;,
+      &quot;39789.86&quot;
+    ],
+    [
+      &quot;Spa&quot;,
+      &quot;61280.92&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,048 / $0.00014172</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>547 / $0.00005213</dd>
+                <dt>End-to-end latency</dt><dd>10,764 ms</dd>
+                <dt>Audit run ID</dt><dd>86</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q059</span><span class='status'>Incorrect / failed</span><span>database_error</span></header>
+          <h2>For each of Aurora&#x27;s last three completed voyages, show onboard revenue by product category.</h2>
+          <section><h3>Natural-language answer</h3><p>No natural-language answer was returned.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_three AS (
+  SELECT v.voyage_id, v.voyage_code, v.start_date
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Aurora&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 3
+)
+SELECT s.ship_name,
+       v.voyage_code,
+       p.category,
+       SUM(cl.line_amount) AS revenue
+FROM last_three v
+JOIN voyages v_full ON v.voyage_id = v_full.voyage_id
+JOIN ships s ON v_full.ship_id = s.ship_id
+JOIN reservations r ON r.voyage_id = v_full.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+JOIN products p ON cl.product_id = p.product_id
+GROUP BY s.ship_name, v.voyage_code, p.category
+ORDER BY v.start_date ASC, v.voyage_code, p.category</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [],
+  &quot;rows&quot;: []
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>No</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,935 / $0.00027453</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>0 / $0.00000000</dd>
+                <dt>End-to-end latency</dt><dd>17,759 ms</dd>
+                <dt>Audit run ID</dt><dd>87</dd></dl>
+            <h3>Error</h3><pre>                  ^</pre>
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q060</span><span class='status'>Incorrect / failed</span><span>success</span></header>
+          <h2>For each of Horizon&#x27;s last three completed voyages, show onboard revenue by product category.</h2>
+          <section><h3>Natural-language answer</h3><p>**Onboard revenue by product category for Horizon’s last three completed voyages**
+
+| Voyage | Category   | Revenue (USD) |
+|--------|------------|---------------|
+| VY‑2025‑07‑07‑2 | Activities | 16,918.83 |
+| VY‑2025‑07‑07‑2 | Beverage   | 6,444.69 |
+| VY‑2025‑07‑07‑2 | Dining     | 24,869.01 |
+| VY‑2025‑07‑07‑2 | Retail     | 10,456.61 |
+| VY‑2025‑07‑07‑2 | Spa        | 15,269.66 |
+| VY‑2025‑11‑24‑2 | Activities | 17,083.86 |
+| VY‑2025‑11‑24‑2 | Beverage   | 6,259.76 |
+| VY‑2025‑11‑24‑2 | Dining     | 27,647.11 |
+| VY‑2025‑11‑24‑2 | Retail     | 9,252.07 |
+| VY‑2025‑11‑24‑2 | Spa        | 15,638.40 |
+| VY‑2026‑04</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+  SELECT v.voyage_id, v.voyage_code, v.start_date
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Horizon&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 3
+)
+SELECT lv.voyage_code,
+       p.category,
+       SUM(cl.line_amount) AS revenue
+FROM last_voyages lv
+JOIN reservations r ON r.voyage_id = lv.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+JOIN products p ON cl.product_id = p.product_id
+GROUP BY lv.voyage_code, p.category, lv.start_date
+ORDER BY lv.start_date, p.category</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;voyage_code&quot;,
+    &quot;category&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;VY-20250707-2&quot;,
+      &quot;Activities&quot;,
+      &quot;16918.83&quot;
+    ],
+    [
+      &quot;VY-20250707-2&quot;,
+      &quot;Beverage&quot;,
+      &quot;6444.69&quot;
+    ],
+    [
+      &quot;VY-20250707-2&quot;,
+      &quot;Dining&quot;,
+      &quot;24869.01&quot;
+    ],
+    [
+      &quot;VY-20250707-2&quot;,
+      &quot;Retail&quot;,
+      &quot;10456.61&quot;
+    ],
+    [
+      &quot;VY-20250707-2&quot;,
+      &quot;Spa&quot;,
+      &quot;15269.66&quot;
+    ],
+    [
+      &quot;VY-20251124-2&quot;,
+      &quot;Activities&quot;,
+      &quot;17083.86&quot;
+    ],
+    [
+      &quot;VY-20251124-2&quot;,
+      &quot;Beverage&quot;,
+      &quot;6259.76&quot;
+    ],
+    [
+      &quot;VY-20251124-2&quot;,
+      &quot;Dining&quot;,
+      &quot;27647.11&quot;
+    ],
+    [
+      &quot;VY-20251124-2&quot;,
+      &quot;Retail&quot;,
+      &quot;9252.07&quot;
+    ],
+    [
+      &quot;VY-20251124-2&quot;,
+      &quot;Spa&quot;,
+      &quot;15638.40&quot;
+    ],
+    [
+      &quot;VY-20260420-2&quot;,
+      &quot;Activities&quot;,
+      &quot;16866.28&quot;
+    ],
+    [
+      &quot;VY-20260420-2&quot;,
+      &quot;Beverage&quot;,
+      &quot;7222.41&quot;
+    ],
+    [
+      &quot;VY-20260420-2&quot;,
+      &quot;Dining&quot;,
+      &quot;25411.89&quot;
+    ],
+    [
+      &quot;VY-20260420-2&quot;,
+      &quot;Retail&quot;,
+      &quot;9398.63&quot;
+    ],
+    [
+      &quot;VY-20260420-2&quot;,
+      &quot;Spa&quot;,
+      &quot;14561.59&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,204 / $0.00016488</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>924 / $0.00008096</dd>
+                <dt>End-to-end latency</dt><dd>15,297 ms</dd>
+                <dt>Audit run ID</dt><dd>88</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q061</span><span class='status'>Incorrect / failed</span><span>success</span></header>
+          <h2>For each of Solstice&#x27;s last three completed voyages, show onboard revenue by product category.</h2>
+          <section><h3>Natural-language answer</h3><p>**Onboard revenue by product category for Solstice’s last three completed voyages**
+
+| Voyage | Category   | Revenue (USD) |
+|--------|------------|---------------|
+| VY‑20250825‑3 | Activities | 18,778.16 |
+| VY‑20250825‑3 | Beverage   | 6,497.76 |
+| VY‑20250825‑3 | Dining     | 28,049.26 |
+| VY‑20250825‑3 | Retail     | 8,874.57 |
+| VY‑20250825‑3 | Spa        | 10,123.11 |
+| VY‑20260112‑3 | Activities | 18,513.89 |
+| VY‑20260112‑3 | Beverage   | 6,045.23 |
+| VY‑20260112‑3 | Dining     | 29,429.63 |
+| VY‑20260112‑3 | Retail     | 8,606.77 |
+| VY‑20260112‑3 | Spa        | 12,527.94 |
+| VY‑20260601‑3 | Activities | 17,502.05 |
+| VY‑20260601‑3 | Beverage   | 6,492.08 |
+| VY‑20260601‑3 | Dining</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH solstice_voyages AS (
+  SELECT v.voyage_id, v.voyage_code
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Solstice&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 3
+)
+SELECT sv.voyage_code,
+       p.category,
+       SUM(cl.line_amount) AS revenue
+FROM solstice_voyages sv
+JOIN reservations r ON r.voyage_id = sv.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+JOIN products p ON cl.product_id = p.product_id
+GROUP BY sv.voyage_code, p.category
+ORDER BY sv.voyage_code, p.category</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;voyage_code&quot;,
+    &quot;category&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;VY-20250825-3&quot;,
+      &quot;Activities&quot;,
+      &quot;18778.16&quot;
+    ],
+    [
+      &quot;VY-20250825-3&quot;,
+      &quot;Beverage&quot;,
+      &quot;6497.76&quot;
+    ],
+    [
+      &quot;VY-20250825-3&quot;,
+      &quot;Dining&quot;,
+      &quot;28049.26&quot;
+    ],
+    [
+      &quot;VY-20250825-3&quot;,
+      &quot;Retail&quot;,
+      &quot;8874.57&quot;
+    ],
+    [
+      &quot;VY-20250825-3&quot;,
+      &quot;Spa&quot;,
+      &quot;10123.11&quot;
+    ],
+    [
+      &quot;VY-20260112-3&quot;,
+      &quot;Activities&quot;,
+      &quot;18513.89&quot;
+    ],
+    [
+      &quot;VY-20260112-3&quot;,
+      &quot;Beverage&quot;,
+      &quot;6045.23&quot;
+    ],
+    [
+      &quot;VY-20260112-3&quot;,
+      &quot;Dining&quot;,
+      &quot;29429.63&quot;
+    ],
+    [
+      &quot;VY-20260112-3&quot;,
+      &quot;Retail&quot;,
+      &quot;8606.77&quot;
+    ],
+    [
+      &quot;VY-20260112-3&quot;,
+      &quot;Spa&quot;,
+      &quot;12527.94&quot;
+    ],
+    [
+      &quot;VY-20260601-3&quot;,
+      &quot;Activities&quot;,
+      &quot;17502.05&quot;
+    ],
+    [
+      &quot;VY-20260601-3&quot;,
+      &quot;Beverage&quot;,
+      &quot;6492.08&quot;
+    ],
+    [
+      &quot;VY-20260601-3&quot;,
+      &quot;Dining&quot;,
+      &quot;28737.50&quot;
+    ],
+    [
+      &quot;VY-20260601-3&quot;,
+      &quot;Retail&quot;,
+      &quot;8924.12&quot;
+    ],
+    [
+      &quot;VY-20260601-3&quot;,
+      &quot;Spa&quot;,
+      &quot;11851.02&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,974 / $0.00013026</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>924 / $0.00008096</dd>
+                <dt>End-to-end latency</dt><dd>10,814 ms</dd>
+                <dt>Audit run ID</dt><dd>89</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q062</span><span class='status'>Incorrect / failed</span><span>model_error</span></header>
+          <h2>For each of Aurora&#x27;s last two completed voyages, show Dining revenue by voyage in chronological order.</h2>
+          <section><h3>Natural-language answer</h3><p>No natural-language answer was returned.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>No SQL was produced.</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [],
+  &quot;rows&quot;: []
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>No</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>0 / $0.00000000</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>0 / $0.00000000</dd>
+                <dt>End-to-end latency</dt><dd>19,164 ms</dd>
+                <dt>Audit run ID</dt><dd>90</dd></dl>
+            <h3>Error</h3><pre>model returned no usable content</pre>
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q063</span><span class='status'>Incorrect / failed</span><span>model_error</span></header>
+          <h2>For each of Horizon&#x27;s last two completed voyages, show Beverage revenue by voyage in chronological order.</h2>
+          <section><h3>Natural-language answer</h3><p>No natural-language answer was returned.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>No SQL was produced.</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [],
+  &quot;rows&quot;: []
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>No</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>0 / $0.00000000</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>0 / $0.00000000</dd>
+                <dt>End-to-end latency</dt><dd>18,519 ms</dd>
+                <dt>Audit run ID</dt><dd>91</dd></dl>
+            <h3>Error</h3><pre>model returned no usable content</pre>
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q064</span><span class='status'>Incorrect / failed</span><span>model_error</span></header>
+          <h2>For each of Solstice&#x27;s last two completed voyages, show Spa revenue by voyage in chronological order.</h2>
+          <section><h3>Natural-language answer</h3><p>No natural-language answer was returned.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>No SQL was produced.</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [],
+  &quot;rows&quot;: []
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>No</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>0 / $0.00000000</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>0 / $0.00000000</dd>
+                <dt>End-to-end latency</dt><dd>19,613 ms</dd>
+                <dt>Audit run ID</dt><dd>92</dd></dl>
+            <h3>Error</h3><pre>model returned no usable content</pre>
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q065</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>On Aurora&#x27;s most recent completed voyage, show onboard revenue by product category.</h2>
+          <section><h3>Natural-language answer</h3><p>On Aurora’s most recent completed voyage, the onboard revenue by product category was:
+
+- **Dining**: $27,232.51  
+- **Retail**: $12,083.52  
+- **Spa**: $13,029.72  
+- **Activities**: $16,349.51  
+- **Beverage**: $5,992.04</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH recent_voyage AS (
+  SELECT v.voyage_id
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_code = &#x27;AUR&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 1
+)
+SELECT p.category, SUM(cl.line_amount) AS revenue
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+JOIN voyages v ON r.voyage_id = v.voyage_id
+JOIN products p ON cl.product_id = p.product_id
+WHERE v.voyage_id = (SELECT voyage_id FROM recent_voyage)
+GROUP BY p.category
+ORDER BY p.category</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;category&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Activities&quot;,
+      &quot;16349.51&quot;
+    ],
+    [
+      &quot;Beverage&quot;,
+      &quot;5992.04&quot;
+    ],
+    [
+      &quot;Dining&quot;,
+      &quot;27232.51&quot;
+    ],
+    [
+      &quot;Retail&quot;,
+      &quot;12083.52&quot;
+    ],
+    [
+      &quot;Spa&quot;,
+      &quot;13029.72&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,612 / $0.00022632</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>486 / $0.00003638</dd>
+                <dt>End-to-end latency</dt><dd>14,548 ms</dd>
+                <dt>Audit run ID</dt><dd>93</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q066</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>On Horizon&#x27;s most recent completed voyage, show onboard revenue by product category.</h2>
+          <section><h3>Natural-language answer</h3><p>On Horizon’s most recent completed voyage, the onboard revenue by product category was:
+
+- **Activities:** $16,866.28  
+- **Beverage:** $7,222.41  
+- **Dining:** $25,411.89  
+- **Retail:** $9,398.63  
+- **Spa:** $14,561.59  
+
+These are the only categories reported for that voyage.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH recent_voyage AS (
+  SELECT v.voyage_id
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Horizon&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 1
+)
+SELECT p.category, SUM(cl.line_amount) AS revenue
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+JOIN voyages v ON r.voyage_id = v.voyage_id
+JOIN products p ON cl.product_id = p.product_id
+JOIN recent_voyage rv ON v.voyage_id = rv.voyage_id
+GROUP BY p.category
+ORDER BY p.category</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;category&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Activities&quot;,
+      &quot;16866.28&quot;
+    ],
+    [
+      &quot;Beverage&quot;,
+      &quot;7222.41&quot;
+    ],
+    [
+      &quot;Dining&quot;,
+      &quot;25411.89&quot;
+    ],
+    [
+      &quot;Retail&quot;,
+      &quot;9398.63&quot;
+    ],
+    [
+      &quot;Spa&quot;,
+      &quot;14561.59&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,274 / $0.00017562</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>477 / $0.00003818</dd>
+                <dt>End-to-end latency</dt><dd>12,388 ms</dd>
+                <dt>Audit run ID</dt><dd>94</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q067</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>On Solstice&#x27;s most recent completed voyage, show onboard revenue by product category.</h2>
+          <section><h3>Natural-language answer</h3><p>On Solstice’s most recent completed voyage, the onboard revenue by product category was:
+
+- **Activities:** $17,502.05  
+- **Beverage:** $6,492.08  
+- **Dining:** $28,737.50  
+- **Retail:** $8,924.12  
+- **Spa:** $11,851.02</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH recent_voyage AS (
+  SELECT v.voyage_id
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_code = &#x27;SOL&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 1
+)
+SELECT p.category, SUM(cl.line_amount) AS revenue
+FROM recent_voyage rv
+JOIN reservations r ON r.voyage_id = rv.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+JOIN products p ON cl.product_id = p.product_id
+GROUP BY p.category
+ORDER BY p.category</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;category&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Activities&quot;,
+      &quot;17502.05&quot;
+    ],
+    [
+      &quot;Beverage&quot;,
+      &quot;6492.08&quot;
+    ],
+    [
+      &quot;Dining&quot;,
+      &quot;28737.50&quot;
+    ],
+    [
+      &quot;Retail&quot;,
+      &quot;8924.12&quot;
+    ],
+    [
+      &quot;Spa&quot;,
+      &quot;11851.02&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,028 / $0.00013860</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>480 / $0.00003736</dd>
+                <dt>End-to-end latency</dt><dd>11,209 ms</dd>
+                <dt>Audit run ID</dt><dd>95</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q068</span><span class='status'>Incorrect / failed</span><span>success</span></header>
+          <h2>Which category generated the most revenue on Aurora voyage VY-20260302-1?</h2>
+          <section><h3>Natural-language answer</h3><p>The category that generated the most revenue on the Aurora voyage VY‑20260302‑1 was **Dining**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT p.category
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+JOIN voyages v ON r.voyage_id = v.voyage_id
+JOIN ships s ON v.ship_id = s.ship_id
+JOIN products p ON cl.product_id = p.product_id
+WHERE v.voyage_code = &#x27;VY-20260302-1&#x27; AND s.ship_name = &#x27;Aurora&#x27;
+GROUP BY p.category
+ORDER BY SUM(cl.line_amount) DESC
+LIMIT 1</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;category&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Dining&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,953 / $0.00012711</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>297 / $0.00001631</dd>
+                <dt>End-to-end latency</dt><dd>9,246 ms</dd>
+                <dt>Audit run ID</dt><dd>96</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q069</span><span class='status'>Incorrect / failed</span><span>success</span></header>
+          <h2>Which category generated the most revenue on Horizon voyage VY-20260420-2?</h2>
+          <section><h3>Natural-language answer</h3><p>The category that generated the most revenue on the Horizon voyage VY‑20260420‑2 was **Dining**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH voyage AS (
+  SELECT voyage_id
+  FROM voyages
+  WHERE voyage_code = &#x27;VY-20260420-2&#x27;
+)
+SELECT p.category
+FROM voyage v
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+JOIN products p ON p.product_id = cl.product_id
+GROUP BY p.category
+ORDER BY SUM(cl.line_amount) DESC
+LIMIT 1</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;category&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Dining&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,718 / $0.00009170</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>318 / $0.00001858</dd>
+                <dt>End-to-end latency</dt><dd>5,891 ms</dd>
+                <dt>Audit run ID</dt><dd>97</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q070</span><span class='status'>Incorrect / failed</span><span>success</span></header>
+          <h2>Which category generated the most revenue on Solstice voyage VY-20260601-3?</h2>
+          <section><h3>Natural-language answer</h3><p>The category that generated the most revenue on Solstice voyage **VY‑20260601‑3** was **Dining**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH voyage AS (
+  SELECT voyage_id
+  FROM voyages
+  WHERE voyage_code = &#x27;VY-20260601-3&#x27;
+)
+SELECT p.category
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+JOIN voyage v ON r.voyage_id = v.voyage_id
+JOIN products p ON cl.product_id = p.product_id
+WHERE v.voyage_id = (SELECT voyage_id FROM voyage)
+GROUP BY p.category
+ORDER BY SUM(cl.line_amount) DESC
+LIMIT 1</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;category&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Dining&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,014 / $0.00013598</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>323 / $0.00001905</dd>
+                <dt>End-to-end latency</dt><dd>9,940 ms</dd>
+                <dt>Audit run ID</dt><dd>98</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q071</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much Dining revenue did Aurora generate on voyage VY-20260302-1?</h2>
+          <section><h3>Natural-language answer</h3><p>Aurora generated **$27,232.51** in dining revenue on voyage **VY‑20260302‑1**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT SUM(cl.line_amount) AS dining_revenue
+FROM voyages v
+JOIN ships s ON v.ship_id = s.ship_id
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+JOIN products p ON cl.product_id = p.product_id
+WHERE v.voyage_code = &#x27;VY-20260302-1&#x27;
+  AND s.ship_name = &#x27;Aurora&#x27;
+  AND p.category = &#x27;Dining&#x27;</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;dining_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;27232.51&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,743 / $0.00009545</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>351 / $0.00002691</dd>
+                <dt>End-to-end latency</dt><dd>7,894 ms</dd>
+                <dt>Audit run ID</dt><dd>99</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q072</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much Beverage revenue did Horizon generate on voyage VY-20260420-2?</h2>
+          <section><h3>Natural-language answer</h3><p>Horizon generated **$7,222.41** in beverage revenue on voyage VY‑20260420‑2.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT SUM(cl.line_amount) AS beverage_revenue
+FROM voyages v
+JOIN ships s ON v.ship_id = s.ship_id
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+JOIN products p ON cl.product_id = p.product_id
+WHERE v.voyage_code = &#x27;VY-20260420-2&#x27;
+  AND s.ship_name = &#x27;Horizon&#x27;
+  AND p.category = &#x27;Beverage&#x27;</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;beverage_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;7222.41&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,960 / $0.00012800</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>310 / $0.00001909</dd>
+                <dt>End-to-end latency</dt><dd>8,386 ms</dd>
+                <dt>Audit run ID</dt><dd>100</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q073</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much Spa revenue did Solstice generate on voyage VY-20260601-3?</h2>
+          <section><h3>Natural-language answer</h3><p>Spa revenue for Solstice on voyage VY‑20260601‑3 was **$11,851.02**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT SUM(cl.line_amount) AS spa_revenue
+FROM voyages v
+JOIN ships s ON v.ship_id = s.ship_id
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+JOIN products p ON cl.product_id = p.product_id
+WHERE v.voyage_code = &#x27;VY-20260601-3&#x27;
+  AND s.ship_name = &#x27;Solstice&#x27;
+  AND p.category = &#x27;Spa&#x27;</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;spa_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;11851.02&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,733 / $0.00009383</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>316 / $0.00001818</dd>
+                <dt>End-to-end latency</dt><dd>6,499 ms</dd>
+                <dt>Audit run ID</dt><dd>101</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q074</span><span class='status'>Incorrect / failed</span><span>model_error</span></header>
+          <h2>For each of Aurora&#x27;s last four completed voyages, show onboard revenue by product category.</h2>
+          <section><h3>Natural-language answer</h3><p>No natural-language answer was returned.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>No SQL was produced.</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [],
+  &quot;rows&quot;: []
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>No</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>0 / $0.00000000</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>0 / $0.00000000</dd>
+                <dt>End-to-end latency</dt><dd>19,789 ms</dd>
+                <dt>Audit run ID</dt><dd>102</dd></dl>
+            <h3>Error</h3><pre>model returned no usable content</pre>
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q075</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>What was average onboard revenue per reservation for each ship?</h2>
+          <section><h3>Natural-language answer</h3><p>**Average onboard revenue per reservation by ship**
+
+| Ship | Average revenue per reservation |
+|------|---------------------------------|
+| Aurora | $359.97 |
+| Horizon | $375.20 |
+| Solstice | $368.04 |
+
+These figures represent the mean amount of onboard revenue generated for each reservation on the respective ships.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT s.ship_name,
+       SUM(cl.line_amount) / COUNT(DISTINCT r.reservation_id) AS avg_revenue_per_reservation
+FROM ships s
+JOIN voyages v ON v.ship_id = s.ship_id
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+GROUP BY s.ship_name</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;ship_name&quot;,
+    &quot;avg_revenue_per_reservation&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Aurora&quot;,
+      &quot;359.9696250000000000&quot;
+    ],
+    [
+      &quot;Horizon&quot;,
+      &quot;375.1954625000000000&quot;
+    ],
+    [
+      &quot;Solstice&quot;,
+      &quot;368.0351125000000000&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,627 / $0.00007905</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>417 / $0.00003307</dd>
+                <dt>End-to-end latency</dt><dd>5,000 ms</dd>
+                <dt>Audit run ID</dt><dd>103</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q076</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Which ship had the highest average onboard revenue per reservation?</h2>
+          <section><h3>Natural-language answer</h3><p>The ship with the highest average onboard revenue per reservation is **Horizon**, with an average of **$375.20** per reservation.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH ship_rev AS (
+    SELECT
+        s.ship_name,
+        SUM(cl.line_amount) AS total_rev,
+        COUNT(DISTINCT r.reservation_id) AS res_count
+    FROM ships s
+    JOIN voyages v ON v.ship_id = s.ship_id
+    JOIN reservations r ON r.voyage_id = v.voyage_id
+    JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+    GROUP BY s.ship_name
+)
+SELECT
+    ship_name,
+    total_rev / res_count AS avg_revenue_per_reservation
+FROM ship_rev
+ORDER BY avg_revenue_per_reservation DESC
+LIMIT 1</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;ship_name&quot;,
+    &quot;avg_revenue_per_reservation&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Horizon&quot;,
+      &quot;375.1954625000000000&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,755 / $0.00009825</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>341 / $0.00002047</dd>
+                <dt>End-to-end latency</dt><dd>6,164 ms</dd>
+                <dt>Audit run ID</dt><dd>104</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q077</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Which ship had the lowest average onboard revenue per reservation?</h2>
+          <section><h3>Natural-language answer</h3><p>The ship with the lowest average onboard revenue per reservation is **Aurora**, with an average of **$359.97** per reservation.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH ship_rev AS (
+  SELECT s.ship_name,
+         SUM(cl.line_amount) AS total_rev,
+         COUNT(DISTINCT r.reservation_id) AS total_res
+  FROM ships s
+  JOIN voyages v ON v.ship_id = s.ship_id
+  JOIN reservations r ON r.voyage_id = v.voyage_id
+  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+  GROUP BY s.ship_name
+)
+SELECT ship_name,
+       total_rev / total_res AS avg_rev_per_reservation
+FROM ship_rev
+ORDER BY avg_rev_per_reservation ASC
+LIMIT 1</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;ship_name&quot;,
+    &quot;avg_rev_per_reservation&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Aurora&quot;,
+      &quot;359.9696250000000000&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,824 / $0.00010860</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>347 / $0.00002886</dd>
+                <dt>End-to-end latency</dt><dd>29,312 ms</dd>
+                <dt>Audit run ID</dt><dd>105</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q078</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>What was Aurora&#x27;s average onboard revenue per reservation across all completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>The average onboard revenue per reservation for all completed voyages was **$359.97**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT SUM(cl.line_amount) / COUNT(DISTINCT r.reservation_id) AS avg_revenue_per_reservation
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+JOIN voyages v ON r.voyage_id = v.voyage_id
+JOIN ships s ON v.ship_id = s.ship_id
+WHERE s.ship_name = &#x27;Aurora&#x27;</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;avg_revenue_per_reservation&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;359.9696250000000000&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,686 / $0.00008754</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>315 / $0.00002366</dd>
+                <dt>End-to-end latency</dt><dd>9,435 ms</dd>
+                <dt>Audit run ID</dt><dd>106</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q079</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>What was Horizon&#x27;s average onboard revenue per reservation across all completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>Horizon’s average onboard revenue per reservation across all completed voyages was **$375.20**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH horizon_reservations AS (
+  SELECT r.reservation_id
+  FROM reservations r
+  JOIN voyages v ON r.voyage_id = v.voyage_id
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Horizon&#x27;
+),
+horizon_revenue AS (
+  SELECT SUM(cl.line_amount) AS total_revenue
+  FROM charge_lines cl
+  JOIN reservations r ON cl.reservation_id = r.reservation_id
+  JOIN voyages v ON r.voyage_id = v.voyage_id
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Horizon&#x27;
+)
+SELECT hr.total_revenue / NULLIF(hr2.reservation_count,0) AS average_revenue_per_reservation
+FROM horizon_revenue hr
+CROSS JOIN (SELECT COUNT(*) AS reservation_count FROM horizon_reservations) hr2</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;average_revenue_per_reservation&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;375.1954625000000000&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,943 / $0.00012609</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>324 / $0.00002264</dd>
+                <dt>End-to-end latency</dt><dd>12,391 ms</dd>
+                <dt>Audit run ID</dt><dd>107</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q080</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>What was Solstice&#x27;s average onboard revenue per reservation across all completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>The average onboard revenue per reservation for Solstice across all completed voyages was **$368.04**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH sol_res AS (
+  SELECT r.reservation_id, cl.line_amount
+  FROM ships s
+  JOIN voyages v ON v.ship_id = s.ship_id
+  JOIN reservations r ON r.voyage_id = v.voyage_id
+  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+  WHERE s.ship_code = &#x27;SOL&#x27;
+)
+SELECT SUM(line_amount) / COUNT(DISTINCT reservation_id) AS avg_revenue_per_reservation
+FROM sol_res</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;avg_revenue_per_reservation&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;368.0351125000000000&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,755 / $0.00009777</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>322 / $0.00001866</dd>
+                <dt>End-to-end latency</dt><dd>6,027 ms</dd>
+                <dt>Audit run ID</dt><dd>108</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q081</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>What was Aurora&#x27;s average onboard revenue per reservation across its last three completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>Aurora’s average onboard revenue per reservation across its last three completed voyages was about **$359.00**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+  SELECT voyage_id
+  FROM voyages
+  WHERE ship_id = (SELECT ship_id FROM ships WHERE ship_name = &#x27;Aurora&#x27;)
+  ORDER BY end_date DESC, voyage_id DESC
+  LIMIT 3
+),
+revenue_data AS (
+  SELECT
+    SUM(cl.line_amount) AS total_rev,
+    COUNT(DISTINCT r.reservation_id) AS total_res
+  FROM reservations r
+  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+  WHERE r.voyage_id IN (SELECT voyage_id FROM last_voyages)
+)
+SELECT
+  total_rev / NULLIF(total_res, 0) AS avg_revenue_per_reservation
+FROM revenue_data</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;avg_revenue_per_reservation&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;358.9992833333333333&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,955 / $0.00012749</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>341 / $0.00002497</dd>
+                <dt>End-to-end latency</dt><dd>13,161 ms</dd>
+                <dt>Audit run ID</dt><dd>109</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q082</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>What was Horizon&#x27;s average onboard revenue per reservation across its last three completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>Horizon’s average onboard revenue per reservation across its last three completed voyages was **$372.17**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+    SELECT v.voyage_id
+    FROM voyages v
+    JOIN ships s ON v.ship_id = s.ship_id
+    WHERE s.ship_code = &#x27;HOR&#x27;
+    ORDER BY v.end_date DESC, v.voyage_id DESC
+    LIMIT 3
+)
+SELECT s.ship_name,
+       SUM(cl.line_amount) / COUNT(DISTINCT r.reservation_id) AS avg_revenue_per_reservation
+FROM last_voyages lv
+JOIN voyages v ON lv.voyage_id = v.voyage_id
+JOIN ships s ON v.ship_id = s.ship_id
+JOIN reservations r ON v.voyage_id = r.voyage_id
+JOIN charge_lines cl ON r.reservation_id = cl.reservation_id
+GROUP BY s.ship_name</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;ship_name&quot;,
+    &quot;avg_revenue_per_reservation&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Horizon&quot;,
+      &quot;372.1680000000000000&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,857 / $0.00011279</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>357 / $0.00002227</dd>
+                <dt>End-to-end latency</dt><dd>11,033 ms</dd>
+                <dt>Audit run ID</dt><dd>110</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q083</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>What was Solstice&#x27;s average onboard revenue per reservation across its last three completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>Solstice’s average onboard revenue per reservation across its last three completed voyages was **$368.26**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+    SELECT v.voyage_id
+    FROM voyages v
+    JOIN ships s ON v.ship_id = s.ship_id
+    WHERE s.ship_name = &#x27;Solstice&#x27;
+    ORDER BY v.end_date DESC, v.voyage_id DESC
+    LIMIT 3
+)
+SELECT s.ship_name,
+       SUM(cl.line_amount) / COUNT(DISTINCT r.reservation_id) AS avg_revenue_per_reservation
+FROM last_voyages lv
+JOIN voyages v ON lv.voyage_id = v.voyage_id
+JOIN ships s ON v.ship_id = s.ship_id
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+GROUP BY s.ship_name</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;ship_name&quot;,
+    &quot;avg_revenue_per_reservation&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Solstice&quot;,
+      &quot;368.2551500000000000&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,821 / $0.00010727</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>352 / $0.00002354</dd>
+                <dt>End-to-end latency</dt><dd>7,814 ms</dd>
+                <dt>Audit run ID</dt><dd>111</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q084</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>What was average onboard revenue per reservation on Aurora&#x27;s most recent completed voyage?</h2>
+          <section><h3>Natural-language answer</h3><p>The average onboard revenue per reservation on Aurora’s most recent completed voyage was **$373.44**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH recent_voyage AS (
+  SELECT v.voyage_id
+  FROM voyages v
+  JOIN ships s ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Aurora&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 1
+)
+SELECT SUM(cl.line_amount) / COUNT(DISTINCT r.reservation_id) AS avg_revenue
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+WHERE r.voyage_id = (SELECT voyage_id FROM recent_voyage)</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;avg_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;373.4365000000000000&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,795 / $0.00010361</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>314 / $0.00001792</dd>
+                <dt>End-to-end latency</dt><dd>11,125 ms</dd>
+                <dt>Audit run ID</dt><dd>112</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q085</span><span class='status'>Incorrect / failed</span><span>model_error</span></header>
+          <h2>Compare onboard revenue per reservation across Aurora&#x27;s last three completed voyages in chronological order.</h2>
+          <section><h3>Natural-language answer</h3><p>No natural-language answer was returned.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>No SQL was produced.</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [],
+  &quot;rows&quot;: []
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>No</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>0 / $0.00000000</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>0 / $0.00000000</dd>
+                <dt>End-to-end latency</dt><dd>22,033 ms</dd>
+                <dt>Audit run ID</dt><dd>113</dd></dl>
+            <h3>Error</h3><pre>model returned no usable content</pre>
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q086</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How many unique guests sailed on more than one completed voyage?</h2>
+          <section><h3>Natural-language answer</h3><p>There were **530 unique guests** who sailed on more than one completed voyage.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT COUNT(*) AS unique_guests
+FROM (
+  SELECT guest_id
+  FROM reservations
+  GROUP BY guest_id
+  HAVING COUNT(DISTINCT voyage_id) &gt; 1
+) AS sub</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;unique_guests&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;530&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,524 / $0.00006348</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>264 / $0.00001375</dd>
+                <dt>End-to-end latency</dt><dd>5,067 ms</dd>
+                <dt>Audit run ID</dt><dd>114</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q087</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Which onboard outlet generated the most revenue across all completed voyages, and how much?</h2>
+          <section><h3>Natural-language answer</h3><p>The onboard outlet that generated the most revenue across all completed voyages is **Harbor Kitchen**, with a total revenue of **$321,790.37**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT o.outlet_name, SUM(cl.line_amount) AS revenue
+FROM charge_lines cl
+JOIN products p ON cl.product_id = p.product_id
+JOIN outlets o ON p.outlet_id = o.outlet_id
+GROUP BY o.outlet_name
+ORDER BY revenue DESC
+LIMIT 1</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;outlet_name&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Harbor Kitchen&quot;,
+      &quot;321790.37&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,719 / $0.00009225</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>323 / $0.00002025</dd>
+                <dt>End-to-end latency</dt><dd>6,982 ms</dd>
+                <dt>Audit run ID</dt><dd>115</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q088</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Which onboard outlet generated the least revenue across all completed voyages, and how much?</h2>
+          <section><h3>Natural-language answer</h3><p>The onboard outlet that generated the least revenue across all completed voyages is **Blue Current Bar**, with a total revenue of **$77,428.65**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT outlet_name, SUM(cl.line_amount) AS revenue
+FROM charge_lines cl
+JOIN products p ON cl.product_id = p.product_id
+JOIN outlets o ON p.outlet_id = o.outlet_id
+GROUP BY outlet_name
+ORDER BY revenue ASC
+LIMIT 1</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;outlet_name&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Blue Current Bar&quot;,
+      &quot;77428.65&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,683 / $0.00008685</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>345 / $0.00002231</dd>
+                <dt>End-to-end latency</dt><dd>5,874 ms</dd>
+                <dt>Audit run ID</dt><dd>116</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q089</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Rank all onboard outlets by revenue across all completed voyages, highest first.</h2>
+          <section><h3>Natural-language answer</h3><p>**Top onboard outlets by revenue (completed voyages)**  
+
+1. **Harbor Kitchen** – Dining – **$321,790.37**  
+2. **Voyager Experiences** – Activities – **$206,827.64**  
+3. **Swell Spa** – Spa – **$154,512.25**  
+4. **Compass Retail** – Retail – **$122,001.25**  
+5. **Blue Current Bar** – Beverage – **$77,428.65**  
+
+These figures represent the total revenue each outlet generated across all voyages that have been completed. The list is ordered from highest to lowest revenue.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT
+    o.outlet_name,
+    o.outlet_type,
+    SUM(cl.line_amount) AS total_revenue,
+    RANK() OVER (ORDER BY SUM(cl.line_amount) DESC) AS outlet_rank
+FROM outlets o
+JOIN products p ON p.outlet_id = o.outlet_id
+JOIN charge_lines cl ON cl.product_id = p.product_id
+GROUP BY o.outlet_name, o.outlet_type
+ORDER BY total_revenue DESC</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;outlet_name&quot;,
+    &quot;outlet_type&quot;,
+    &quot;total_revenue&quot;,
+    &quot;outlet_rank&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Harbor Kitchen&quot;,
+      &quot;Dining&quot;,
+      &quot;321790.37&quot;,
+      &quot;1&quot;
+    ],
+    [
+      &quot;Voyager Experiences&quot;,
+      &quot;Activities&quot;,
+      &quot;206827.64&quot;,
+      &quot;2&quot;
+    ],
+    [
+      &quot;Swell Spa&quot;,
+      &quot;Spa&quot;,
+      &quot;154512.25&quot;,
+      &quot;3&quot;
+    ],
+    [
+      &quot;Compass Retail&quot;,
+      &quot;Retail&quot;,
+      &quot;122001.25&quot;,
+      &quot;4&quot;
+    ],
+    [
+      &quot;Blue Current Bar&quot;,
+      &quot;Beverage&quot;,
+      &quot;77428.65&quot;,
+      &quot;5&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,652 / $0.00008244</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>517 / $0.00003531</dd>
+                <dt>End-to-end latency</dt><dd>6,026 ms</dd>
+                <dt>Audit run ID</dt><dd>117</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q090</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Show Aurora&#x27;s onboard outlets by revenue across all completed voyages.</h2>
+          <section><h3>Natural-language answer</h3><p>**Aurora’s onboard outlets and their revenue from all completed voyages**
+
+| Outlet | Type | Revenue |
+|--------|------|---------|
+| Harbor Kitchen | Dining | $103,018.10 |
+| Voyager Experiences | Activities | $65,675.98 |
+| Swell Spa | Spa | $47,668.59 |
+| Compass Retail | Retail | $46,814.19 |
+| Blue Current Bar | Beverage | $24,798.84 |
+
+The list is ordered from highest to lowest revenue. No other outlets returned revenue for completed voyages.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT
+    o.outlet_name,
+    o.outlet_type,
+    SUM(cl.line_amount) AS revenue
+FROM outlets o
+JOIN ships s ON o.ship_id = s.ship_id
+JOIN products p ON p.outlet_id = o.outlet_id
+JOIN charge_lines cl ON cl.product_id = p.product_id
+JOIN reservations r ON r.reservation_id = cl.reservation_id
+JOIN voyages v ON v.voyage_id = r.voyage_id
+WHERE s.ship_name = &#x27;Aurora&#x27;
+GROUP BY o.outlet_name, o.outlet_type
+ORDER BY revenue DESC</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;outlet_name&quot;,
+    &quot;outlet_type&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Harbor Kitchen&quot;,
+      &quot;Dining&quot;,
+      &quot;103018.10&quot;
+    ],
+    [
+      &quot;Voyager Experiences&quot;,
+      &quot;Activities&quot;,
+      &quot;65675.98&quot;
+    ],
+    [
+      &quot;Swell Spa&quot;,
+      &quot;Spa&quot;,
+      &quot;47668.59&quot;
+    ],
+    [
+      &quot;Compass Retail&quot;,
+      &quot;Retail&quot;,
+      &quot;46814.19&quot;
+    ],
+    [
+      &quot;Blue Current Bar&quot;,
+      &quot;Beverage&quot;,
+      &quot;24798.84&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,786 / $0.00010278</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>581 / $0.00004927</dd>
+                <dt>End-to-end latency</dt><dd>8,837 ms</dd>
+                <dt>Audit run ID</dt><dd>118</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q091</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Show Horizon&#x27;s onboard outlets by revenue across all completed voyages.</h2>
+          <section><h3>Natural-language answer</h3><p>**Onboard outlets by revenue (across all completed voyages)**  
+
+| Outlet | Type | Revenue |
+|--------|------|---------|
+| Harbor Kitchen | Dining | $103,966.22 |
+| Voyager Experiences | Activities | $68,628.70 |
+| Swell Spa | Spa | $61,280.92 |
+| Compass Retail | Retail | $39,789.86 |
+| Blue Current Bar | Beverage | $26,490.67 |</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH outlet_rev AS (
+  SELECT
+    o.outlet_name,
+    o.outlet_type,
+    SUM(cl.line_amount) AS revenue
+  FROM outlets o
+  JOIN products p ON p.outlet_id = o.outlet_id
+  JOIN charge_lines cl ON cl.product_id = p.product_id
+  JOIN reservations r ON r.reservation_id = cl.reservation_id
+  JOIN voyages v ON v.voyage_id = r.voyage_id
+  JOIN ships s ON s.ship_id = v.ship_id
+  WHERE s.ship_name = &#x27;Horizon&#x27;
+  GROUP BY o.outlet_name, o.outlet_type
+)
+SELECT outlet_name, outlet_type, revenue
+FROM outlet_rev
+ORDER BY revenue DESC</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;outlet_name&quot;,
+    &quot;outlet_type&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Harbor Kitchen&quot;,
+      &quot;Dining&quot;,
+      &quot;103966.22&quot;
+    ],
+    [
+      &quot;Voyager Experiences&quot;,
+      &quot;Activities&quot;,
+      &quot;68628.70&quot;
+    ],
+    [
+      &quot;Swell Spa&quot;,
+      &quot;Spa&quot;,
+      &quot;61280.92&quot;
+    ],
+    [
+      &quot;Compass Retail&quot;,
+      &quot;Retail&quot;,
+      &quot;39789.86&quot;
+    ],
+    [
+      &quot;Blue Current Bar&quot;,
+      &quot;Beverage&quot;,
+      &quot;26490.67&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,860 / $0.00011388</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>532 / $0.00004280</dd>
+                <dt>End-to-end latency</dt><dd>10,451 ms</dd>
+                <dt>Audit run ID</dt><dd>119</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q092</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Show Solstice&#x27;s onboard outlets by revenue across all completed voyages.</h2>
+          <section><h3>Natural-language answer</h3><p>**Solstice’s onboard outlets and their revenue from all completed voyages**
+
+| Outlet | Type | Revenue |
+|--------|------|---------|
+| Harbor Kitchen | Dining | $114,806.05 |
+| Voyager Experiences | Activities | $72,522.96 |
+| Swell Spa | Spa | $45,562.74 |
+| Compass Retail | Retail | $35,397.20 |
+| Blue Current Bar | Beverage | $26,139.14 |
+
+These are the only onboard outlets for the Solstice ship that generated revenue during completed voyages.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT s.ship_name, o.outlet_name, o.outlet_type, SUM(cl.line_amount) AS revenue
+FROM outlets o
+JOIN ships s ON o.ship_id = s.ship_id
+JOIN products p ON p.outlet_id = o.outlet_id
+JOIN charge_lines cl ON cl.product_id = p.product_id
+WHERE s.ship_name = &#x27;Solstice&#x27;
+GROUP BY s.ship_name, o.outlet_name, o.outlet_type
+ORDER BY revenue DESC</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;ship_name&quot;,
+    &quot;outlet_name&quot;,
+    &quot;outlet_type&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Solstice&quot;,
+      &quot;Harbor Kitchen&quot;,
+      &quot;Dining&quot;,
+      &quot;114806.05&quot;
+    ],
+    [
+      &quot;Solstice&quot;,
+      &quot;Voyager Experiences&quot;,
+      &quot;Activities&quot;,
+      &quot;72522.96&quot;
+    ],
+    [
+      &quot;Solstice&quot;,
+      &quot;Swell Spa&quot;,
+      &quot;Spa&quot;,
+      &quot;45562.74&quot;
+    ],
+    [
+      &quot;Solstice&quot;,
+      &quot;Compass Retail&quot;,
+      &quot;Retail&quot;,
+      &quot;35397.20&quot;
+    ],
+    [
+      &quot;Solstice&quot;,
+      &quot;Blue Current Bar&quot;,
+      &quot;Beverage&quot;,
+      &quot;26139.14&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,904 / $0.00012036</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>618 / $0.00006560</dd>
+                <dt>End-to-end latency</dt><dd>12,359 ms</dd>
+                <dt>Audit run ID</dt><dd>120</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q093</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Rank Aurora&#x27;s onboard outlets by revenue across its last three completed voyages.</h2>
+          <section><h3>Natural-language answer</h3><p>**Ranking of Aurora’s onboard outlets by revenue (last three completed voyages)**  
+
+1. **Harbor Kitchen** – Dining – **$77,152.94**  
+2. **Voyager Experiences** – Activities – **$48,866.66**  
+3. **Swell Spa** – Spa – **$36,216.02**  
+4. **Compass Retail** – Retail – **$34,964.37**  
+5. **Blue Current Bar** – Beverage – **$18,199.58**  
+
+These outlets are listed in descending order of total revenue generated across Aurora’s most recent three voyages.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_voyages AS (
+  SELECT v.voyage_id
+  FROM ships s
+  JOIN voyages v ON v.ship_id = s.ship_id
+  WHERE s.ship_name = &#x27;Aurora&#x27;
+  ORDER BY v.end_date DESC, v.voyage_id DESC
+  LIMIT 3
+)
+SELECT o.outlet_name,
+       o.outlet_type,
+       SUM(cl.line_amount) AS total_revenue,
+       RANK() OVER (ORDER BY SUM(cl.line_amount) DESC) AS revenue_rank
+FROM outlets o
+JOIN products p ON p.outlet_id = o.outlet_id
+JOIN charge_lines cl ON cl.product_id = p.product_id
+JOIN reservations r ON r.reservation_id = cl.reservation_id
+JOIN last_voyages lv ON lv.voyage_id = r.voyage_id
+GROUP BY o.outlet_id, o.outlet_name, o.outlet_type
+ORDER BY total_revenue DESC</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;outlet_name&quot;,
+    &quot;outlet_type&quot;,
+    &quot;total_revenue&quot;,
+    &quot;revenue_rank&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Harbor Kitchen&quot;,
+      &quot;Dining&quot;,
+      &quot;77152.94&quot;,
+      &quot;1&quot;
+    ],
+    [
+      &quot;Voyager Experiences&quot;,
+      &quot;Activities&quot;,
+      &quot;48866.66&quot;,
+      &quot;2&quot;
+    ],
+    [
+      &quot;Swell Spa&quot;,
+      &quot;Spa&quot;,
+      &quot;36216.02&quot;,
+      &quot;3&quot;
+    ],
+    [
+      &quot;Compass Retail&quot;,
+      &quot;Retail&quot;,
+      &quot;34964.37&quot;,
+      &quot;4&quot;
+    ],
+    [
+      &quot;Blue Current Bar&quot;,
+      &quot;Beverage&quot;,
+      &quot;18199.58&quot;,
+      &quot;5&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,107 / $0.00015069</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>599 / $0.00004921</dd>
+                <dt>End-to-end latency</dt><dd>11,815 ms</dd>
+                <dt>Audit run ID</dt><dd>121</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q094</span><span class='status'>Incorrect / failed</span><span>model_error</span></header>
+          <h2>Rank Horizon&#x27;s onboard outlets by revenue across its last three completed voyages.</h2>
+          <section><h3>Natural-language answer</h3><p>No natural-language answer was returned.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>No SQL was produced.</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [],
+  &quot;rows&quot;: []
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>No</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>0 / $0.00000000</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>0 / $0.00000000</dd>
+                <dt>End-to-end latency</dt><dd>17,849 ms</dd>
+                <dt>Audit run ID</dt><dd>122</dd></dl>
+            <h3>Error</h3><pre>model returned no usable content</pre>
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q095</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Rank Solstice&#x27;s onboard outlets by revenue across its last three completed voyages.</h2>
+          <section><h3>Natural-language answer</h3><p>**Ranking of Solstice’s onboard outlets by revenue (last three completed voyages)**  
+
+1. **Harbor Kitchen** – Dining – **$86,216.39**  
+2. **Voyager Experiences** – Activities – **$54,794.10**  
+3. **Swell Spa** – Spa – **$34,502.07**  
+4. **Compass Retail** – Retail – **$26,405.46**  
+5. **Blue Current Bar** – Beverage – **$19,035.07**  
+
+These figures represent the total revenue generated by each outlet across the ship’s most recent three voyages.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH last_three_voyages AS (
+  SELECT voyage_id
+  FROM voyages
+  WHERE ship_id = (SELECT ship_id FROM ships WHERE ship_code = &#x27;SOL&#x27;)
+  ORDER BY end_date DESC, voyage_id DESC
+  LIMIT 3
+)
+SELECT
+  o.outlet_name,
+  o.outlet_type,
+  SUM(cl.line_amount) AS revenue,
+  RANK() OVER (ORDER BY SUM(cl.line_amount) DESC) AS revenue_rank
+FROM charge_lines cl
+JOIN reservations r ON cl.reservation_id = r.reservation_id
+JOIN voyages v ON r.voyage_id = v.voyage_id
+JOIN products p ON cl.product_id = p.product_id
+JOIN outlets o ON p.outlet_id = o.outlet_id
+WHERE v.voyage_id IN (SELECT voyage_id FROM last_three_voyages)
+GROUP BY o.outlet_name, o.outlet_type
+ORDER BY revenue DESC</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;outlet_name&quot;,
+    &quot;outlet_type&quot;,
+    &quot;revenue&quot;,
+    &quot;revenue_rank&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Harbor Kitchen&quot;,
+      &quot;Dining&quot;,
+      &quot;86216.39&quot;,
+      &quot;1&quot;
+    ],
+    [
+      &quot;Voyager Experiences&quot;,
+      &quot;Activities&quot;,
+      &quot;54794.10&quot;,
+      &quot;2&quot;
+    ],
+    [
+      &quot;Swell Spa&quot;,
+      &quot;Spa&quot;,
+      &quot;34502.07&quot;,
+      &quot;3&quot;
+    ],
+    [
+      &quot;Compass Retail&quot;,
+      &quot;Retail&quot;,
+      &quot;26405.46&quot;,
+      &quot;4&quot;
+    ],
+    [
+      &quot;Blue Current Bar&quot;,
+      &quot;Beverage&quot;,
+      &quot;19035.07&quot;,
+      &quot;5&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,278 / $0.00017622</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>544 / $0.00004195</dd>
+                <dt>End-to-end latency</dt><dd>11,349 ms</dd>
+                <dt>Audit run ID</dt><dd>123</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q096</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Which outlet generated the most revenue on Aurora voyage VY-20260302-1?</h2>
+          <section><h3>Natural-language answer</h3><p>Harbor Kitchen, a Dining outlet, generated the highest revenue on the Aurora voyage VY‑20260302‑1, bringing in $27,232.51.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT o.outlet_name, o.outlet_type, SUM(cl.line_amount) AS revenue
+FROM voyages v
+JOIN ships s ON v.ship_id = s.ship_id
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+JOIN products p ON cl.product_id = p.product_id
+JOIN outlets o ON p.outlet_id = o.outlet_id
+WHERE v.voyage_code = &#x27;VY-20260302-1&#x27; AND s.ship_name = &#x27;Aurora&#x27;
+GROUP BY o.outlet_name, o.outlet_type
+ORDER BY revenue DESC
+LIMIT 1</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;outlet_name&quot;,
+    &quot;outlet_type&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Harbor Kitchen&quot;,
+      &quot;Dining&quot;,
+      &quot;27232.51&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,802 / $0.00010446</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>352 / $0.00002836</dd>
+                <dt>End-to-end latency</dt><dd>7,778 ms</dd>
+                <dt>Audit run ID</dt><dd>124</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q097</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Which outlet generated the most revenue on Horizon voyage VY-20260420-2?</h2>
+          <section><h3>Natural-language answer</h3><p>Harbor Kitchen, a Dining outlet, generated the most revenue on Horizon voyage VY‑20260420‑2, bringing in **$25,411.89**.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT o.outlet_name, o.outlet_type, SUM(cl.line_amount) AS revenue
+FROM voyages v
+JOIN ships s ON v.ship_id = s.ship_id
+JOIN reservations r ON r.voyage_id = v.voyage_id
+JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+JOIN products p ON p.product_id = cl.product_id
+JOIN outlets o ON o.outlet_id = p.outlet_id
+WHERE v.voyage_code = &#x27;VY-20260420-2&#x27; AND s.ship_code = &#x27;HOR&#x27;
+GROUP BY o.outlet_id, o.outlet_name, o.outlet_type
+ORDER BY revenue DESC
+LIMIT 1</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;outlet_name&quot;,
+    &quot;outlet_type&quot;,
+    &quot;revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Harbor Kitchen&quot;,
+      &quot;Dining&quot;,
+      &quot;25411.89&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,119 / $0.00015185</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>355 / $0.00002890</dd>
+                <dt>End-to-end latency</dt><dd>10,518 ms</dd>
+                <dt>Audit run ID</dt><dd>125</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run fail'>
+          <header><span class='id'>Q098</span><span class='status'>Incorrect / failed</span><span>success</span></header>
+          <h2>Which outlet generated the most revenue on Solstice voyage VY-20260601-3?</h2>
+          <section><h3>Natural-language answer</h3><p>Harbor Kitchen, a Dining outlet, generated the most revenue on Solstice voyage VY‑20260601‑3.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>WITH outlet_rev AS (
+  SELECT o.outlet_name, o.outlet_type, SUM(cl.line_amount) AS revenue
+  FROM voyages v
+  JOIN reservations r ON r.voyage_id = v.voyage_id
+  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id
+  JOIN products p ON p.product_id = cl.product_id
+  JOIN outlets o ON o.outlet_id = p.outlet_id
+  WHERE v.voyage_code = &#x27;VY-20260601-3&#x27;
+  GROUP BY o.outlet_name, o.outlet_type
+)
+SELECT outlet_name, outlet_type
+FROM outlet_rev
+ORDER BY revenue DESC
+LIMIT 1</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;outlet_name&quot;,
+    &quot;outlet_type&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Harbor Kitchen&quot;,
+      &quot;Dining&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Did not match</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>2,698 / $0.00023858</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>339 / $0.00002728</dd>
+                <dt>End-to-end latency</dt><dd>30,815 ms</dd>
+                <dt>Audit run ID</dt><dd>126</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q099</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>How much revenue did Harbor Kitchen generate across all completed voyages?</h2>
+          <section><h3>Natural-language answer</h3><p>Harbor Kitchen generated a total revenue of **$321,790.37** across all completed voyages.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT SUM(cl.line_amount) AS total_revenue
+FROM charge_lines cl
+JOIN products p ON cl.product_id = p.product_id
+JOIN outlets o ON p.outlet_id = o.outlet_id
+WHERE o.outlet_name = &#x27;Harbor Kitchen&#x27;</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;total_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;321790.37&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,571 / $0.00007053</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>300 / $0.00002708</dd>
+                <dt>End-to-end latency</dt><dd>3,966 ms</dd>
+                <dt>Audit run ID</dt><dd>127</dd></dl>
+            
+          </details>
+        </article>
+        <article class='run pass'>
+          <header><span class='id'>Q100</span><span class='status'>Correct</span><span>success</span></header>
+          <h2>Show the top three onboard outlets by revenue across all completed voyages.</h2>
+          <section><h3>Natural-language answer</h3><p>The three highest‑earning onboard outlets on completed voyages are:
+
+1. **Harbor Kitchen** – Dining outlet, generating **$321,790.37** in revenue.  
+2. **Voyager Experiences** – Activities outlet, generating **$206,827.64** in revenue.  
+3. **Swell Spa** – Spa outlet, generating **$154,512.25** in revenue.</p></section>
+          <details><summary>Evidence and tracking</summary>
+            <h3>Generated SQL</h3><pre>SELECT outlets.outlet_name, outlets.outlet_type, SUM(charge_lines.line_amount) AS total_revenue
+FROM outlets
+JOIN products ON outlets.outlet_id = products.outlet_id
+JOIN charge_lines ON products.product_id = charge_lines.product_id
+GROUP BY outlets.outlet_name, outlets.outlet_type
+ORDER BY total_revenue DESC
+LIMIT 3</pre>
+            <h3>Database result returned</h3><pre>{
+  &quot;columns&quot;: [
+    &quot;outlet_name&quot;,
+    &quot;outlet_type&quot;,
+    &quot;total_revenue&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Harbor Kitchen&quot;,
+      &quot;Dining&quot;,
+      &quot;321790.37&quot;
+    ],
+    [
+      &quot;Voyager Experiences&quot;,
+      &quot;Activities&quot;,
+      &quot;206827.64&quot;
+    ],
+    [
+      &quot;Swell Spa&quot;,
+      &quot;Spa&quot;,
+      &quot;154512.25&quot;
+    ]
+  ]
+}</pre>
+            <dl><dt>Answer-key result</dt><dd>Matched</dd>
+                <dt>Answer present</dt><dd>Yes</dd>
+                <dt>SQL-writing AI tokens / cost</dt><dd>1,749 / $0.00009711</dd>
+                <dt>Answer-writing AI tokens / cost</dt><dd>440 / $0.00004432</dd>
+                <dt>End-to-end latency</dt><dd>6,610 ms</dd>
+                <dt>Audit run ID</dt><dd>128</dd></dl>
+            
+          </details>
+        </article></body></html>

@@ -1,0 +1,4547 @@
+{
+  "evaluation": "Method 1 \u2014 frozen Q001\u2013Q100 evaluation",
+  "created_at": "2026-08-17T13:04:56.551138+00:00",
+  "session_id": "method1-100-question-final-20260817",
+  "model": "openai/gpt-oss-20b",
+  "one_attempt_per_question": true,
+  "retries": 0,
+  "completed": true,
+  "questions_completed": 100,
+  "passed": 77,
+  "failed": 23,
+  "usage": {
+    "sql_ai_tokens": 175148,
+    "answer_ai_tokens": 37223,
+    "total_tokens": 212371,
+    "sql_ai_cost": 0.010882675,
+    "answer_ai_cost": 0.0029383350000000003,
+    "total_cost": 0.01382101,
+    "total_latency_ms": 1042271
+  },
+  "tracking": {
+    "audit_database": "data/local/method1_100_question_evaluation_audit.sqlite3",
+    "answer_keys": "docs/benchmark/100-question-answer-keys.json",
+    "comparison": "frozen headed database rows; aliases and harmless extra columns tolerated"
+  },
+  "runs": [
+    {
+      "id": "Q001",
+      "question": "What is total onboard revenue across all completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT SUM(cl.line_amount) AS total_onboard_revenue\nFROM charge_lines cl",
+      "database_columns": [
+        "total_onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "882560.16"
+        ]
+      ],
+      "answer": "The total onboard revenue across all completed voyages is **$882,560.16**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1270,
+        "output_tokens": 191,
+        "cost": 5.427e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 222,
+        "output_tokens": 85,
+        "cost": 1.771e-05,
+        "error": null
+      },
+      "latency_ms": 2910,
+      "audit_run_id": 29
+    },
+    {
+      "id": "Q002",
+      "question": "Show onboard revenue for each ship across all completed voyages.",
+      "source": "existing",
+      "status": "success",
+      "passed": false,
+      "database_match": false,
+      "answer_present": true,
+      "sql": "SELECT s.ship_name, SUM(cl.line_amount) AS onboard_revenue\nFROM ships s\nJOIN voyages v ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nGROUP BY s.ship_name\nORDER BY s.ship_name",
+      "database_columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Aurora",
+          "287975.70"
+        ],
+        [
+          "Horizon",
+          "300156.37"
+        ],
+        [
+          "Solstice",
+          "294428.09"
+        ]
+      ],
+      "answer": "**Onboard revenue for each ship (across all completed voyages):**\n\n- **Aurora** \u2013 $287,975.70  \n- **Horizon** \u2013 $300,156.37  \n- **Solstice** \u2013 $294,428.09",
+      "error": null,
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1271,
+        "output_tokens": 396,
+        "cost": 8.505e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 255,
+        "output_tokens": 161,
+        "cost": 2.94e-05,
+        "error": null
+      },
+      "latency_ms": 5569,
+      "audit_run_id": 30
+    },
+    {
+      "id": "Q003",
+      "question": "Which ship generated the most onboard revenue, and how much?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT s.ship_name, SUM(cl.line_amount) AS revenue\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN voyages v ON r.voyage_id = v.voyage_id\nJOIN ships s ON v.ship_id = s.ship_id\nGROUP BY s.ship_name\nORDER BY revenue DESC\nLIMIT 1",
+      "database_columns": [
+        "ship_name",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Horizon",
+          "300156.37"
+        ]
+      ],
+      "answer": "The ship that generated the most onboard revenue is **Horizon**, with a total revenue of **$300,156.37**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1272,
+        "output_tokens": 369,
+        "cost": 8.103e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 234,
+        "output_tokens": 116,
+        "cost": 2.266e-05,
+        "error": null
+      },
+      "latency_ms": 9470,
+      "audit_run_id": 31
+    },
+    {
+      "id": "Q004",
+      "question": "Which ship generated the least onboard revenue, and how much?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT ships.ship_name, SUM(charge_lines.line_amount) AS total_revenue\nFROM ships\nJOIN voyages ON voyages.ship_id = ships.ship_id\nJOIN reservations ON reservations.voyage_id = voyages.voyage_id\nJOIN charge_lines ON charge_lines.reservation_id = reservations.reservation_id\nGROUP BY ships.ship_id, ships.ship_name\nORDER BY total_revenue ASC\nLIMIT 1",
+      "database_columns": [
+        "ship_name",
+        "total_revenue"
+      ],
+      "database_rows": [
+        [
+          "Aurora",
+          "287975.70"
+        ]
+      ],
+      "answer": "The ship that generated the lowest onboard revenue is **Aurora**, with a total revenue of **$287,975.70**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1272,
+        "output_tokens": 429,
+        "cost": 8.987e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 235,
+        "output_tokens": 123,
+        "cost": 3.154e-05,
+        "error": null
+      },
+      "latency_ms": 30525,
+      "audit_run_id": 32
+    },
+    {
+      "id": "Q005",
+      "question": "How much onboard revenue did Aurora generate across all completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT SUM(cl.line_amount) AS total_revenue\nFROM ships s\nJOIN voyages v ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nWHERE s.ship_name = 'Aurora'",
+      "database_columns": [
+        "total_revenue"
+      ],
+      "database_rows": [
+        [
+          "287975.70"
+        ]
+      ],
+      "answer": "Aurora generated a total onboard revenue of **$287,975.70** across all completed voyages.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1272,
+        "output_tokens": 224,
+        "cost": 5.912e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 227,
+        "output_tokens": 71,
+        "cost": 2.186e-05,
+        "error": null
+      },
+      "latency_ms": 17819,
+      "audit_run_id": 33
+    },
+    {
+      "id": "Q006",
+      "question": "How much onboard revenue did Horizon generate across all completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT SUM(cl.line_amount) AS total_revenue\nFROM ships s\nJOIN voyages v ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nWHERE s.ship_name = 'Horizon'\n  AND v.status = 'completed'\n  AND r.reservation_status = 'completed'",
+      "database_columns": [
+        "total_revenue"
+      ],
+      "database_rows": [
+        [
+          "300156.37"
+        ]
+      ],
+      "answer": "Horizon generated a total onboard revenue of **$300,156.37** across all completed voyages.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1272,
+        "output_tokens": 280,
+        "cost": 6.752e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 224,
+        "output_tokens": 76,
+        "cost": 2.708e-05,
+        "error": null
+      },
+      "latency_ms": 3270,
+      "audit_run_id": 34
+    },
+    {
+      "id": "Q007",
+      "question": "How much onboard revenue did Solstice generate across all completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT SUM(cl.line_amount) AS onboard_revenue\nFROM ships s\nJOIN voyages v ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nWHERE s.ship_name = 'Solstice'",
+      "database_columns": [
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "294428.09"
+        ]
+      ],
+      "answer": "Solstice generated **$294,428.09** in onboard revenue across all completed voyages.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1273,
+        "output_tokens": 383,
+        "cost": 8.3e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 229,
+        "output_tokens": 120,
+        "cost": 2.295e-05,
+        "error": null
+      },
+      "latency_ms": 6030,
+      "audit_run_id": 35
+    },
+    {
+      "id": "Q008",
+      "question": "Rank all ships by onboard revenue across all completed voyages, highest first.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT\n    s.ship_name,\n    SUM(cl.line_amount) AS revenue\nFROM ships s\nJOIN voyages v ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nGROUP BY s.ship_name\nORDER BY revenue DESC",
+      "database_columns": [
+        "ship_name",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Horizon",
+          "300156.37"
+        ],
+        [
+          "Solstice",
+          "294428.09"
+        ],
+        [
+          "Aurora",
+          "287975.70"
+        ]
+      ],
+      "answer": "**Onboard revenue ranking (highest first)**  \n\n1. **Horizon** \u2013 $300,156.37  \n2. **Solstice** \u2013 $294,428.09  \n3. **Aurora** \u2013 $287,975.70  \n\nThese figures represent the total revenue generated on all completed voyages for each ship.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1274,
+        "output_tokens": 410,
+        "cost": 8.708e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 256,
+        "output_tokens": 183,
+        "cost": 4.318e-05,
+        "error": null
+      },
+      "latency_ms": 7284,
+      "audit_run_id": 36
+    },
+    {
+      "id": "Q009",
+      "question": "Show total onboard revenue for Aurora, Horizon, and Solstice in alphabetical ship order.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT s.ship_name, SUM(cl.line_amount) AS total_revenue\nFROM ships s\nJOIN voyages v ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nGROUP BY s.ship_name\nORDER BY s.ship_name",
+      "database_columns": [
+        "ship_name",
+        "total_revenue"
+      ],
+      "database_rows": [
+        [
+          "Aurora",
+          "287975.70"
+        ],
+        [
+          "Horizon",
+          "300156.37"
+        ],
+        [
+          "Solstice",
+          "294428.09"
+        ]
+      ],
+      "answer": "The onboard revenue totals for the three ships are:\n\n- **Aurora** \u2013 $287,975.70  \n- **Horizon** \u2013 $300,156.37  \n- **Solstice** \u2013 $294,428.09  \n\nThese figures are listed in alphabetical order by ship name.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1277,
+        "output_tokens": 339,
+        "cost": 7.652e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 247,
+        "output_tokens": 136,
+        "cost": 2.645e-05,
+        "error": null
+      },
+      "latency_ms": 5209,
+      "audit_run_id": 37
+    },
+    {
+      "id": "Q010",
+      "question": "Which two ships generated the most onboard revenue across all completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT s.ship_name, SUM(cl.line_amount) AS total_revenue\nFROM ships s\nJOIN voyages v ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nGROUP BY s.ship_name\nORDER BY total_revenue DESC\nLIMIT 2",
+      "database_columns": [
+        "ship_name",
+        "total_revenue"
+      ],
+      "database_rows": [
+        [
+          "Horizon",
+          "300156.37"
+        ],
+        [
+          "Solstice",
+          "294428.09"
+        ]
+      ],
+      "answer": "The two ships that generated the highest onboard revenue across all completed voyages are:\n\n- **Horizon** \u2013 $300,156.37  \n- **Solstice** \u2013 $294,428.09",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1273,
+        "output_tokens": 286,
+        "cost": 6.845e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 246,
+        "output_tokens": 96,
+        "cost": 2.712e-05,
+        "error": null
+      },
+      "latency_ms": 23830,
+      "audit_run_id": 38
+    },
+    {
+      "id": "Q011",
+      "question": "Which ship ranked second in onboard revenue across all completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": false,
+      "database_match": false,
+      "answer_present": true,
+      "sql": "SELECT ship_name\nFROM (\n  SELECT s.ship_name,\n         SUM(cl.line_amount) AS revenue,\n         RANK() OVER (ORDER BY SUM(cl.line_amount) DESC) AS rnk\n  FROM ships s\n  JOIN voyages v ON v.ship_id = s.ship_id\n  JOIN reservations r ON r.voyage_id = v.voyage_id\n  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n  GROUP BY s.ship_id, s.ship_name\n) t\nWHERE rnk = 2",
+      "database_columns": [
+        "ship_name"
+      ],
+      "database_rows": [
+        [
+          "Solstice"
+        ]
+      ],
+      "answer": "The ship that ranked second in onboard revenue across all completed voyages is **Solstice**.",
+      "error": null,
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1272,
+        "output_tokens": 510,
+        "cost": 0.00010202
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 211,
+        "output_tokens": 64,
+        "cost": 1.529e-05,
+        "error": null
+      },
+      "latency_ms": 7239,
+      "audit_run_id": 39
+    },
+    {
+      "id": "Q012",
+      "question": "Give the highest-revenue ship and the next-highest-revenue ship, with both totals.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT s.ship_name, SUM(cl.line_amount) AS total_revenue\nFROM ships s\nJOIN voyages v ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nGROUP BY s.ship_id, s.ship_name\nORDER BY total_revenue DESC\nLIMIT 2",
+      "database_columns": [
+        "ship_name",
+        "total_revenue"
+      ],
+      "database_rows": [
+        [
+          "Horizon",
+          "300156.37"
+        ],
+        [
+          "Solstice",
+          "294428.09"
+        ]
+      ],
+      "answer": "The highest\u2011revenue ship is **Horizon**, with a total revenue of **$300,156.37**.  \nThe next highest\u2011revenue ship is **Solstice**, with a total revenue of **$294,428.09**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1279,
+        "output_tokens": 367,
+        "cost": 8.078e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 236,
+        "output_tokens": 166,
+        "cost": 6.618e-05,
+        "error": null
+      },
+      "latency_ms": 6461,
+      "audit_run_id": 40
+    },
+    {
+      "id": "Q013",
+      "question": "Show total onboard revenue for each ship, highest first.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT s.ship_name, SUM(cl.line_amount) AS total_revenue\nFROM ships s\nJOIN voyages v ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nGROUP BY s.ship_id, s.ship_name\nORDER BY total_revenue DESC",
+      "database_columns": [
+        "ship_name",
+        "total_revenue"
+      ],
+      "database_rows": [
+        [
+          "Horizon",
+          "300156.37"
+        ],
+        [
+          "Solstice",
+          "294428.09"
+        ],
+        [
+          "Aurora",
+          "287975.70"
+        ]
+      ],
+      "answer": "The onboard revenue by ship, ranked from highest to lowest, is:\n\n- **Horizon** \u2013 $300,156.37  \n- **Solstice** \u2013 $294,428.09  \n- **Aurora** \u2013 $287,975.70  \n\nThese figures represent the total revenue generated from onboard services for each ship.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1271,
+        "output_tokens": 334,
+        "cost": 7.559e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 254,
+        "output_tokens": 158,
+        "cost": 6.645e-05,
+        "error": null
+      },
+      "latency_ms": 4518,
+      "audit_run_id": 41
+    },
+    {
+      "id": "Q014",
+      "question": "Show each ship's total onboard revenue and rank it from highest to lowest.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT\n    s.ship_name,\n    SUM(cl.line_amount) AS total_revenue,\n    RANK() OVER (ORDER BY SUM(cl.line_amount) DESC) AS revenue_rank\nFROM ships s\nJOIN voyages v ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nGROUP BY s.ship_id, s.ship_name\nORDER BY total_revenue DESC",
+      "database_columns": [
+        "ship_name",
+        "total_revenue",
+        "revenue_rank"
+      ],
+      "database_rows": [
+        [
+          "Horizon",
+          "300156.37",
+          "1"
+        ],
+        [
+          "Solstice",
+          "294428.09",
+          "2"
+        ],
+        [
+          "Aurora",
+          "287975.70",
+          "3"
+        ]
+      ],
+      "answer": "The table shows the top three ships by total onboard revenue:\n\n1. **Horizon** \u2013 $300,156.37 (rank\u202f1)  \n2. **Solstice** \u2013 $294,428.09 (rank\u202f2)  \n3. **Aurora** \u2013 $287,975.70 (rank\u202f3)  \n\nThese figures represent each ship\u2019s cumulative revenue from onboard activities, ordered from highest to lowest.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1275,
+        "output_tokens": 362,
+        "cost": 7.991e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 272,
+        "output_tokens": 174,
+        "cost": 3.17e-05,
+        "error": null
+      },
+      "latency_ms": 7130,
+      "audit_run_id": 42
+    },
+    {
+      "id": "Q015",
+      "question": "Between Aurora and Horizon, which ship generated more onboard revenue, and by how much?",
+      "source": "existing",
+      "status": "success",
+      "passed": false,
+      "database_match": false,
+      "answer_present": true,
+      "sql": "WITH ship_rev AS (\n  SELECT s.ship_name, SUM(cl.line_amount) AS revenue\n  FROM ships s\n  JOIN voyages v ON v.ship_id = s.ship_id\n  JOIN reservations r ON r.voyage_id = v.voyage_id\n  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n  WHERE s.ship_code IN ('AUR', 'HOR')\n  GROUP BY s.ship_name\n)\nSELECT sr.ship_name,\n       sr.revenue,\n       sr.revenue - (SELECT revenue FROM ship_rev WHERE ship_name <> sr.ship_name) AS difference\nFROM ship_rev sr\nORDER BY sr.revenue DESC\nLIMIT 1",
+      "database_columns": [
+        "ship_name",
+        "revenue",
+        "difference"
+      ],
+      "database_rows": [
+        [
+          "Horizon",
+          "300156.37",
+          "12180.67"
+        ]
+      ],
+      "answer": "Horizon generated more onboard revenue than Aurora, with a difference of **$12,180.67**. Horizon\u2019s onboard revenue was **$300,156.37**.",
+      "error": null,
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1277,
+        "output_tokens": 719,
+        "cost": 0.00013352
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 248,
+        "output_tokens": 263,
+        "cost": 4.513e-05,
+        "error": null
+      },
+      "latency_ms": 11378,
+      "audit_run_id": 43
+    },
+    {
+      "id": "Q016",
+      "question": "Give the voyage code, ship name, and total revenue for the voyage with the highest revenue.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH voyage_revenue AS (\n  SELECT v.voyage_id,\n         v.voyage_code,\n         s.ship_name,\n         SUM(cl.line_amount) AS total_revenue\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  JOIN reservations r ON r.voyage_id = v.voyage_id\n  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n  GROUP BY v.voyage_id, v.voyage_code, s.ship_name\n)\nSELECT voyage_code,\n       ship_name,\n       total_revenue\nFROM voyage_revenue\nORDER BY total_revenue DESC, voyage_id DESC\nLIMIT 1",
+      "database_columns": [
+        "voyage_code",
+        "ship_name",
+        "total_revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20250217-2",
+          "Horizon",
+          "76855.57"
+        ]
+      ],
+      "answer": "The voyage with the highest revenue is:\n\n- **Voyage code:** VY-20250217-2  \n- **Ship name:** Horizon  \n- **Total revenue:** $76,855.57",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1279,
+        "output_tokens": 649,
+        "cost": 0.00012308
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 244,
+        "output_tokens": 77,
+        "cost": 1.81e-05,
+        "error": null
+      },
+      "latency_ms": 7915,
+      "audit_run_id": 44
+    },
+    {
+      "id": "Q017",
+      "question": "How much onboard revenue did Aurora generate on its most recent completed voyage?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH recent_voyage AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Aurora'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 1\n)\nSELECT SUM(cl.line_amount) AS onboard_revenue\nFROM recent_voyage rv\nJOIN reservations r ON r.voyage_id = rv.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id",
+      "database_columns": [
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "74687.30"
+        ]
+      ],
+      "answer": "The most recent completed voyage of Aurora generated **$74,687.30** in onboard revenue.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1274,
+        "output_tokens": 1039,
+        "cost": 0.00018143
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 229,
+        "output_tokens": 77,
+        "cost": 2.071e-05,
+        "error": null
+      },
+      "latency_ms": 11427,
+      "audit_run_id": 45
+    },
+    {
+      "id": "Q018",
+      "question": "How much onboard revenue did Horizon generate on its most recent completed voyage?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH recent_voyage AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Horizon'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 1\n)\nSELECT SUM(cl.line_amount) AS onboard_revenue\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN recent_voyage rv ON r.voyage_id = rv.voyage_id",
+      "database_columns": [
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "73460.80"
+        ]
+      ],
+      "answer": "Horizon generated **$73,460.80** in onboard revenue on its most recent completed voyage.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1274,
+        "output_tokens": 423,
+        "cost": 8.903e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 230,
+        "output_tokens": 78,
+        "cost": 1.796e-05,
+        "error": null
+      },
+      "latency_ms": 6236,
+      "audit_run_id": 46
+    },
+    {
+      "id": "Q019",
+      "question": "How much onboard revenue did Solstice generate on its most recent completed voyage?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH recent_voyage AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Solstice'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 1\n)\nSELECT SUM(cl.line_amount) AS revenue\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN recent_voyage rv ON r.voyage_id = rv.voyage_id",
+      "database_columns": [
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "73506.77"
+        ]
+      ],
+      "answer": "Solstice generated **$73,506.77** in onboard revenue on its most recent completed voyage.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Groq",
+        "input_tokens": 1275,
+        "output_tokens": 485,
+        "cost": 0.000241125
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 229,
+        "output_tokens": 88,
+        "cost": 2.5e-05,
+        "error": null
+      },
+      "latency_ms": 18164,
+      "audit_run_id": 47
+    },
+    {
+      "id": "Q020",
+      "question": "How much onboard revenue did Aurora generate across its last two completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n    SELECT voyage_id\n    FROM voyages\n    WHERE ship_id = (SELECT ship_id FROM ships WHERE ship_name = 'Aurora')\n    ORDER BY end_date DESC, voyage_id DESC\n    LIMIT 2\n)\nSELECT SUM(cl.line_amount) AS total_revenue\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN last_voyages lv ON r.voyage_id = lv.voyage_id",
+      "database_columns": [
+        "total_revenue"
+      ],
+      "database_rows": [
+        [
+          "145414.05"
+        ]
+      ],
+      "answer": "Aurora generated a total onboard revenue of **$145,414.05** across its last two completed voyages.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "DeepInfra",
+        "input_tokens": 1261,
+        "output_tokens": 548,
+        "cost": 0.00011455
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 229,
+        "output_tokens": 80,
+        "cost": 3.603e-05,
+        "error": null
+      },
+      "latency_ms": 6395,
+      "audit_run_id": 48
+    },
+    {
+      "id": "Q021",
+      "question": "How much onboard revenue did Horizon generate across its last two completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_two AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Horizon'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 2\n)\nSELECT SUM(cl.line_amount) AS total_revenue\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN voyages v ON r.voyage_id = v.voyage_id\nWHERE v.voyage_id IN (SELECT voyage_id FROM last_two)",
+      "database_columns": [
+        "total_revenue"
+      ],
+      "database_rows": [
+        [
+          "149342.00"
+        ]
+      ],
+      "answer": "Horizon generated a total onboard revenue of **$149,342.00** across its last two completed voyages.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "DeepInfra",
+        "input_tokens": 1261,
+        "output_tokens": 658,
+        "cost": 0.00012995
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 229,
+        "output_tokens": 80,
+        "cost": 2.116e-05,
+        "error": null
+      },
+      "latency_ms": 7597,
+      "audit_run_id": 49
+    },
+    {
+      "id": "Q022",
+      "question": "How much onboard revenue did Solstice generate across its last two completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Solstice'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 2\n)\nSELECT SUM(cl.line_amount) AS total_revenue\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nWHERE r.voyage_id IN (SELECT voyage_id FROM last_voyages)",
+      "database_columns": [
+        "total_revenue"
+      ],
+      "database_rows": [
+        [
+          "148630.23"
+        ]
+      ],
+      "answer": "The onboard revenue generated by Solstice across its last two completed voyages was **$148,630.23**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "DeepInfra",
+        "input_tokens": 1262,
+        "output_tokens": 583,
+        "cost": 0.00011948
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 230,
+        "output_tokens": 81,
+        "cost": 2.135e-05,
+        "error": null
+      },
+      "latency_ms": 12355,
+      "audit_run_id": 50
+    },
+    {
+      "id": "Q023",
+      "question": "How much onboard revenue did Aurora generate across its last three completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Aurora'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 3\n)\nSELECT SUM(cl.line_amount) AS total_revenue\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN last_voyages lv ON r.voyage_id = lv.voyage_id",
+      "database_columns": [
+        "total_revenue"
+      ],
+      "database_rows": [
+        [
+          "215399.57"
+        ]
+      ],
+      "answer": "Aurora generated a total onboard revenue of **$215,399.57** across its last three completed voyages.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1274,
+        "output_tokens": 472,
+        "cost": 9.638e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 216,
+        "output_tokens": 80,
+        "cost": 1.768e-05,
+        "error": null
+      },
+      "latency_ms": 6129,
+      "audit_run_id": 51
+    },
+    {
+      "id": "Q024",
+      "question": "How much onboard revenue did Horizon generate across its last three completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Horizon'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 3\n)\nSELECT SUM(cl.line_amount) AS total_revenue\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN voyages v ON r.voyage_id = v.voyage_id\nWHERE v.voyage_id IN (SELECT voyage_id FROM last_voyages)",
+      "database_columns": [
+        "total_revenue"
+      ],
+      "database_rows": [
+        [
+          "223300.80"
+        ]
+      ],
+      "answer": "Horizon generated a total onboard revenue of **$223,300.80** across its last three completed voyages.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1274,
+        "output_tokens": 825,
+        "cost": 0.00014933
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 229,
+        "output_tokens": 80,
+        "cost": 4.1175e-05,
+        "error": null
+      },
+      "latency_ms": 9005,
+      "audit_run_id": 52
+    },
+    {
+      "id": "Q025",
+      "question": "How much onboard revenue did Solstice generate across its last three completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Solstice'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 3\n)\nSELECT SUM(cl.line_amount) AS total_revenue\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nWHERE r.voyage_id IN (SELECT voyage_id FROM last_voyages)",
+      "database_columns": [
+        "total_revenue"
+      ],
+      "database_rows": [
+        [
+          "220953.09"
+        ]
+      ],
+      "answer": "The onboard revenue generated by Solstice across its last three completed voyages was **$220,953.09**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1275,
+        "output_tokens": 538,
+        "cost": 0.00010631
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 217,
+        "output_tokens": 81,
+        "cost": 1.785e-05,
+        "error": null
+      },
+      "latency_ms": 8069,
+      "audit_run_id": 53
+    },
+    {
+      "id": "Q026",
+      "question": "Show onboard revenue by voyage for Aurora's last three completed voyages in chronological order.",
+      "source": "existing",
+      "status": "success",
+      "passed": false,
+      "database_match": false,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id, v.voyage_code, v.start_date\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Aurora'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 3\n),\nrevenue_by_voyage AS (\n  SELECT lv.voyage_id, lv.voyage_code, lv.start_date,\n         SUM(cl.line_amount) AS revenue\n  FROM last_voyages lv\n  JOIN reservations r ON r.voyage_id = lv.voyage_id\n  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n  GROUP BY lv.voyage_id, lv.voyage_code, lv.start_date\n)\nSELECT voyage_code, revenue\nFROM revenue_by_voyage\nORDER BY start_date ASC",
+      "database_columns": [
+        "voyage_code",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20250519-1",
+          "69985.52"
+        ],
+        [
+          "VY-20251006-1",
+          "70726.75"
+        ],
+        [
+          "VY-20260302-1",
+          "74687.30"
+        ]
+      ],
+      "answer": "The last three completed voyages for Aurora, listed from earliest to latest, generated the following onboard revenues:\n\n| Voyage code | Onboard revenue |\n|-------------|-----------------|\n| VY\u201120250519\u20111 | $69,985.52 |\n| VY\u201120251006\u20111 | $70,726.75 |\n| VY\u201120260302\u20111 | $74,687.30 |",
+      "error": null,
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1276,
+        "output_tokens": 854,
+        "cost": 0.0001539
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 277,
+        "output_tokens": 282,
+        "cost": 4.885e-05,
+        "error": null
+      },
+      "latency_ms": 22917,
+      "audit_run_id": 54
+    },
+    {
+      "id": "Q027",
+      "question": "Show onboard revenue by voyage for Horizon's last three completed voyages in chronological order.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id, v.voyage_code, v.start_date\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Horizon'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 3\n)\nSELECT lv.voyage_code,\n       lv.start_date,\n       SUM(cl.line_amount) AS revenue\nFROM last_voyages lv\nJOIN reservations r ON r.voyage_id = lv.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nGROUP BY lv.voyage_id, lv.voyage_code, lv.start_date\nORDER BY lv.start_date ASC",
+      "database_columns": [
+        "voyage_code",
+        "start_date",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20250707-2",
+          "2025-07-07",
+          "73958.80"
+        ],
+        [
+          "VY-20251124-2",
+          "2025-11-24",
+          "75881.20"
+        ],
+        [
+          "VY-20260420-2",
+          "2026-04-20",
+          "73460.80"
+        ]
+      ],
+      "answer": "**Onboard revenue for Horizon\u2019s last three completed voyages (chronological order)**  \n\n| Voyage code | Start date | Revenue |\n|-------------|------------|---------|\n| VY\u201120250707\u20112 | 2025\u201107\u201107 | $73,958.80 |\n| VY\u201120251124\u20112 | 2025\u201111\u201124 | $75,881.20 |\n| VY\u201120260420\u20112 | 2026\u201104\u201120 | $73,460.80 |\n\nThese are the most recent completed voyages, listed from earliest to latest.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1276,
+        "output_tokens": 637,
+        "cost": 0.00012135
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 300,
+        "output_tokens": 350,
+        "cost": 5.45e-05,
+        "error": null
+      },
+      "latency_ms": 9640,
+      "audit_run_id": 55
+    },
+    {
+      "id": "Q028",
+      "question": "Show onboard revenue by voyage for Solstice's last three completed voyages in chronological order.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Solstice'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 3\n)\nSELECT lv.voyage_code,\n       lv.start_date,\n       lv.end_date,\n       COALESCE(SUM(cl.line_amount), 0) AS onboard_revenue\nFROM last_voyages lv\nLEFT JOIN reservations r ON r.voyage_id = lv.voyage_id\nLEFT JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nGROUP BY lv.voyage_id, lv.voyage_code, lv.start_date, lv.end_date\nORDER BY lv.start_date ASC",
+      "database_columns": [
+        "voyage_code",
+        "start_date",
+        "end_date",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20250825-3",
+          "2025-08-25",
+          "2025-09-01",
+          "72322.86"
+        ],
+        [
+          "VY-20260112-3",
+          "2026-01-12",
+          "2026-01-19",
+          "75123.46"
+        ],
+        [
+          "VY-20260601-3",
+          "2026-06-01",
+          "2026-06-08",
+          "73506.77"
+        ]
+      ],
+      "answer": "**Onboard revenue for Solstice\u2019s last three completed voyages (chronological order)**  \n\n| Voyage | Start date | End date | Onboard revenue |\n|--------|------------|----------|-----------------|\n| VY\u201120250825\u20113 | 2025\u201108\u201125 | 2025\u201109\u201101 | $72,322.86 |\n| VY\u201120260112\u20113 | 2026\u201101\u201112 | 2026\u201101\u201119 | $75,123.46 |\n| VY\u201120260601\u20113 | 2026\u201106\u201101 | 2026\u201106\u201108 | $73,506.77 |\n\nThese are the most recent completed voyages, listed from earliest to latest.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1277,
+        "output_tokens": 740,
+        "cost": 0.00013683
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 331,
+        "output_tokens": 291,
+        "cost": 4.776e-05,
+        "error": null
+      },
+      "latency_ms": 9521,
+      "audit_run_id": 56
+    },
+    {
+      "id": "Q029",
+      "question": "Which of Aurora's last three completed voyages generated the most onboard revenue?",
+      "source": "existing",
+      "status": "success",
+      "passed": false,
+      "database_match": false,
+      "answer_present": true,
+      "sql": "WITH last_three AS (\n    SELECT v.voyage_id, v.voyage_code, v.ship_id, v.end_date\n    FROM voyages v\n    JOIN ships s ON v.ship_id = s.ship_id\n    WHERE s.ship_name = 'Aurora'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n)\nSELECT s.ship_name,\n       v.voyage_code,\n       SUM(cl.line_amount) AS revenue\nFROM last_three v\nJOIN ships s ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nGROUP BY s.ship_name, v.voyage_code\nORDER BY revenue DESC\nLIMIT 1",
+      "database_columns": [
+        "ship_name",
+        "voyage_code",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Aurora",
+          "VY-20260302-1",
+          "74687.30"
+        ]
+      ],
+      "answer": "The most revenue\u2011generating voyage among Aurora\u2019s last three completed trips was **Voyage\u202fVY\u201120260302\u20111**, which earned **$74,687.30** in onboard revenue.",
+      "error": null,
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1274,
+        "output_tokens": 713,
+        "cost": 0.00013269
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 251,
+        "output_tokens": 141,
+        "cost": 2.692e-05,
+        "error": null
+      },
+      "latency_ms": 8815,
+      "audit_run_id": 57
+    },
+    {
+      "id": "Q030",
+      "question": "Which of Horizon's last three completed voyages generated the most onboard revenue?",
+      "source": "existing",
+      "status": "success",
+      "passed": false,
+      "database_match": false,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id, v.voyage_code\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_code = 'HOR'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 3\n),\nvoyage_revenue AS (\n  SELECT lv.voyage_id, lv.voyage_code,\n         SUM(cl.line_amount) AS revenue\n  FROM last_voyages lv\n  JOIN reservations r ON r.voyage_id = lv.voyage_id\n  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n  GROUP BY lv.voyage_id, lv.voyage_code\n)\nSELECT voyage_code, revenue\nFROM voyage_revenue\nORDER BY revenue DESC\nLIMIT 1",
+      "database_columns": [
+        "voyage_code",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20251124-2",
+          "75881.20"
+        ]
+      ],
+      "answer": "The most lucrative of Horizon\u2019s last three completed voyages was **VY\u201120251124\u20112**, which generated **$75,881.20** in onboard revenue.",
+      "error": null,
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1274,
+        "output_tokens": 583,
+        "cost": 0.00011319
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 240,
+        "output_tokens": 145,
+        "cost": 3.855e-05,
+        "error": null
+      },
+      "latency_ms": 6371,
+      "audit_run_id": 58
+    },
+    {
+      "id": "Q031",
+      "question": "Which of Solstice's last three completed voyages generated the most onboard revenue?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Solstice'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 3\n),\nvoyage_revenue AS (\n  SELECT lv.voyage_id, lv.voyage_code, lv.start_date, lv.end_date,\n         SUM(cl.line_amount) AS revenue\n  FROM last_voyages lv\n  JOIN reservations r ON r.voyage_id = lv.voyage_id\n  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n  GROUP BY lv.voyage_id, lv.voyage_code, lv.start_date, lv.end_date\n)\nSELECT voyage_code, start_date, end_date, revenue\nFROM voyage_revenue\nORDER BY revenue DESC\nLIMIT 1",
+      "database_columns": [
+        "voyage_code",
+        "start_date",
+        "end_date",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20260112-3",
+          "2026-01-12",
+          "2026-01-19",
+          "75123.46"
+        ]
+      ],
+      "answer": "The most lucrative of Solstice\u2019s last three completed voyages was **voyage VY\u201120260112\u20113**.  \n- **Dates:** 12\u202fJanuary\u202f2026 \u2013 19\u202fJanuary\u202f2026  \n- **Onboard revenue:** **$75,123.46**  \n\nNo other completed voyages from the last three were returned, so this voyage leads the group in revenue.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1275,
+        "output_tokens": 749,
+        "cost": 0.00013812
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 265,
+        "output_tokens": 251,
+        "cost": 5.62e-05,
+        "error": null
+      },
+      "latency_ms": 9174,
+      "audit_run_id": 59
+    },
+    {
+      "id": "Q032",
+      "question": "Show onboard revenue by voyage for Aurora's last four completed voyages in chronological order.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Aurora'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 4\n)\nSELECT s.ship_name,\n       lv.voyage_code,\n       lv.start_date,\n       lv.end_date,\n       COALESCE(SUM(cl.line_amount), 0) AS revenue\nFROM last_voyages lv\nJOIN voyages v ON lv.voyage_id = v.voyage_id\nJOIN ships s ON v.ship_id = s.ship_id\nLEFT JOIN reservations r ON r.voyage_id = v.voyage_id\nLEFT JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nGROUP BY s.ship_name, lv.voyage_code, lv.start_date, lv.end_date\nORDER BY lv.start_date ASC",
+      "database_columns": [
+        "ship_name",
+        "voyage_code",
+        "start_date",
+        "end_date",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Aurora",
+          "VY-20250106-1",
+          "2025-01-06",
+          "2025-01-13",
+          "72576.13"
+        ],
+        [
+          "Aurora",
+          "VY-20250519-1",
+          "2025-05-19",
+          "2025-05-26",
+          "69985.52"
+        ],
+        [
+          "Aurora",
+          "VY-20251006-1",
+          "2025-10-06",
+          "2025-10-13",
+          "70726.75"
+        ],
+        [
+          "Aurora",
+          "VY-20260302-1",
+          "2026-03-02",
+          "2026-03-09",
+          "74687.30"
+        ]
+      ],
+      "answer": "**Onboard revenue for Aurora\u2019s last four completed voyages (chronological order)**  \n\n| Voyage | Start date | End date | Revenue (USD) |\n|--------|------------|----------|---------------|\n| VY\u201120250106\u20111 | 2025\u201101\u201106 | 2025\u201101\u201113 | 72,576.13 |\n| VY\u201120250519\u20111 | 2025\u201105\u201119 | 2025\u201105\u201126 | 69,985.52 |\n| VY\u201120251006\u20111 | 2025\u201110\u201106 | 2025\u201110\u201113 | 70,726.75 |\n| VY\u201120260302\u20111 | 2026\u201103\u201102 | 2026\u201103\u201109 | 74,687.30 |\n\nThese are the most recent four voyages completed by the ship *Aurora*, listed from earliest to latest, with the onboard revenue earned on each voyage.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1276,
+        "output_tokens": 763,
+        "cost": 0.00014009
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 380,
+        "output_tokens": 265,
+        "cost": 4.585e-05,
+        "error": null
+      },
+      "latency_ms": 9394,
+      "audit_run_id": 60
+    },
+    {
+      "id": "Q033",
+      "question": "Show onboard revenue by voyage for Horizon's last four completed voyages in chronological order.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_code = 'HOR'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 4\n),\nrevenue_by_voyage AS (\n  SELECT lv.voyage_id, lv.voyage_code, lv.start_date, lv.end_date,\n         COALESCE(SUM(cl.line_amount), 0) AS onboard_revenue\n  FROM last_voyages lv\n  LEFT JOIN reservations r ON r.voyage_id = lv.voyage_id\n  LEFT JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n  GROUP BY lv.voyage_id, lv.voyage_code, lv.start_date, lv.end_date\n)\nSELECT voyage_code, start_date, end_date, onboard_revenue\nFROM revenue_by_voyage\nORDER BY start_date ASC",
+      "database_columns": [
+        "voyage_code",
+        "start_date",
+        "end_date",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20250217-2",
+          "2025-02-17",
+          "2025-02-24",
+          "76855.57"
+        ],
+        [
+          "VY-20250707-2",
+          "2025-07-07",
+          "2025-07-14",
+          "73958.80"
+        ],
+        [
+          "VY-20251124-2",
+          "2025-11-24",
+          "2025-12-01",
+          "75881.20"
+        ],
+        [
+          "VY-20260420-2",
+          "2026-04-20",
+          "2026-04-27",
+          "73460.80"
+        ]
+      ],
+      "answer": "**Onboard revenue for Horizon\u2019s last four completed voyages (chronological order)**  \n\n| Voyage | Start date | End date | Onboard revenue |\n|--------|------------|----------|-----------------|\n| VY\u201120250217\u20112 | 2025\u201102\u201117 | 2025\u201102\u201124 | $76,855.57 |\n| VY\u201120250707\u20112 | 2025\u201107\u201107 | 2025\u201107\u201114 | $73,958.80 |\n| VY\u201120251124\u20112 | 2025\u201111\u201124 | 2025\u201112\u201101 | $75,881.20 |\n| VY\u201120260420\u20112 | 2026\u201104\u201120 | 2026\u201104\u201127 | $73,460.80 |\n\nThese",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1276,
+        "output_tokens": 724,
+        "cost": 0.00013424
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 354,
+        "output_tokens": 400,
+        "cost": 6.662e-05,
+        "error": null
+      },
+      "latency_ms": 9815,
+      "audit_run_id": 61
+    },
+    {
+      "id": "Q034",
+      "question": "Show onboard revenue by voyage for Solstice's last four completed voyages in chronological order.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Solstice'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 4\n)\nSELECT lv.voyage_code,\n       lv.start_date,\n       lv.end_date,\n       SUM(cl.line_amount) AS revenue\nFROM last_voyages lv\nJOIN reservations r ON r.voyage_id = lv.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nGROUP BY lv.voyage_id, lv.voyage_code, lv.start_date, lv.end_date\nORDER BY lv.start_date ASC",
+      "database_columns": [
+        "voyage_code",
+        "start_date",
+        "end_date",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20250407-3",
+          "2025-04-07",
+          "2025-04-14",
+          "73475.00"
+        ],
+        [
+          "VY-20250825-3",
+          "2025-08-25",
+          "2025-09-01",
+          "72322.86"
+        ],
+        [
+          "VY-20260112-3",
+          "2026-01-12",
+          "2026-01-19",
+          "75123.46"
+        ],
+        [
+          "VY-20260601-3",
+          "2026-06-01",
+          "2026-06-08",
+          "73506.77"
+        ]
+      ],
+      "answer": "**Onboard revenue for Solstice\u2019s last four completed voyages (chronological order)**  \n\n| Voyage | Start date | End date | Revenue (USD) |\n|--------|------------|----------|---------------|\n| VY\u201120250407\u20113 | 2025\u201104\u201107 | 2025\u201104\u201114 | 73,475.00 |\n| VY\u201120250825\u20113 | 2025\u201108\u201125 | 2025\u201109\u201101 | 72,322.86 |\n| VY\u201120260112\u20113 | 2026\u201101\u201112 | 2026\u201101\u201119 | 75,123.46 |\n| VY\u201120260601\u20113 | 2026\u201106\u201101 | 2026\u201106\u201108 | 73,506.77 |\n\nThese are the revenue figures for each of Solstice\u2019s most recent four voyages, listed from earliest to latest.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1277,
+        "output_tokens": 914,
+        "cost": 0.00016277
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 361,
+        "output_tokens": 241,
+        "cost": 4.216e-05,
+        "error": null
+      },
+      "latency_ms": 10870,
+      "audit_run_id": 62
+    },
+    {
+      "id": "Q035",
+      "question": "How much onboard revenue did Aurora generate on voyage VY-20260302-1?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT SUM(cl.line_amount) AS onboard_revenue\nFROM voyages v\nJOIN ships s ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nWHERE s.ship_name = 'Aurora'\n  AND v.voyage_code = 'VY-20260302-1'",
+      "database_columns": [
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "74687.30"
+        ]
+      ],
+      "answer": "Onboard revenue for Aurora on voyage VY-20260302-1 was **$74,687.30**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1278,
+        "output_tokens": 570,
+        "cost": 0.0001112
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 233,
+        "output_tokens": 91,
+        "cost": 2.297e-05,
+        "error": null
+      },
+      "latency_ms": 7362,
+      "audit_run_id": 63
+    },
+    {
+      "id": "Q036",
+      "question": "How much onboard revenue did Horizon generate on voyage VY-20260420-2?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT SUM(cl.line_amount) AS onboard_revenue\nFROM voyages v\nJOIN ships s ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nWHERE s.ship_name = 'Horizon'\n  AND v.voyage_code = 'VY-20260420-2'",
+      "database_columns": [
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "73460.80"
+        ]
+      ],
+      "answer": "Horizon generated **$73,460.80** in onboard revenue on voyage VY\u201120260420\u20112.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1278,
+        "output_tokens": 422,
+        "cost": 8.9e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 231,
+        "output_tokens": 86,
+        "cost": 2.907e-05,
+        "error": null
+      },
+      "latency_ms": 5293,
+      "audit_run_id": 64
+    },
+    {
+      "id": "Q037",
+      "question": "What is onboard revenue by product category across all completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": false,
+      "database_match": false,
+      "answer_present": true,
+      "sql": "SELECT\n    products.category,\n    SUM(charge_lines.line_amount) AS revenue\nFROM\n    charge_lines\nJOIN\n    products\n    ON charge_lines.product_id = products.product_id\nGROUP BY\n    products.category\nORDER BY\n    revenue DESC",
+      "database_columns": [
+        "category",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Dining",
+          "321790.37"
+        ],
+        [
+          "Activities",
+          "206827.64"
+        ],
+        [
+          "Spa",
+          "154512.25"
+        ],
+        [
+          "Retail",
+          "122001.25"
+        ],
+        [
+          "Beverage",
+          "77428.65"
+        ]
+      ],
+      "answer": "Onboard revenue across all completed voyages is distributed by product category as follows:\n\n- **Dining**: $321,790.37  \n- **Activities**: $206,827.64  \n- **Spa**: $154,512.25  \n- **Retail**: $122,001.25  \n- **Beverage**: $77,428.65",
+      "error": null,
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1272,
+        "output_tokens": 332,
+        "cost": 7.548e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 270,
+        "output_tokens": 204,
+        "cost": 4.14e-05,
+        "error": null
+      },
+      "latency_ms": 12311,
+      "audit_run_id": 65
+    },
+    {
+      "id": "Q038",
+      "question": "Which product category generated the most onboard revenue across all completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT p.category, SUM(cl.line_amount) AS revenue\nFROM charge_lines cl\nJOIN products p ON cl.product_id = p.product_id\nGROUP BY p.category\nORDER BY revenue DESC\nLIMIT 1",
+      "database_columns": [
+        "category",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Dining",
+          "321790.37"
+        ]
+      ],
+      "answer": "The product category that generated the most onboard revenue across all completed voyages is **Dining**, with a total revenue of **$321,790.37**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1273,
+        "output_tokens": 171,
+        "cost": 5.136e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 233,
+        "output_tokens": 99,
+        "cost": 2.008e-05,
+        "error": null
+      },
+      "latency_ms": 4028,
+      "audit_run_id": 66
+    },
+    {
+      "id": "Q039",
+      "question": "Which product category generated the least onboard revenue across all completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT p.category, SUM(cl.line_amount) AS revenue\nFROM charge_lines cl\nJOIN products p ON cl.product_id = p.product_id\nGROUP BY p.category\nORDER BY revenue ASC\nLIMIT 1",
+      "database_columns": [
+        "category",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Beverage",
+          "77428.65"
+        ]
+      ],
+      "answer": "The product category that generated the least onboard revenue across all completed voyages is **Beverage**, with a total revenue of **$77,428.65**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1273,
+        "output_tokens": 595,
+        "cost": 0.00011496
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 235,
+        "output_tokens": 100,
+        "cost": 2.013e-05,
+        "error": null
+      },
+      "latency_ms": 9926,
+      "audit_run_id": 67
+    },
+    {
+      "id": "Q040",
+      "question": "How much Dining revenue was generated across all completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT SUM(cl.line_amount) AS total_dining_revenue\nFROM charge_lines cl\nJOIN products p ON cl.product_id = p.product_id\nWHERE p.category = 'Dining'",
+      "database_columns": [
+        "total_dining_revenue"
+      ],
+      "database_rows": [
+        [
+          "321790.37"
+        ]
+      ],
+      "answer": "The total dining revenue generated across all completed voyages was **$321,790.37**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1271,
+        "output_tokens": 185,
+        "cost": 5.34e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 215,
+        "output_tokens": 76,
+        "cost": 1.709e-05,
+        "error": null
+      },
+      "latency_ms": 3577,
+      "audit_run_id": 68
+    },
+    {
+      "id": "Q041",
+      "question": "How much Beverage revenue was generated across all completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT SUM(cl.line_amount) AS beverage_revenue\nFROM charge_lines cl\nJOIN products p ON cl.product_id = p.product_id\nWHERE p.category = 'Beverage'",
+      "database_columns": [
+        "beverage_revenue"
+      ],
+      "database_rows": [
+        [
+          "77428.65"
+        ]
+      ],
+      "answer": "The total beverage revenue generated across all completed voyages was **$77,428.65**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1271,
+        "output_tokens": 188,
+        "cost": 5.385e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 227,
+        "output_tokens": 78,
+        "cost": 2.078e-05,
+        "error": null
+      },
+      "latency_ms": 6873,
+      "audit_run_id": 69
+    },
+    {
+      "id": "Q042",
+      "question": "How much Retail revenue was generated across all completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT SUM(cl.line_amount) AS retail_revenue\nFROM charge_lines cl\nJOIN products p ON cl.product_id = p.product_id\nWHERE p.category = 'Retail'",
+      "database_columns": [
+        "retail_revenue"
+      ],
+      "database_rows": [
+        [
+          "122001.25"
+        ]
+      ],
+      "answer": "Retail revenue generated across all completed voyages was $122,001.25.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1271,
+        "output_tokens": 181,
+        "cost": 5.28e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 227,
+        "output_tokens": 74,
+        "cost": 1.727e-05,
+        "error": null
+      },
+      "latency_ms": 3276,
+      "audit_run_id": 70
+    },
+    {
+      "id": "Q043",
+      "question": "How much Spa revenue was generated across all completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT SUM(cl.line_amount) AS spa_revenue\nFROM charge_lines cl\nJOIN products p ON cl.product_id = p.product_id\nWHERE p.category = 'Spa'",
+      "database_columns": [
+        "spa_revenue"
+      ],
+      "database_rows": [
+        [
+          "154512.25"
+        ]
+      ],
+      "answer": "The total spa revenue generated across all completed voyages was **$154,512.25**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1271,
+        "output_tokens": 179,
+        "cost": 5.25e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 221,
+        "output_tokens": 76,
+        "cost": 1.651e-05,
+        "error": null
+      },
+      "latency_ms": 8440,
+      "audit_run_id": 71
+    },
+    {
+      "id": "Q044",
+      "question": "How much Activities revenue was generated across all completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT SUM(cl.line_amount) AS activities_revenue\nFROM charge_lines cl\nJOIN products p ON cl.product_id = p.product_id\nWHERE p.category = 'Activities'",
+      "database_columns": [
+        "activities_revenue"
+      ],
+      "database_rows": [
+        [
+          "206827.64"
+        ]
+      ],
+      "answer": "The total Activities revenue generated across all completed voyages was **$206,827.64**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1271,
+        "output_tokens": 180,
+        "cost": 5.265e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 226,
+        "output_tokens": 79,
+        "cost": 1.671e-05,
+        "error": null
+      },
+      "latency_ms": 3510,
+      "audit_run_id": 72
+    },
+    {
+      "id": "Q045",
+      "question": "Show Aurora's onboard revenue by product category across all completed voyages.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT p.category AS product_category, SUM(cl.line_amount) AS revenue\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN voyages v ON r.voyage_id = v.voyage_id\nJOIN ships s ON v.ship_id = s.ship_id\nJOIN products p ON cl.product_id = p.product_id\nWHERE s.ship_name = 'Aurora'\nGROUP BY p.category\nORDER BY p.category",
+      "database_columns": [
+        "product_category",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Activities",
+          "65675.98"
+        ],
+        [
+          "Beverage",
+          "24798.84"
+        ],
+        [
+          "Dining",
+          "103018.10"
+        ],
+        [
+          "Retail",
+          "46814.19"
+        ],
+        [
+          "Spa",
+          "47668.59"
+        ]
+      ],
+      "answer": "Aurora\u2019s onboard revenue from completed voyages is broken down by product category as follows:\n\n- **Dining** \u2013 $103,018.10  \n- **Activities** \u2013 $65,675.98  \n- **Retail** \u2013 $46,814.19  \n- **Spa** \u2013 $47,668.59  \n- **Beverage** \u2013 $24,798.84  \n\nThese figures represent the total revenue generated in each category across all voyages that have been completed.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1273,
+        "output_tokens": 571,
+        "cost": 0.00011136
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 267,
+        "output_tokens": 220,
+        "cost": 3.661e-05,
+        "error": null
+      },
+      "latency_ms": 8553,
+      "audit_run_id": 73
+    },
+    {
+      "id": "Q046",
+      "question": "Show Horizon's onboard revenue by product category across all completed voyages.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT p.category, SUM(cl.line_amount) AS revenue\nFROM voyages v\nJOIN ships s ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nJOIN products p ON cl.product_id = p.product_id\nWHERE s.ship_name = 'Horizon'\nGROUP BY p.category\nORDER BY p.category",
+      "database_columns": [
+        "category",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Activities",
+          "68628.70"
+        ],
+        [
+          "Beverage",
+          "26490.67"
+        ],
+        [
+          "Dining",
+          "103966.22"
+        ],
+        [
+          "Retail",
+          "39789.86"
+        ],
+        [
+          "Spa",
+          "61280.92"
+        ]
+      ],
+      "answer": "Horizon\u2019s onboard revenue from all completed voyages is broken down by product category as follows:\n\n- **Dining** \u2013 $103,966.22  \n- **Activities** \u2013 $68,628.70  \n- **Spa** \u2013 $61,280.92  \n- **Retail** \u2013 $39,789.86  \n- **Beverage** \u2013 $26,490.67  \n\nThese figures represent the total revenue generated in each category across all voyages that have been completed.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1273,
+        "output_tokens": 354,
+        "cost": 7.881e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 258,
+        "output_tokens": 228,
+        "cost": 3.966e-05,
+        "error": null
+      },
+      "latency_ms": 8094,
+      "audit_run_id": 74
+    },
+    {
+      "id": "Q047",
+      "question": "Show Solstice's onboard revenue by product category across all completed voyages.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH solstice_voyages AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Solstice'\n)\nSELECT p.category, SUM(cl.line_amount) AS revenue\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN solstice_voyages sv ON r.voyage_id = sv.voyage_id\nJOIN products p ON cl.product_id = p.product_id\nGROUP BY p.category\nORDER BY p.category",
+      "database_columns": [
+        "category",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Activities",
+          "72522.96"
+        ],
+        [
+          "Beverage",
+          "26139.14"
+        ],
+        [
+          "Dining",
+          "114806.05"
+        ],
+        [
+          "Retail",
+          "35397.20"
+        ],
+        [
+          "Spa",
+          "45562.74"
+        ]
+      ],
+      "answer": "**Solstice onboard revenue by product category (across all completed voyages)**  \n\n- Activities: **$72,522.96**  \n- Beverage: **$26,139.14**  \n- Dining: **$114,806.05**  \n- Retail: **$35,397.20**  \n- Spa: **$45,562.74**",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1274,
+        "output_tokens": 414,
+        "cost": 8.784e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 272,
+        "output_tokens": 217,
+        "cost": 3.895e-05,
+        "error": null
+      },
+      "latency_ms": 10786,
+      "audit_run_id": 75
+    },
+    {
+      "id": "Q048",
+      "question": "For Aurora's last three completed voyages, which product category generated the most revenue?",
+      "source": "existing",
+      "status": "success",
+      "passed": false,
+      "database_match": false,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id, v.voyage_code\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Aurora'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 3\n),\nrevenue_by_cat AS (\n  SELECT lv.voyage_id, lv.voyage_code, p.category, SUM(cl.line_amount) AS revenue\n  FROM last_voyages lv\n  JOIN reservations r ON r.voyage_id = lv.voyage_id\n  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n  JOIN products p ON cl.product_id = p.product_id\n  GROUP BY lv.voyage_id, lv.voyage_code, p.category\n),\nranked AS (\n  SELECT *, ROW_NUMBER() OVER (PARTITION BY voyage_id ORDER BY revenue DESC) AS rn\n  FROM revenue_by_cat\n)\nSELECT voyage_code, category, revenue\nFROM ranked\nWHERE rn = 1\nORDER BY voyage_code",
+      "database_columns": [
+        "voyage_code",
+        "category",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20250519-1",
+          "Dining",
+          "24427.95"
+        ],
+        [
+          "VY-20251006-1",
+          "Dining",
+          "25492.48"
+        ],
+        [
+          "VY-20260302-1",
+          "Dining",
+          "27232.51"
+        ]
+      ],
+      "answer": "For Aurora\u2019s last three completed voyages, the **Dining** product category generated the most revenue on each voyage:\n\n| Voyage code | Category | Revenue |\n|-------------|----------|---------|\n| VY\u201120250519\u20111 | Dining | 24,427.95 |\n| VY\u201120251006\u20111 | Dining | 25,492.48 |\n| VY\u201120260302\u20111 | Dining | 27,232.51 |",
+      "error": null,
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1276,
+        "output_tokens": 761,
+        "cost": 0.00013995
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 284,
+        "output_tokens": 195,
+        "cost": 3.387e-05,
+        "error": null
+      },
+      "latency_ms": 10125,
+      "audit_run_id": 76
+    },
+    {
+      "id": "Q049",
+      "question": "For Horizon's last three completed voyages, which product category generated the most revenue?",
+      "source": "existing",
+      "status": "database_error",
+      "passed": false,
+      "database_match": false,
+      "answer_present": false,
+      "sql": "WITH last_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date\n    FROM voyages v\n    JOIN ships s ON v.ship_id = s.ship_id\n    WHERE s.ship_name = 'Horizon'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n),\nrevenue_by_category AS (\n    SELECT lv.voyage_id,\n           p.category,\n           SUM(cl.line_amount) AS revenue\n    FROM last_voyages lv\n    JOIN reservations r ON r.voyage_id = lv.voyage_id\n    JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n    JOIN products p ON cl.product_id = p.product_id\n    GROUP BY lv.voyage_id, p.category\n),\nranked AS (\n    SELECT rbc.voyage_id,\n           rbc.category,\n           rbc.revenue,\n           ROW_NUMBER() OVER (PARTITION BY rbc.voyage_id ORDER BY rbc.revenue DESC) AS rn,\n           lv.start_date\n    FROM revenue_by_category rbc\n    JOIN last_voyages lv ON rbc.voyage_id = lv.voyage_id\n)\nSELECT voyage_code,\n       category,\n       revenue\nFROM ranked\nWHERE rn = 1\nORDER BY start_date ASC",
+      "database_columns": [],
+      "database_rows": [],
+      "answer": null,
+      "error": "HINT:  Perhaps you meant to reference the column \"ranked.voyage_id\".",
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1276,
+        "output_tokens": 809,
+        "cost": 0.00014715
+      },
+      "answer_ai": {
+        "model": null,
+        "source": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost": null,
+        "error": null
+      },
+      "latency_ms": 10134,
+      "audit_run_id": 77
+    },
+    {
+      "id": "Q050",
+      "question": "For Solstice's last three completed voyages, which product category generated the most revenue?",
+      "source": "existing",
+      "status": "success",
+      "passed": false,
+      "database_match": false,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id, v.voyage_code, v.end_date, s.ship_name\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Solstice'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 3\n),\nrevenue_by_cat AS (\n  SELECT lv.voyage_id, lv.voyage_code, lv.end_date, lv.ship_name, p.category,\n         SUM(cl.line_amount) AS revenue\n  FROM last_voyages lv\n  JOIN reservations r ON r.voyage_id = lv.voyage_id\n  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n  JOIN products p ON cl.product_id = p.product_id\n  GROUP BY lv.voyage_id, lv.voyage_code, lv.end_date, lv.ship_name, p.category\n),\ntop_category AS (\n  SELECT voyage_id, voyage_code, end_date, ship_name, category, revenue,\n         ROW_NUMBER() OVER (PARTITION BY voyage_id ORDER BY revenue DESC) AS rn\n  FROM revenue_by_cat\n)\nSELECT voyage_code, category, revenue\nFROM top_category\nWHERE rn = 1\nORDER BY end_date DESC",
+      "database_columns": [
+        "voyage_code",
+        "category",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20260601-3",
+          "Dining",
+          "28737.50"
+        ],
+        [
+          "VY-20260112-3",
+          "Dining",
+          "29429.63"
+        ],
+        [
+          "VY-20250825-3",
+          "Dining",
+          "28049.26"
+        ]
+      ],
+      "answer": "For Solstice\u2019s last three completed voyages, the **Dining** product category generated the most revenue on each voyage:\n\n| Voyage code | Category | Revenue |\n|-------------|----------|---------|\n| VY\u201120260601\u20113 | Dining | $28,737.50 |\n| VY\u201120260112\u20113 | Dining | $29,429.63 |\n| VY\u201120250825\u20113 | Dining | $28,049.26 |",
+      "error": null,
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1277,
+        "output_tokens": 1350,
+        "cost": 0.00022833
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 290,
+        "output_tokens": 196,
+        "cost": 3.634e-05,
+        "error": null
+      },
+      "latency_ms": 16811,
+      "audit_run_id": 78
+    },
+    {
+      "id": "Q051",
+      "question": "How much Dining revenue did Aurora generate across its last three completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Aurora'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 3\n)\nSELECT s.ship_name, SUM(cl.line_amount) AS total_dining_revenue\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN voyages v ON r.voyage_id = v.voyage_id\nJOIN ships s ON v.ship_id = s.ship_id\nJOIN products p ON cl.product_id = p.product_id\nWHERE p.category = 'Dining'\n  AND v.voyage_id IN (SELECT voyage_id FROM last_voyages)\nGROUP BY s.ship_name",
+      "database_columns": [
+        "ship_name",
+        "total_dining_revenue"
+      ],
+      "database_rows": [
+        [
+          "Aurora",
+          "77152.94"
+        ]
+      ],
+      "answer": "Aurora generated **$77,152.94** in dining revenue across its last three completed voyages.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1274,
+        "output_tokens": 669,
+        "cost": 0.00012609
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 238,
+        "output_tokens": 111,
+        "cost": 2.617e-05,
+        "error": null
+      },
+      "latency_ms": 8487,
+      "audit_run_id": 79
+    },
+    {
+      "id": "Q052",
+      "question": "How much Beverage revenue did Horizon generate across its last three completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Horizon'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 3\n)\nSELECT SUM(cl.line_amount) AS total_beverage_revenue\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN products p ON cl.product_id = p.product_id\nWHERE p.category = 'Beverage'\n  AND r.voyage_id IN (SELECT voyage_id FROM last_voyages)",
+      "database_columns": [
+        "total_beverage_revenue"
+      ],
+      "database_rows": [
+        [
+          "19926.86"
+        ]
+      ],
+      "answer": "Horizon generated **$19,926.86** in beverage revenue across its last three completed voyages.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1274,
+        "output_tokens": 644,
+        "cost": 0.00012234
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 231,
+        "output_tokens": 94,
+        "cost": 2.616e-05,
+        "error": null
+      },
+      "latency_ms": 11749,
+      "audit_run_id": 80
+    },
+    {
+      "id": "Q053",
+      "question": "How much Spa revenue did Solstice generate across its last three completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Solstice'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 3\n)\nSELECT SUM(cl.line_amount) AS spa_revenue\nFROM last_voyages lv\nJOIN reservations r ON r.voyage_id = lv.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nJOIN products p ON p.product_id = cl.product_id\nWHERE p.category = 'Spa'",
+      "database_columns": [
+        "spa_revenue"
+      ],
+      "database_rows": [
+        [
+          "34502.07"
+        ]
+      ],
+      "answer": "Spa revenue generated by Solstice across its last three completed voyages was **$34,502.07**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1275,
+        "output_tokens": 839,
+        "cost": 0.00015162
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 225,
+        "output_tokens": 80,
+        "cost": 1.715e-05,
+        "error": null
+      },
+      "latency_ms": 9626,
+      "audit_run_id": 81
+    },
+    {
+      "id": "Q054",
+      "question": "How much Activities revenue did Aurora generate on its most recent completed voyage?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH recent_voyage AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Aurora'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 1\n)\nSELECT SUM(cl.line_amount) AS activities_revenue\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN recent_voyage rv ON r.voyage_id = rv.voyage_id\nJOIN products p ON cl.product_id = p.product_id\nWHERE p.category = 'Activities'",
+      "database_columns": [
+        "activities_revenue"
+      ],
+      "database_rows": [
+        [
+          "16349.51"
+        ]
+      ],
+      "answer": "Aurora generated **$16,349.51** in Activities revenue on its most recent completed voyage.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1274,
+        "output_tokens": 549,
+        "cost": 0.00010809
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 224,
+        "output_tokens": 79,
+        "cost": 1.699e-05,
+        "error": null
+      },
+      "latency_ms": 6513,
+      "audit_run_id": 82
+    },
+    {
+      "id": "Q055",
+      "question": "How much Retail revenue did Horizon generate on its most recent completed voyage?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH recent_voyage AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_code = 'HOR'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 1\n)\nSELECT SUM(cl.line_amount) AS retail_revenue\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN voyages v ON r.voyage_id = v.voyage_id\nJOIN products p ON cl.product_id = p.product_id\nWHERE v.voyage_id = (SELECT voyage_id FROM recent_voyage)\n  AND p.category = 'Retail'",
+      "database_columns": [
+        "retail_revenue"
+      ],
+      "database_rows": [
+        [
+          "9398.63"
+        ]
+      ],
+      "answer": "Horizon generated **$9,398.63** in retail revenue on its most recent completed voyage.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1274,
+        "output_tokens": 851,
+        "cost": 0.00015339
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 230,
+        "output_tokens": 78,
+        "cost": 3.56e-05,
+        "error": null
+      },
+      "latency_ms": 8868,
+      "audit_run_id": 83
+    },
+    {
+      "id": "Q056",
+      "question": "How much Dining revenue did Solstice generate across its last two completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_two AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Solstice'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 2\n)\nSELECT SUM(cl.line_amount) AS dining_revenue\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN voyages v ON r.voyage_id = v.voyage_id\nJOIN products p ON cl.product_id = p.product_id\nWHERE v.voyage_id IN (SELECT voyage_id FROM last_two)\n  AND p.category = 'Dining'",
+      "database_columns": [
+        "dining_revenue"
+      ],
+      "database_rows": [
+        [
+          "58167.13"
+        ]
+      ],
+      "answer": "Solstice generated a total of **$58,167.13** in dining revenue across its last two completed voyages.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1275,
+        "output_tokens": 508,
+        "cost": 0.00010197
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 226,
+        "output_tokens": 104,
+        "cost": 2.03e-05,
+        "error": null
+      },
+      "latency_ms": 6378,
+      "audit_run_id": 84
+    },
+    {
+      "id": "Q057",
+      "question": "For Aurora's last four completed voyages, show onboard revenue by product category.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Aurora'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 4\n)\nSELECT p.category,\n       SUM(cl.line_amount) AS revenue\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN last_voyages lv ON r.voyage_id = lv.voyage_id\nJOIN products p ON cl.product_id = p.product_id\nGROUP BY p.category\nORDER BY p.category",
+      "database_columns": [
+        "category",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Activities",
+          "65675.98"
+        ],
+        [
+          "Beverage",
+          "24798.84"
+        ],
+        [
+          "Dining",
+          "103018.10"
+        ],
+        [
+          "Retail",
+          "46814.19"
+        ],
+        [
+          "Spa",
+          "47668.59"
+        ]
+      ],
+      "answer": "On Aurora\u2019s last four completed voyages, the onboard revenue by product category was:\n\n- **Activities** \u2013 $65,675.98  \n- **Beverage** \u2013 $24,798.84  \n- **Dining** \u2013 $103,018.10  \n- **Retail** \u2013 $48,814.19  \n- **Spa** \u2013 $47,668.59  \n\nThese figures represent the total revenue generated in each category across those voyages.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1275,
+        "output_tokens": 1075,
+        "cost": 0.00018702
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 273,
+        "output_tokens": 233,
+        "cost": 5.286e-05,
+        "error": null
+      },
+      "latency_ms": 15589,
+      "audit_run_id": 85
+    },
+    {
+      "id": "Q058",
+      "question": "For Horizon's last four completed voyages, show onboard revenue by product category.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_code = 'HOR'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 4\n)\nSELECT p.category, SUM(cl.line_amount) AS revenue\nFROM last_voyages lv\nJOIN voyages v ON v.voyage_id = lv.voyage_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nJOIN products p ON cl.product_id = p.product_id\nGROUP BY p.category\nORDER BY p.category",
+      "database_columns": [
+        "category",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Activities",
+          "68628.70"
+        ],
+        [
+          "Beverage",
+          "26490.67"
+        ],
+        [
+          "Dining",
+          "103966.22"
+        ],
+        [
+          "Retail",
+          "39789.86"
+        ],
+        [
+          "Spa",
+          "61280.92"
+        ]
+      ],
+      "answer": "On Horizon\u2019s last four completed voyages, the onboard revenue by product category was:\n\n- **Dining** \u2013 $103,966.22  \n- **Activities** \u2013 $68,628.70  \n- **Spa** \u2013 $61,280.92  \n- **Retail** \u2013 $39,789.86  \n- **Beverage** \u2013 $26,490.67  \n\nThese figures represent the total revenue generated in each category across those four voyages.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1275,
+        "output_tokens": 773,
+        "cost": 0.00014172
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 272,
+        "output_tokens": 275,
+        "cost": 5.213e-05,
+        "error": null
+      },
+      "latency_ms": 10764,
+      "audit_run_id": 86
+    },
+    {
+      "id": "Q059",
+      "question": "For each of Aurora's last three completed voyages, show onboard revenue by product category.",
+      "source": "existing",
+      "status": "database_error",
+      "passed": false,
+      "database_match": false,
+      "answer_present": false,
+      "sql": "WITH last_three AS (\n  SELECT v.voyage_id, v.voyage_code, v.start_date\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Aurora'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 3\n)\nSELECT s.ship_name,\n       v.voyage_code,\n       p.category,\n       SUM(cl.line_amount) AS revenue\nFROM last_three v\nJOIN voyages v_full ON v.voyage_id = v_full.voyage_id\nJOIN ships s ON v_full.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v_full.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nJOIN products p ON cl.product_id = p.product_id\nGROUP BY s.ship_name, v.voyage_code, p.category\nORDER BY v.start_date ASC, v.voyage_code, p.category",
+      "database_columns": [],
+      "database_rows": [],
+      "answer": null,
+      "error": "                  ^",
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1277,
+        "output_tokens": 1658,
+        "cost": 0.00027453
+      },
+      "answer_ai": {
+        "model": null,
+        "source": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost": null,
+        "error": null
+      },
+      "latency_ms": 17759,
+      "audit_run_id": 87
+    },
+    {
+      "id": "Q060",
+      "question": "For each of Horizon's last three completed voyages, show onboard revenue by product category.",
+      "source": "existing",
+      "status": "success",
+      "passed": false,
+      "database_match": false,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id, v.voyage_code, v.start_date\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Horizon'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 3\n)\nSELECT lv.voyage_code,\n       p.category,\n       SUM(cl.line_amount) AS revenue\nFROM last_voyages lv\nJOIN reservations r ON r.voyage_id = lv.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nJOIN products p ON cl.product_id = p.product_id\nGROUP BY lv.voyage_code, p.category, lv.start_date\nORDER BY lv.start_date, p.category",
+      "database_columns": [
+        "voyage_code",
+        "category",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20250707-2",
+          "Activities",
+          "16918.83"
+        ],
+        [
+          "VY-20250707-2",
+          "Beverage",
+          "6444.69"
+        ],
+        [
+          "VY-20250707-2",
+          "Dining",
+          "24869.01"
+        ],
+        [
+          "VY-20250707-2",
+          "Retail",
+          "10456.61"
+        ],
+        [
+          "VY-20250707-2",
+          "Spa",
+          "15269.66"
+        ],
+        [
+          "VY-20251124-2",
+          "Activities",
+          "17083.86"
+        ],
+        [
+          "VY-20251124-2",
+          "Beverage",
+          "6259.76"
+        ],
+        [
+          "VY-20251124-2",
+          "Dining",
+          "27647.11"
+        ],
+        [
+          "VY-20251124-2",
+          "Retail",
+          "9252.07"
+        ],
+        [
+          "VY-20251124-2",
+          "Spa",
+          "15638.40"
+        ],
+        [
+          "VY-20260420-2",
+          "Activities",
+          "16866.28"
+        ],
+        [
+          "VY-20260420-2",
+          "Beverage",
+          "7222.41"
+        ],
+        [
+          "VY-20260420-2",
+          "Dining",
+          "25411.89"
+        ],
+        [
+          "VY-20260420-2",
+          "Retail",
+          "9398.63"
+        ],
+        [
+          "VY-20260420-2",
+          "Spa",
+          "14561.59"
+        ]
+      ],
+      "answer": "**Onboard revenue by product category for Horizon\u2019s last three completed voyages**\n\n| Voyage | Category   | Revenue (USD) |\n|--------|------------|---------------|\n| VY\u20112025\u201107\u201107\u20112 | Activities | 16,918.83 |\n| VY\u20112025\u201107\u201107\u20112 | Beverage   | 6,444.69 |\n| VY\u20112025\u201107\u201107\u20112 | Dining     | 24,869.01 |\n| VY\u20112025\u201107\u201107\u20112 | Retail     | 10,456.61 |\n| VY\u20112025\u201107\u201107\u20112 | Spa        | 15,269.66 |\n| VY\u20112025\u201111\u201124\u20112 | Activities | 17,083.86 |\n| VY\u20112025\u201111\u201124\u20112 | Beverage   | 6,259.76 |\n| VY\u20112025\u201111\u201124\u20112 | Dining     | 27,647.11 |\n| VY\u20112025\u201111\u201124\u20112 | Retail     | 9,252.07 |\n| VY\u20112025\u201111\u201124\u20112 | Spa        | 15,638.40 |\n| VY\u20112026\u201104",
+      "error": null,
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1277,
+        "output_tokens": 927,
+        "cost": 0.00016488
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 524,
+        "output_tokens": 400,
+        "cost": 8.096e-05,
+        "error": null
+      },
+      "latency_ms": 15297,
+      "audit_run_id": 88
+    },
+    {
+      "id": "Q061",
+      "question": "For each of Solstice's last three completed voyages, show onboard revenue by product category.",
+      "source": "existing",
+      "status": "success",
+      "passed": false,
+      "database_match": false,
+      "answer_present": true,
+      "sql": "WITH solstice_voyages AS (\n  SELECT v.voyage_id, v.voyage_code\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Solstice'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 3\n)\nSELECT sv.voyage_code,\n       p.category,\n       SUM(cl.line_amount) AS revenue\nFROM solstice_voyages sv\nJOIN reservations r ON r.voyage_id = sv.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nJOIN products p ON cl.product_id = p.product_id\nGROUP BY sv.voyage_code, p.category\nORDER BY sv.voyage_code, p.category",
+      "database_columns": [
+        "voyage_code",
+        "category",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20250825-3",
+          "Activities",
+          "18778.16"
+        ],
+        [
+          "VY-20250825-3",
+          "Beverage",
+          "6497.76"
+        ],
+        [
+          "VY-20250825-3",
+          "Dining",
+          "28049.26"
+        ],
+        [
+          "VY-20250825-3",
+          "Retail",
+          "8874.57"
+        ],
+        [
+          "VY-20250825-3",
+          "Spa",
+          "10123.11"
+        ],
+        [
+          "VY-20260112-3",
+          "Activities",
+          "18513.89"
+        ],
+        [
+          "VY-20260112-3",
+          "Beverage",
+          "6045.23"
+        ],
+        [
+          "VY-20260112-3",
+          "Dining",
+          "29429.63"
+        ],
+        [
+          "VY-20260112-3",
+          "Retail",
+          "8606.77"
+        ],
+        [
+          "VY-20260112-3",
+          "Spa",
+          "12527.94"
+        ],
+        [
+          "VY-20260601-3",
+          "Activities",
+          "17502.05"
+        ],
+        [
+          "VY-20260601-3",
+          "Beverage",
+          "6492.08"
+        ],
+        [
+          "VY-20260601-3",
+          "Dining",
+          "28737.50"
+        ],
+        [
+          "VY-20260601-3",
+          "Retail",
+          "8924.12"
+        ],
+        [
+          "VY-20260601-3",
+          "Spa",
+          "11851.02"
+        ]
+      ],
+      "answer": "**Onboard revenue by product category for Solstice\u2019s last three completed voyages**\n\n| Voyage | Category   | Revenue (USD) |\n|--------|------------|---------------|\n| VY\u201120250825\u20113 | Activities | 18,778.16 |\n| VY\u201120250825\u20113 | Beverage   | 6,497.76 |\n| VY\u201120250825\u20113 | Dining     | 28,049.26 |\n| VY\u201120250825\u20113 | Retail     | 8,874.57 |\n| VY\u201120250825\u20113 | Spa        | 10,123.11 |\n| VY\u201120260112\u20113 | Activities | 18,513.89 |\n| VY\u201120260112\u20113 | Beverage   | 6,045.23 |\n| VY\u201120260112\u20113 | Dining     | 29,429.63 |\n| VY\u201120260112\u20113 | Retail     | 8,606.77 |\n| VY\u201120260112\u20113 | Spa        | 12,527.94 |\n| VY\u201120260601\u20113 | Activities | 17,502.05 |\n| VY\u201120260601\u20113 | Beverage   | 6,492.08 |\n| VY\u201120260601\u20113 | Dining",
+      "error": null,
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1278,
+        "output_tokens": 696,
+        "cost": 0.00013026
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 524,
+        "output_tokens": 400,
+        "cost": 8.096e-05,
+        "error": null
+      },
+      "latency_ms": 10814,
+      "audit_run_id": 89
+    },
+    {
+      "id": "Q062",
+      "question": "For each of Aurora's last two completed voyages, show Dining revenue by voyage in chronological order.",
+      "source": "existing",
+      "status": "model_error",
+      "passed": false,
+      "database_match": false,
+      "answer_present": false,
+      "sql": null,
+      "database_columns": [],
+      "database_rows": [],
+      "answer": null,
+      "error": "model returned no usable content",
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": null,
+        "provider": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost": null
+      },
+      "answer_ai": {
+        "model": null,
+        "source": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost": null,
+        "error": null
+      },
+      "latency_ms": 19164,
+      "audit_run_id": 90
+    },
+    {
+      "id": "Q063",
+      "question": "For each of Horizon's last two completed voyages, show Beverage revenue by voyage in chronological order.",
+      "source": "existing",
+      "status": "model_error",
+      "passed": false,
+      "database_match": false,
+      "answer_present": false,
+      "sql": null,
+      "database_columns": [],
+      "database_rows": [],
+      "answer": null,
+      "error": "model returned no usable content",
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": null,
+        "provider": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost": null
+      },
+      "answer_ai": {
+        "model": null,
+        "source": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost": null,
+        "error": null
+      },
+      "latency_ms": 18519,
+      "audit_run_id": 91
+    },
+    {
+      "id": "Q064",
+      "question": "For each of Solstice's last two completed voyages, show Spa revenue by voyage in chronological order.",
+      "source": "existing",
+      "status": "model_error",
+      "passed": false,
+      "database_match": false,
+      "answer_present": false,
+      "sql": null,
+      "database_columns": [],
+      "database_rows": [],
+      "answer": null,
+      "error": "model returned no usable content",
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": null,
+        "provider": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost": null
+      },
+      "answer_ai": {
+        "model": null,
+        "source": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost": null,
+        "error": null
+      },
+      "latency_ms": 19613,
+      "audit_run_id": 92
+    },
+    {
+      "id": "Q065",
+      "question": "On Aurora's most recent completed voyage, show onboard revenue by product category.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH recent_voyage AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_code = 'AUR'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 1\n)\nSELECT p.category, SUM(cl.line_amount) AS revenue\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN voyages v ON r.voyage_id = v.voyage_id\nJOIN products p ON cl.product_id = p.product_id\nWHERE v.voyage_id = (SELECT voyage_id FROM recent_voyage)\nGROUP BY p.category\nORDER BY p.category",
+      "database_columns": [
+        "category",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Activities",
+          "16349.51"
+        ],
+        [
+          "Beverage",
+          "5992.04"
+        ],
+        [
+          "Dining",
+          "27232.51"
+        ],
+        [
+          "Retail",
+          "12083.52"
+        ],
+        [
+          "Spa",
+          "13029.72"
+        ]
+      ],
+      "answer": "On Aurora\u2019s most recent completed voyage, the onboard revenue by product category was:\n\n- **Dining**: $27,232.51  \n- **Retail**: $12,083.52  \n- **Spa**: $13,029.72  \n- **Activities**: $16,349.51  \n- **Beverage**: $5,992.04",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1275,
+        "output_tokens": 1337,
+        "cost": 0.00022632
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 268,
+        "output_tokens": 218,
+        "cost": 3.638e-05,
+        "error": null
+      },
+      "latency_ms": 14548,
+      "audit_run_id": 93
+    },
+    {
+      "id": "Q066",
+      "question": "On Horizon's most recent completed voyage, show onboard revenue by product category.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH recent_voyage AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Horizon'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 1\n)\nSELECT p.category, SUM(cl.line_amount) AS revenue\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN voyages v ON r.voyage_id = v.voyage_id\nJOIN products p ON cl.product_id = p.product_id\nJOIN recent_voyage rv ON v.voyage_id = rv.voyage_id\nGROUP BY p.category\nORDER BY p.category",
+      "database_columns": [
+        "category",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Activities",
+          "16866.28"
+        ],
+        [
+          "Beverage",
+          "7222.41"
+        ],
+        [
+          "Dining",
+          "25411.89"
+        ],
+        [
+          "Retail",
+          "9398.63"
+        ],
+        [
+          "Spa",
+          "14561.59"
+        ]
+      ],
+      "answer": "On Horizon\u2019s most recent completed voyage, the onboard revenue by product category was:\n\n- **Activities:** $16,866.28  \n- **Beverage:** $7,222.41  \n- **Dining:** $25,411.89  \n- **Retail:** $9,398.63  \n- **Spa:** $14,561.59  \n\nThese are the only categories reported for that voyage.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1275,
+        "output_tokens": 999,
+        "cost": 0.00017562
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 260,
+        "output_tokens": 217,
+        "cost": 3.818e-05,
+        "error": null
+      },
+      "latency_ms": 12388,
+      "audit_run_id": 94
+    },
+    {
+      "id": "Q067",
+      "question": "On Solstice's most recent completed voyage, show onboard revenue by product category.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH recent_voyage AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_code = 'SOL'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 1\n)\nSELECT p.category, SUM(cl.line_amount) AS revenue\nFROM recent_voyage rv\nJOIN reservations r ON r.voyage_id = rv.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nJOIN products p ON cl.product_id = p.product_id\nGROUP BY p.category\nORDER BY p.category",
+      "database_columns": [
+        "category",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Activities",
+          "17502.05"
+        ],
+        [
+          "Beverage",
+          "6492.08"
+        ],
+        [
+          "Dining",
+          "28737.50"
+        ],
+        [
+          "Retail",
+          "8924.12"
+        ],
+        [
+          "Spa",
+          "11851.02"
+        ]
+      ],
+      "answer": "On Solstice\u2019s most recent completed voyage, the onboard revenue by product category was:\n\n- **Activities:** $17,502.05  \n- **Beverage:** $6,492.08  \n- **Dining:** $28,737.50  \n- **Retail:** $8,924.12  \n- **Spa:** $11,851.02",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1276,
+        "output_tokens": 752,
+        "cost": 0.0001386
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 274,
+        "output_tokens": 206,
+        "cost": 3.736e-05,
+        "error": null
+      },
+      "latency_ms": 11209,
+      "audit_run_id": 95
+    },
+    {
+      "id": "Q068",
+      "question": "Which category generated the most revenue on Aurora voyage VY-20260302-1?",
+      "source": "existing",
+      "status": "success",
+      "passed": false,
+      "database_match": false,
+      "answer_present": true,
+      "sql": "SELECT p.category\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN voyages v ON r.voyage_id = v.voyage_id\nJOIN ships s ON v.ship_id = s.ship_id\nJOIN products p ON cl.product_id = p.product_id\nWHERE v.voyage_code = 'VY-20260302-1' AND s.ship_name = 'Aurora'\nGROUP BY p.category\nORDER BY SUM(cl.line_amount) DESC\nLIMIT 1",
+      "database_columns": [
+        "category"
+      ],
+      "database_rows": [
+        [
+          "Dining"
+        ]
+      ],
+      "answer": "The category that generated the most revenue on the Aurora voyage VY\u201120260302\u20111 was **Dining**.",
+      "error": null,
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1278,
+        "output_tokens": 675,
+        "cost": 0.00012711
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 223,
+        "output_tokens": 74,
+        "cost": 1.631e-05,
+        "error": null
+      },
+      "latency_ms": 9246,
+      "audit_run_id": 96
+    },
+    {
+      "id": "Q069",
+      "question": "Which category generated the most revenue on Horizon voyage VY-20260420-2?",
+      "source": "existing",
+      "status": "success",
+      "passed": false,
+      "database_match": false,
+      "answer_present": true,
+      "sql": "WITH voyage AS (\n  SELECT voyage_id\n  FROM voyages\n  WHERE voyage_code = 'VY-20260420-2'\n)\nSELECT p.category\nFROM voyage v\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nJOIN products p ON p.product_id = cl.product_id\nGROUP BY p.category\nORDER BY SUM(cl.line_amount) DESC\nLIMIT 1",
+      "database_columns": [
+        "category"
+      ],
+      "database_rows": [
+        [
+          "Dining"
+        ]
+      ],
+      "answer": "The category that generated the most revenue on the Horizon voyage VY\u201120260420\u20112 was **Dining**.",
+      "error": null,
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1278,
+        "output_tokens": 440,
+        "cost": 9.17e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 228,
+        "output_tokens": 90,
+        "cost": 1.858e-05,
+        "error": null
+      },
+      "latency_ms": 5891,
+      "audit_run_id": 97
+    },
+    {
+      "id": "Q070",
+      "question": "Which category generated the most revenue on Solstice voyage VY-20260601-3?",
+      "source": "existing",
+      "status": "success",
+      "passed": false,
+      "database_match": false,
+      "answer_present": true,
+      "sql": "WITH voyage AS (\n  SELECT voyage_id\n  FROM voyages\n  WHERE voyage_code = 'VY-20260601-3'\n)\nSELECT p.category\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN voyage v ON r.voyage_id = v.voyage_id\nJOIN products p ON cl.product_id = p.product_id\nWHERE v.voyage_id = (SELECT voyage_id FROM voyage)\nGROUP BY p.category\nORDER BY SUM(cl.line_amount) DESC\nLIMIT 1",
+      "database_columns": [
+        "category"
+      ],
+      "database_rows": [
+        [
+          "Dining"
+        ]
+      ],
+      "answer": "The category that generated the most revenue on Solstice voyage **VY\u201120260601\u20113** was **Dining**.",
+      "error": null,
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1279,
+        "output_tokens": 735,
+        "cost": 0.00013598
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 229,
+        "output_tokens": 94,
+        "cost": 1.905e-05,
+        "error": null
+      },
+      "latency_ms": 9940,
+      "audit_run_id": 98
+    },
+    {
+      "id": "Q071",
+      "question": "How much Dining revenue did Aurora generate on voyage VY-20260302-1?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT SUM(cl.line_amount) AS dining_revenue\nFROM voyages v\nJOIN ships s ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nJOIN products p ON cl.product_id = p.product_id\nWHERE v.voyage_code = 'VY-20260302-1'\n  AND s.ship_name = 'Aurora'\n  AND p.category = 'Dining'",
+      "database_columns": [
+        "dining_revenue"
+      ],
+      "database_rows": [
+        [
+          "27232.51"
+        ]
+      ],
+      "answer": "Aurora generated **$27,232.51** in dining revenue on voyage **VY\u201120260302\u20111**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1278,
+        "output_tokens": 465,
+        "cost": 9.545e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 234,
+        "output_tokens": 117,
+        "cost": 2.691e-05,
+        "error": null
+      },
+      "latency_ms": 7894,
+      "audit_run_id": 99
+    },
+    {
+      "id": "Q072",
+      "question": "How much Beverage revenue did Horizon generate on voyage VY-20260420-2?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT SUM(cl.line_amount) AS beverage_revenue\nFROM voyages v\nJOIN ships s ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nJOIN products p ON cl.product_id = p.product_id\nWHERE v.voyage_code = 'VY-20260420-2'\n  AND s.ship_name = 'Horizon'\n  AND p.category = 'Beverage'",
+      "database_columns": [
+        "beverage_revenue"
+      ],
+      "database_rows": [
+        [
+          "7222.41"
+        ]
+      ],
+      "answer": "Horizon generated **$7,222.41** in beverage revenue on voyage VY\u201120260420\u20112.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1278,
+        "output_tokens": 682,
+        "cost": 0.000128
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 221,
+        "output_tokens": 89,
+        "cost": 1.909e-05,
+        "error": null
+      },
+      "latency_ms": 8386,
+      "audit_run_id": 100
+    },
+    {
+      "id": "Q073",
+      "question": "How much Spa revenue did Solstice generate on voyage VY-20260601-3?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT SUM(cl.line_amount) AS spa_revenue\nFROM voyages v\nJOIN ships s ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nJOIN products p ON cl.product_id = p.product_id\nWHERE v.voyage_code = 'VY-20260601-3'\n  AND s.ship_name = 'Solstice'\n  AND p.category = 'Spa'",
+      "database_columns": [
+        "spa_revenue"
+      ],
+      "database_rows": [
+        [
+          "11851.02"
+        ]
+      ],
+      "answer": "Spa revenue for Solstice on voyage VY\u201120260601\u20113 was **$11,851.02**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1279,
+        "output_tokens": 454,
+        "cost": 9.383e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 229,
+        "output_tokens": 87,
+        "cost": 1.818e-05,
+        "error": null
+      },
+      "latency_ms": 6499,
+      "audit_run_id": 101
+    },
+    {
+      "id": "Q074",
+      "question": "For each of Aurora's last four completed voyages, show onboard revenue by product category.",
+      "source": "existing",
+      "status": "model_error",
+      "passed": false,
+      "database_match": false,
+      "answer_present": false,
+      "sql": null,
+      "database_columns": [],
+      "database_rows": [],
+      "answer": null,
+      "error": "model returned no usable content",
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": null,
+        "provider": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost": null
+      },
+      "answer_ai": {
+        "model": null,
+        "source": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost": null,
+        "error": null
+      },
+      "latency_ms": 19789,
+      "audit_run_id": 102
+    },
+    {
+      "id": "Q075",
+      "question": "What was average onboard revenue per reservation for each ship?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT s.ship_name,\n       SUM(cl.line_amount) / COUNT(DISTINCT r.reservation_id) AS avg_revenue_per_reservation\nFROM ships s\nJOIN voyages v ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nGROUP BY s.ship_name",
+      "database_columns": [
+        "ship_name",
+        "avg_revenue_per_reservation"
+      ],
+      "database_rows": [
+        [
+          "Aurora",
+          "359.9696250000000000"
+        ],
+        [
+          "Horizon",
+          "375.1954625000000000"
+        ],
+        [
+          "Solstice",
+          "368.0351125000000000"
+        ]
+      ],
+      "answer": "**Average onboard revenue per reservation by ship**\n\n| Ship | Average revenue per reservation |\n|------|---------------------------------|\n| Aurora | $359.97 |\n| Horizon | $375.20 |\n| Solstice | $368.04 |\n\nThese figures represent the mean amount of onboard revenue generated for each reservation on the respective ships.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1271,
+        "output_tokens": 356,
+        "cost": 7.905e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 268,
+        "output_tokens": 149,
+        "cost": 3.307e-05,
+        "error": null
+      },
+      "latency_ms": 5000,
+      "audit_run_id": 103
+    },
+    {
+      "id": "Q076",
+      "question": "Which ship had the highest average onboard revenue per reservation?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH ship_rev AS (\n    SELECT\n        s.ship_name,\n        SUM(cl.line_amount) AS total_rev,\n        COUNT(DISTINCT r.reservation_id) AS res_count\n    FROM ships s\n    JOIN voyages v ON v.ship_id = s.ship_id\n    JOIN reservations r ON r.voyage_id = v.voyage_id\n    JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n    GROUP BY s.ship_name\n)\nSELECT\n    ship_name,\n    total_rev / res_count AS avg_revenue_per_reservation\nFROM ship_rev\nORDER BY avg_revenue_per_reservation DESC\nLIMIT 1",
+      "database_columns": [
+        "ship_name",
+        "avg_revenue_per_reservation"
+      ],
+      "database_rows": [
+        [
+          "Horizon",
+          "375.1954625000000000"
+        ]
+      ],
+      "answer": "The ship with the highest average onboard revenue per reservation is **Horizon**, with an average of **$375.20** per reservation.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1271,
+        "output_tokens": 484,
+        "cost": 9.825e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 241,
+        "output_tokens": 100,
+        "cost": 2.047e-05,
+        "error": null
+      },
+      "latency_ms": 6164,
+      "audit_run_id": 104
+    },
+    {
+      "id": "Q077",
+      "question": "Which ship had the lowest average onboard revenue per reservation?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH ship_rev AS (\n  SELECT s.ship_name,\n         SUM(cl.line_amount) AS total_rev,\n         COUNT(DISTINCT r.reservation_id) AS total_res\n  FROM ships s\n  JOIN voyages v ON v.ship_id = s.ship_id\n  JOIN reservations r ON r.voyage_id = v.voyage_id\n  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n  GROUP BY s.ship_name\n)\nSELECT ship_name,\n       total_rev / total_res AS avg_rev_per_reservation\nFROM ship_rev\nORDER BY avg_rev_per_reservation ASC\nLIMIT 1",
+      "database_columns": [
+        "ship_name",
+        "avg_rev_per_reservation"
+      ],
+      "database_rows": [
+        [
+          "Aurora",
+          "359.9696250000000000"
+        ]
+      ],
+      "answer": "The ship with the lowest average onboard revenue per reservation is **Aurora**, with an average of **$359.97** per reservation.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1271,
+        "output_tokens": 553,
+        "cost": 0.0001086
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 240,
+        "output_tokens": 107,
+        "cost": 2.886e-05,
+        "error": null
+      },
+      "latency_ms": 29312,
+      "audit_run_id": 105
+    },
+    {
+      "id": "Q078",
+      "question": "What was Aurora's average onboard revenue per reservation across all completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT SUM(cl.line_amount) / COUNT(DISTINCT r.reservation_id) AS avg_revenue_per_reservation\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN voyages v ON r.voyage_id = v.voyage_id\nJOIN ships s ON v.ship_id = s.ship_id\nWHERE s.ship_name = 'Aurora'",
+      "database_columns": [
+        "avg_revenue_per_reservation"
+      ],
+      "database_rows": [
+        [
+          "359.9696250000000000"
+        ]
+      ],
+      "answer": "The average onboard revenue per reservation for all completed voyages was **$359.97**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1274,
+        "output_tokens": 412,
+        "cost": 8.754e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 236,
+        "output_tokens": 79,
+        "cost": 2.366e-05,
+        "error": null
+      },
+      "latency_ms": 9435,
+      "audit_run_id": 106
+    },
+    {
+      "id": "Q079",
+      "question": "What was Horizon's average onboard revenue per reservation across all completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH horizon_reservations AS (\n  SELECT r.reservation_id\n  FROM reservations r\n  JOIN voyages v ON r.voyage_id = v.voyage_id\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Horizon'\n),\nhorizon_revenue AS (\n  SELECT SUM(cl.line_amount) AS total_revenue\n  FROM charge_lines cl\n  JOIN reservations r ON cl.reservation_id = r.reservation_id\n  JOIN voyages v ON r.voyage_id = v.voyage_id\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Horizon'\n)\nSELECT hr.total_revenue / NULLIF(hr2.reservation_count,0) AS average_revenue_per_reservation\nFROM horizon_revenue hr\nCROSS JOIN (SELECT COUNT(*) AS reservation_count FROM horizon_reservations) hr2",
+      "database_columns": [
+        "average_revenue_per_reservation"
+      ],
+      "database_rows": [
+        [
+          "375.1954625000000000"
+        ]
+      ],
+      "answer": "Horizon\u2019s average onboard revenue per reservation across all completed voyages was **$375.20**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1274,
+        "output_tokens": 669,
+        "cost": 0.00012609
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 236,
+        "output_tokens": 88,
+        "cost": 2.264e-05,
+        "error": null
+      },
+      "latency_ms": 12391,
+      "audit_run_id": 107
+    },
+    {
+      "id": "Q080",
+      "question": "What was Solstice's average onboard revenue per reservation across all completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH sol_res AS (\n  SELECT r.reservation_id, cl.line_amount\n  FROM ships s\n  JOIN voyages v ON v.ship_id = s.ship_id\n  JOIN reservations r ON r.voyage_id = v.voyage_id\n  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n  WHERE s.ship_code = 'SOL'\n)\nSELECT SUM(line_amount) / COUNT(DISTINCT reservation_id) AS avg_revenue_per_reservation\nFROM sol_res",
+      "database_columns": [
+        "avg_revenue_per_reservation"
+      ],
+      "database_rows": [
+        [
+          "368.0351125000000000"
+        ]
+      ],
+      "answer": "The average onboard revenue per reservation for Solstice across all completed voyages was **$368.04**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1275,
+        "output_tokens": 480,
+        "cost": 9.777e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 232,
+        "output_tokens": 90,
+        "cost": 1.866e-05,
+        "error": null
+      },
+      "latency_ms": 6027,
+      "audit_run_id": 108
+    },
+    {
+      "id": "Q081",
+      "question": "What was Aurora's average onboard revenue per reservation across its last three completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n  SELECT voyage_id\n  FROM voyages\n  WHERE ship_id = (SELECT ship_id FROM ships WHERE ship_name = 'Aurora')\n  ORDER BY end_date DESC, voyage_id DESC\n  LIMIT 3\n),\nrevenue_data AS (\n  SELECT\n    SUM(cl.line_amount) AS total_rev,\n    COUNT(DISTINCT r.reservation_id) AS total_res\n  FROM reservations r\n  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n  WHERE r.voyage_id IN (SELECT voyage_id FROM last_voyages)\n)\nSELECT\n  total_rev / NULLIF(total_res, 0) AS avg_revenue_per_reservation\nFROM revenue_data",
+      "database_columns": [
+        "avg_revenue_per_reservation"
+      ],
+      "database_rows": [
+        [
+          "358.9992833333333333"
+        ]
+      ],
+      "answer": "Aurora\u2019s average onboard revenue per reservation across its last three completed voyages was about **$359.00**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1276,
+        "output_tokens": 679,
+        "cost": 0.00012749
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 238,
+        "output_tokens": 103,
+        "cost": 2.497e-05,
+        "error": null
+      },
+      "latency_ms": 13161,
+      "audit_run_id": 109
+    },
+    {
+      "id": "Q082",
+      "question": "What was Horizon's average onboard revenue per reservation across its last three completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v\n    JOIN ships s ON v.ship_id = s.ship_id\n    WHERE s.ship_code = 'HOR'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n)\nSELECT s.ship_name,\n       SUM(cl.line_amount) / COUNT(DISTINCT r.reservation_id) AS avg_revenue_per_reservation\nFROM last_voyages lv\nJOIN voyages v ON lv.voyage_id = v.voyage_id\nJOIN ships s ON v.ship_id = s.ship_id\nJOIN reservations r ON v.voyage_id = r.voyage_id\nJOIN charge_lines cl ON r.reservation_id = cl.reservation_id\nGROUP BY s.ship_name",
+      "database_columns": [
+        "ship_name",
+        "avg_revenue_per_reservation"
+      ],
+      "database_rows": [
+        [
+          "Horizon",
+          "372.1680000000000000"
+        ]
+      ],
+      "answer": "Horizon\u2019s average onboard revenue per reservation across its last three completed voyages was **$372.17**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1276,
+        "output_tokens": 581,
+        "cost": 0.00011279
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 246,
+        "output_tokens": 111,
+        "cost": 2.227e-05,
+        "error": null
+      },
+      "latency_ms": 11033,
+      "audit_run_id": 110
+    },
+    {
+      "id": "Q083",
+      "question": "What was Solstice's average onboard revenue per reservation across its last three completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v\n    JOIN ships s ON v.ship_id = s.ship_id\n    WHERE s.ship_name = 'Solstice'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n)\nSELECT s.ship_name,\n       SUM(cl.line_amount) / COUNT(DISTINCT r.reservation_id) AS avg_revenue_per_reservation\nFROM last_voyages lv\nJOIN voyages v ON lv.voyage_id = v.voyage_id\nJOIN ships s ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nGROUP BY s.ship_name",
+      "database_columns": [
+        "ship_name",
+        "avg_revenue_per_reservation"
+      ],
+      "database_rows": [
+        [
+          "Solstice",
+          "368.2551500000000000"
+        ]
+      ],
+      "answer": "Solstice\u2019s average onboard revenue per reservation across its last three completed voyages was **$368.26**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1277,
+        "output_tokens": 544,
+        "cost": 0.00010727
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 234,
+        "output_tokens": 118,
+        "cost": 2.354e-05,
+        "error": null
+      },
+      "latency_ms": 7814,
+      "audit_run_id": 111
+    },
+    {
+      "id": "Q084",
+      "question": "What was average onboard revenue per reservation on Aurora's most recent completed voyage?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH recent_voyage AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Aurora'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 1\n)\nSELECT SUM(cl.line_amount) / COUNT(DISTINCT r.reservation_id) AS avg_revenue\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nWHERE r.voyage_id = (SELECT voyage_id FROM recent_voyage)",
+      "database_columns": [
+        "avg_revenue"
+      ],
+      "database_rows": [
+        [
+          "373.4365000000000000"
+        ]
+      ],
+      "answer": "The average onboard revenue per reservation on Aurora\u2019s most recent completed voyage was **$373.44**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1275,
+        "output_tokens": 520,
+        "cost": 0.00010361
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 229,
+        "output_tokens": 85,
+        "cost": 1.792e-05,
+        "error": null
+      },
+      "latency_ms": 11125,
+      "audit_run_id": 112
+    },
+    {
+      "id": "Q085",
+      "question": "Compare onboard revenue per reservation across Aurora's last three completed voyages in chronological order.",
+      "source": "existing",
+      "status": "model_error",
+      "passed": false,
+      "database_match": false,
+      "answer_present": false,
+      "sql": null,
+      "database_columns": [],
+      "database_rows": [],
+      "answer": null,
+      "error": "model returned no usable content",
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": null,
+        "provider": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost": null
+      },
+      "answer_ai": {
+        "model": null,
+        "source": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost": null,
+        "error": null
+      },
+      "latency_ms": 22033,
+      "audit_run_id": 113
+    },
+    {
+      "id": "Q086",
+      "question": "How many unique guests sailed on more than one completed voyage?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT COUNT(*) AS unique_guests\nFROM (\n  SELECT guest_id\n  FROM reservations\n  GROUP BY guest_id\n  HAVING COUNT(DISTINCT voyage_id) > 1\n) AS sub",
+      "database_columns": [
+        "unique_guests"
+      ],
+      "database_rows": [
+        [
+          "530"
+        ]
+      ],
+      "answer": "There were **530 unique guests** who sailed on more than one completed voyage.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1272,
+        "output_tokens": 252,
+        "cost": 6.348e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 211,
+        "output_tokens": 53,
+        "cost": 1.375e-05,
+        "error": null
+      },
+      "latency_ms": 5067,
+      "audit_run_id": 114
+    },
+    {
+      "id": "Q087",
+      "question": "Which onboard outlet generated the most revenue across all completed voyages, and how much?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT o.outlet_name, SUM(cl.line_amount) AS revenue\nFROM charge_lines cl\nJOIN products p ON cl.product_id = p.product_id\nJOIN outlets o ON p.outlet_id = o.outlet_id\nGROUP BY o.outlet_name\nORDER BY revenue DESC\nLIMIT 1",
+      "database_columns": [
+        "outlet_name",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Harbor Kitchen",
+          "321790.37"
+        ]
+      ],
+      "answer": "The onboard outlet that generated the most revenue across all completed voyages is **Harbor Kitchen**, with a total revenue of **$321,790.37**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1276,
+        "output_tokens": 443,
+        "cost": 9.225e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 227,
+        "output_tokens": 96,
+        "cost": 2.025e-05,
+        "error": null
+      },
+      "latency_ms": 6982,
+      "audit_run_id": 115
+    },
+    {
+      "id": "Q088",
+      "question": "Which onboard outlet generated the least revenue across all completed voyages, and how much?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT outlet_name, SUM(cl.line_amount) AS revenue\nFROM charge_lines cl\nJOIN products p ON cl.product_id = p.product_id\nJOIN outlets o ON p.outlet_id = o.outlet_id\nGROUP BY outlet_name\nORDER BY revenue ASC\nLIMIT 1",
+      "database_columns": [
+        "outlet_name",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Blue Current Bar",
+          "77428.65"
+        ]
+      ],
+      "answer": "The onboard outlet that generated the least revenue across all completed voyages is **Blue Current Bar**, with a total revenue of **$77,428.65**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1276,
+        "output_tokens": 407,
+        "cost": 8.685e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 240,
+        "output_tokens": 105,
+        "cost": 2.231e-05,
+        "error": null
+      },
+      "latency_ms": 5874,
+      "audit_run_id": 116
+    },
+    {
+      "id": "Q089",
+      "question": "Rank all onboard outlets by revenue across all completed voyages, highest first.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT\n    o.outlet_name,\n    o.outlet_type,\n    SUM(cl.line_amount) AS total_revenue,\n    RANK() OVER (ORDER BY SUM(cl.line_amount) DESC) AS outlet_rank\nFROM outlets o\nJOIN products p ON p.outlet_id = o.outlet_id\nJOIN charge_lines cl ON cl.product_id = p.product_id\nGROUP BY o.outlet_name, o.outlet_type\nORDER BY total_revenue DESC",
+      "database_columns": [
+        "outlet_name",
+        "outlet_type",
+        "total_revenue",
+        "outlet_rank"
+      ],
+      "database_rows": [
+        [
+          "Harbor Kitchen",
+          "Dining",
+          "321790.37",
+          "1"
+        ],
+        [
+          "Voyager Experiences",
+          "Activities",
+          "206827.64",
+          "2"
+        ],
+        [
+          "Swell Spa",
+          "Spa",
+          "154512.25",
+          "3"
+        ],
+        [
+          "Compass Retail",
+          "Retail",
+          "122001.25",
+          "4"
+        ],
+        [
+          "Blue Current Bar",
+          "Beverage",
+          "77428.65",
+          "5"
+        ]
+      ],
+      "answer": "**Top onboard outlets by revenue (completed voyages)**  \n\n1. **Harbor Kitchen** \u2013 Dining \u2013 **$321,790.37**  \n2. **Voyager Experiences** \u2013 Activities \u2013 **$206,827.64**  \n3. **Swell Spa** \u2013 Spa \u2013 **$154,512.25**  \n4. **Compass Retail** \u2013 Retail \u2013 **$122,001.25**  \n5. **Blue Current Bar** \u2013 Beverage \u2013 **$77,428.65**  \n\nThese figures represent the total revenue each outlet generated across all voyages that have been completed. The list is ordered from highest to lowest revenue.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1274,
+        "output_tokens": 378,
+        "cost": 8.244e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 319,
+        "output_tokens": 198,
+        "cost": 3.531e-05,
+        "error": null
+      },
+      "latency_ms": 6026,
+      "audit_run_id": 117
+    },
+    {
+      "id": "Q090",
+      "question": "Show Aurora's onboard outlets by revenue across all completed voyages.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT\n    o.outlet_name,\n    o.outlet_type,\n    SUM(cl.line_amount) AS revenue\nFROM outlets o\nJOIN ships s ON o.ship_id = s.ship_id\nJOIN products p ON p.outlet_id = o.outlet_id\nJOIN charge_lines cl ON cl.product_id = p.product_id\nJOIN reservations r ON r.reservation_id = cl.reservation_id\nJOIN voyages v ON v.voyage_id = r.voyage_id\nWHERE s.ship_name = 'Aurora'\nGROUP BY o.outlet_name, o.outlet_type\nORDER BY revenue DESC",
+      "database_columns": [
+        "outlet_name",
+        "outlet_type",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Harbor Kitchen",
+          "Dining",
+          "103018.10"
+        ],
+        [
+          "Voyager Experiences",
+          "Activities",
+          "65675.98"
+        ],
+        [
+          "Swell Spa",
+          "Spa",
+          "47668.59"
+        ],
+        [
+          "Compass Retail",
+          "Retail",
+          "46814.19"
+        ],
+        [
+          "Blue Current Bar",
+          "Beverage",
+          "24798.84"
+        ]
+      ],
+      "answer": "**Aurora\u2019s onboard outlets and their revenue from all completed voyages**\n\n| Outlet | Type | Revenue |\n|--------|------|---------|\n| Harbor Kitchen | Dining | $103,018.10 |\n| Voyager Experiences | Activities | $65,675.98 |\n| Swell Spa | Spa | $47,668.59 |\n| Compass Retail | Retail | $46,814.19 |\n| Blue Current Bar | Beverage | $24,798.84 |\n\nThe list is ordered from highest to lowest revenue. No other outlets returned revenue for completed voyages.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1272,
+        "output_tokens": 514,
+        "cost": 0.00010278
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 301,
+        "output_tokens": 280,
+        "cost": 4.927e-05,
+        "error": null
+      },
+      "latency_ms": 8837,
+      "audit_run_id": 118
+    },
+    {
+      "id": "Q091",
+      "question": "Show Horizon's onboard outlets by revenue across all completed voyages.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH outlet_rev AS (\n  SELECT\n    o.outlet_name,\n    o.outlet_type,\n    SUM(cl.line_amount) AS revenue\n  FROM outlets o\n  JOIN products p ON p.outlet_id = o.outlet_id\n  JOIN charge_lines cl ON cl.product_id = p.product_id\n  JOIN reservations r ON r.reservation_id = cl.reservation_id\n  JOIN voyages v ON v.voyage_id = r.voyage_id\n  JOIN ships s ON s.ship_id = v.ship_id\n  WHERE s.ship_name = 'Horizon'\n  GROUP BY o.outlet_name, o.outlet_type\n)\nSELECT outlet_name, outlet_type, revenue\nFROM outlet_rev\nORDER BY revenue DESC",
+      "database_columns": [
+        "outlet_name",
+        "outlet_type",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Harbor Kitchen",
+          "Dining",
+          "103966.22"
+        ],
+        [
+          "Voyager Experiences",
+          "Activities",
+          "68628.70"
+        ],
+        [
+          "Swell Spa",
+          "Spa",
+          "61280.92"
+        ],
+        [
+          "Compass Retail",
+          "Retail",
+          "39789.86"
+        ],
+        [
+          "Blue Current Bar",
+          "Beverage",
+          "26490.67"
+        ]
+      ],
+      "answer": "**Onboard outlets by revenue (across all completed voyages)**  \n\n| Outlet | Type | Revenue |\n|--------|------|---------|\n| Harbor Kitchen | Dining | $103,966.22 |\n| Voyager Experiences | Activities | $68,628.70 |\n| Swell Spa | Spa | $61,280.92 |\n| Compass Retail | Retail | $39,789.86 |\n| Blue Current Bar | Beverage | $26,490.67 |",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1272,
+        "output_tokens": 588,
+        "cost": 0.00011388
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 288,
+        "output_tokens": 244,
+        "cost": 4.28e-05,
+        "error": null
+      },
+      "latency_ms": 10451,
+      "audit_run_id": 119
+    },
+    {
+      "id": "Q092",
+      "question": "Show Solstice's onboard outlets by revenue across all completed voyages.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT s.ship_name, o.outlet_name, o.outlet_type, SUM(cl.line_amount) AS revenue\nFROM outlets o\nJOIN ships s ON o.ship_id = s.ship_id\nJOIN products p ON p.outlet_id = o.outlet_id\nJOIN charge_lines cl ON cl.product_id = p.product_id\nWHERE s.ship_name = 'Solstice'\nGROUP BY s.ship_name, o.outlet_name, o.outlet_type\nORDER BY revenue DESC",
+      "database_columns": [
+        "ship_name",
+        "outlet_name",
+        "outlet_type",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Solstice",
+          "Harbor Kitchen",
+          "Dining",
+          "114806.05"
+        ],
+        [
+          "Solstice",
+          "Voyager Experiences",
+          "Activities",
+          "72522.96"
+        ],
+        [
+          "Solstice",
+          "Swell Spa",
+          "Spa",
+          "45562.74"
+        ],
+        [
+          "Solstice",
+          "Compass Retail",
+          "Retail",
+          "35397.20"
+        ],
+        [
+          "Solstice",
+          "Blue Current Bar",
+          "Beverage",
+          "26139.14"
+        ]
+      ],
+      "answer": "**Solstice\u2019s onboard outlets and their revenue from all completed voyages**\n\n| Outlet | Type | Revenue |\n|--------|------|---------|\n| Harbor Kitchen | Dining | $114,806.05 |\n| Voyager Experiences | Activities | $72,522.96 |\n| Swell Spa | Spa | $45,562.74 |\n| Compass Retail | Retail | $35,397.20 |\n| Blue Current Bar | Beverage | $26,139.14 |\n\nThese are the only onboard outlets for the Solstice ship that generated revenue during completed voyages.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1273,
+        "output_tokens": 631,
+        "cost": 0.00012036
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 326,
+        "output_tokens": 292,
+        "cost": 6.56e-05,
+        "error": null
+      },
+      "latency_ms": 12359,
+      "audit_run_id": 120
+    },
+    {
+      "id": "Q093",
+      "question": "Rank Aurora's onboard outlets by revenue across its last three completed voyages.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id\n  FROM ships s\n  JOIN voyages v ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Aurora'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 3\n)\nSELECT o.outlet_name,\n       o.outlet_type,\n       SUM(cl.line_amount) AS total_revenue,\n       RANK() OVER (ORDER BY SUM(cl.line_amount) DESC) AS revenue_rank\nFROM outlets o\nJOIN products p ON p.outlet_id = o.outlet_id\nJOIN charge_lines cl ON cl.product_id = p.product_id\nJOIN reservations r ON r.reservation_id = cl.reservation_id\nJOIN last_voyages lv ON lv.voyage_id = r.voyage_id\nGROUP BY o.outlet_id, o.outlet_name, o.outlet_type\nORDER BY total_revenue DESC",
+      "database_columns": [
+        "outlet_name",
+        "outlet_type",
+        "total_revenue",
+        "revenue_rank"
+      ],
+      "database_rows": [
+        [
+          "Harbor Kitchen",
+          "Dining",
+          "77152.94",
+          "1"
+        ],
+        [
+          "Voyager Experiences",
+          "Activities",
+          "48866.66",
+          "2"
+        ],
+        [
+          "Swell Spa",
+          "Spa",
+          "36216.02",
+          "3"
+        ],
+        [
+          "Compass Retail",
+          "Retail",
+          "34964.37",
+          "4"
+        ],
+        [
+          "Blue Current Bar",
+          "Beverage",
+          "18199.58",
+          "5"
+        ]
+      ],
+      "answer": "**Ranking of Aurora\u2019s onboard outlets by revenue (last three completed voyages)**  \n\n1. **Harbor Kitchen** \u2013 Dining \u2013 **$77,152.94**  \n2. **Voyager Experiences** \u2013 Activities \u2013 **$48,866.66**  \n3. **Swell Spa** \u2013 Spa \u2013 **$36,216.02**  \n4. **Compass Retail** \u2013 Retail \u2013 **$34,964.37**  \n5. **Blue Current Bar** \u2013 Beverage \u2013 **$18,199.58**  \n\nThese outlets are listed in descending order of total revenue generated across Aurora\u2019s most recent three voyages.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1274,
+        "output_tokens": 833,
+        "cost": 0.00015069
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 324,
+        "output_tokens": 275,
+        "cost": 4.921e-05,
+        "error": null
+      },
+      "latency_ms": 11815,
+      "audit_run_id": 121
+    },
+    {
+      "id": "Q094",
+      "question": "Rank Horizon's onboard outlets by revenue across its last three completed voyages.",
+      "source": "existing",
+      "status": "model_error",
+      "passed": false,
+      "database_match": false,
+      "answer_present": false,
+      "sql": null,
+      "database_columns": [],
+      "database_rows": [],
+      "answer": null,
+      "error": "model returned no usable content",
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": null,
+        "provider": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost": null
+      },
+      "answer_ai": {
+        "model": null,
+        "source": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost": null,
+        "error": null
+      },
+      "latency_ms": 17849,
+      "audit_run_id": 122
+    },
+    {
+      "id": "Q095",
+      "question": "Rank Solstice's onboard outlets by revenue across its last three completed voyages.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "WITH last_three_voyages AS (\n  SELECT voyage_id\n  FROM voyages\n  WHERE ship_id = (SELECT ship_id FROM ships WHERE ship_code = 'SOL')\n  ORDER BY end_date DESC, voyage_id DESC\n  LIMIT 3\n)\nSELECT\n  o.outlet_name,\n  o.outlet_type,\n  SUM(cl.line_amount) AS revenue,\n  RANK() OVER (ORDER BY SUM(cl.line_amount) DESC) AS revenue_rank\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN voyages v ON r.voyage_id = v.voyage_id\nJOIN products p ON cl.product_id = p.product_id\nJOIN outlets o ON p.outlet_id = o.outlet_id\nWHERE v.voyage_id IN (SELECT voyage_id FROM last_three_voyages)\nGROUP BY o.outlet_name, o.outlet_type\nORDER BY revenue DESC",
+      "database_columns": [
+        "outlet_name",
+        "outlet_type",
+        "revenue",
+        "revenue_rank"
+      ],
+      "database_rows": [
+        [
+          "Harbor Kitchen",
+          "Dining",
+          "86216.39",
+          "1"
+        ],
+        [
+          "Voyager Experiences",
+          "Activities",
+          "54794.10",
+          "2"
+        ],
+        [
+          "Swell Spa",
+          "Spa",
+          "34502.07",
+          "3"
+        ],
+        [
+          "Compass Retail",
+          "Retail",
+          "26405.46",
+          "4"
+        ],
+        [
+          "Blue Current Bar",
+          "Beverage",
+          "19035.07",
+          "5"
+        ]
+      ],
+      "answer": "**Ranking of Solstice\u2019s onboard outlets by revenue (last three completed voyages)**  \n\n1. **Harbor Kitchen** \u2013 Dining \u2013 **$86,216.39**  \n2. **Voyager Experiences** \u2013 Activities \u2013 **$54,794.10**  \n3. **Swell Spa** \u2013 Spa \u2013 **$34,502.07**  \n4. **Compass Retail** \u2013 Retail \u2013 **$26,405.46**  \n5. **Blue Current Bar** \u2013 Beverage \u2013 **$19,035.07**  \n\nThese figures represent the total revenue generated by each outlet across the ship\u2019s most recent three voyages.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1275,
+        "output_tokens": 1003,
+        "cost": 0.00017622
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 311,
+        "output_tokens": 233,
+        "cost": 4.195e-05,
+        "error": null
+      },
+      "latency_ms": 11349,
+      "audit_run_id": 123
+    },
+    {
+      "id": "Q096",
+      "question": "Which outlet generated the most revenue on Aurora voyage VY-20260302-1?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT o.outlet_name, o.outlet_type, SUM(cl.line_amount) AS revenue\nFROM voyages v\nJOIN ships s ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nJOIN products p ON cl.product_id = p.product_id\nJOIN outlets o ON p.outlet_id = o.outlet_id\nWHERE v.voyage_code = 'VY-20260302-1' AND s.ship_name = 'Aurora'\nGROUP BY o.outlet_name, o.outlet_type\nORDER BY revenue DESC\nLIMIT 1",
+      "database_columns": [
+        "outlet_name",
+        "outlet_type",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Harbor Kitchen",
+          "Dining",
+          "27232.51"
+        ]
+      ],
+      "answer": "Harbor Kitchen, a Dining outlet, generated the highest revenue on the Aurora voyage VY\u201120260302\u20111, bringing in $27,232.51.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1278,
+        "output_tokens": 524,
+        "cost": 0.00010446
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 250,
+        "output_tokens": 102,
+        "cost": 2.836e-05,
+        "error": null
+      },
+      "latency_ms": 7778,
+      "audit_run_id": 124
+    },
+    {
+      "id": "Q097",
+      "question": "Which outlet generated the most revenue on Horizon voyage VY-20260420-2?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT o.outlet_name, o.outlet_type, SUM(cl.line_amount) AS revenue\nFROM voyages v\nJOIN ships s ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nJOIN products p ON p.product_id = cl.product_id\nJOIN outlets o ON o.outlet_id = p.outlet_id\nWHERE v.voyage_code = 'VY-20260420-2' AND s.ship_code = 'HOR'\nGROUP BY o.outlet_id, o.outlet_name, o.outlet_type\nORDER BY revenue DESC\nLIMIT 1",
+      "database_columns": [
+        "outlet_name",
+        "outlet_type",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Harbor Kitchen",
+          "Dining",
+          "25411.89"
+        ]
+      ],
+      "answer": "Harbor Kitchen, a Dining outlet, generated the most revenue on Horizon voyage\u202fVY\u201120260420\u20112, bringing in **$25,411.89**.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1278,
+        "output_tokens": 841,
+        "cost": 0.00015185
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 250,
+        "output_tokens": 105,
+        "cost": 2.89e-05,
+        "error": null
+      },
+      "latency_ms": 10518,
+      "audit_run_id": 125
+    },
+    {
+      "id": "Q098",
+      "question": "Which outlet generated the most revenue on Solstice voyage VY-20260601-3?",
+      "source": "existing",
+      "status": "success",
+      "passed": false,
+      "database_match": false,
+      "answer_present": true,
+      "sql": "WITH outlet_rev AS (\n  SELECT o.outlet_name, o.outlet_type, SUM(cl.line_amount) AS revenue\n  FROM voyages v\n  JOIN reservations r ON r.voyage_id = v.voyage_id\n  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n  JOIN products p ON p.product_id = cl.product_id\n  JOIN outlets o ON o.outlet_id = p.outlet_id\n  WHERE v.voyage_code = 'VY-20260601-3'\n  GROUP BY o.outlet_name, o.outlet_type\n)\nSELECT outlet_name, outlet_type\nFROM outlet_rev\nORDER BY revenue DESC\nLIMIT 1",
+      "database_columns": [
+        "outlet_name",
+        "outlet_type"
+      ],
+      "database_rows": [
+        [
+          "Harbor Kitchen",
+          "Dining"
+        ]
+      ],
+      "answer": "Harbor Kitchen, a Dining outlet, generated the most revenue on Solstice voyage VY\u201120260601\u20113.",
+      "error": null,
+      "verification_status": "failed",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1279,
+        "output_tokens": 1419,
+        "cost": 0.00023858
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 241,
+        "output_tokens": 98,
+        "cost": 2.728e-05,
+        "error": null
+      },
+      "latency_ms": 30815,
+      "audit_run_id": 126
+    },
+    {
+      "id": "Q099",
+      "question": "How much revenue did Harbor Kitchen generate across all completed voyages?",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT SUM(cl.line_amount) AS total_revenue\nFROM charge_lines cl\nJOIN products p ON cl.product_id = p.product_id\nJOIN outlets o ON p.outlet_id = o.outlet_id\nWHERE o.outlet_name = 'Harbor Kitchen'",
+      "database_columns": [
+        "total_revenue"
+      ],
+      "database_rows": [
+        [
+          "321790.37"
+        ]
+      ],
+      "answer": "Harbor Kitchen generated a total revenue of **$321,790.37** across all completed voyages.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1272,
+        "output_tokens": 299,
+        "cost": 7.053e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 224,
+        "output_tokens": 76,
+        "cost": 2.708e-05,
+        "error": null
+      },
+      "latency_ms": 3966,
+      "audit_run_id": 127
+    },
+    {
+      "id": "Q100",
+      "question": "Show the top three onboard outlets by revenue across all completed voyages.",
+      "source": "existing",
+      "status": "success",
+      "passed": true,
+      "database_match": true,
+      "answer_present": true,
+      "sql": "SELECT outlets.outlet_name, outlets.outlet_type, SUM(charge_lines.line_amount) AS total_revenue\nFROM outlets\nJOIN products ON outlets.outlet_id = products.outlet_id\nJOIN charge_lines ON products.product_id = charge_lines.product_id\nGROUP BY outlets.outlet_name, outlets.outlet_type\nORDER BY total_revenue DESC\nLIMIT 3",
+      "database_columns": [
+        "outlet_name",
+        "outlet_type",
+        "total_revenue"
+      ],
+      "database_rows": [
+        [
+          "Harbor Kitchen",
+          "Dining",
+          "321790.37"
+        ],
+        [
+          "Voyager Experiences",
+          "Activities",
+          "206827.64"
+        ],
+        [
+          "Swell Spa",
+          "Spa",
+          "154512.25"
+        ]
+      ],
+      "answer": "The three highest\u2011earning onboard outlets on completed voyages are:\n\n1. **Harbor Kitchen** \u2013 Dining outlet, generating **$321,790.37** in revenue.  \n2. **Voyager Experiences** \u2013 Activities outlet, generating **$206,827.64** in revenue.  \n3. **Swell Spa** \u2013 Spa outlet, generating **$154,512.25** in revenue.",
+      "error": null,
+      "verification_status": "verified",
+      "sql_ai": {
+        "model": "openai/gpt-oss-20b",
+        "provider": "Parasail",
+        "input_tokens": 1273,
+        "output_tokens": 476,
+        "cost": 9.711e-05
+      },
+      "answer_ai": {
+        "model": "openai/gpt-oss-20b",
+        "source": "answer_ai",
+        "input_tokens": 271,
+        "output_tokens": 169,
+        "cost": 4.432e-05,
+        "error": null
+      },
+      "latency_ms": 6610,
+      "audit_run_id": 128
+    }
+  ]
+}

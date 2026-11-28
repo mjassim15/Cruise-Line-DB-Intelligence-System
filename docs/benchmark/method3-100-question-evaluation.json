@@ -1,0 +1,3803 @@
+{
+  "evaluation": "method3 \u2014 frozen Q001\u2013Q100 evaluation",
+  "created_at": "2026-08-17T13:34:57.617827+00:00",
+  "session_id": "method3-100-question-final-20260817",
+  "model": "openai/gpt-oss-20b",
+  "one_attempt_per_question": true,
+  "retries": 0,
+  "completed": true,
+  "questions_completed": 100,
+  "correct": 62,
+  "incorrect_or_failed": 38,
+  "usage": {
+    "total_tokens": 103941,
+    "total_cost": 0.0072379900000000014,
+    "total_latency_ms": 573796
+  },
+  "tracking": {
+    "audit_database": "data/local/method3_100_question_evaluation_audit.sqlite3",
+    "answer_keys": "docs/benchmark/100-question-answer-keys.json"
+  },
+  "runs": [
+    {
+      "id": "Q001",
+      "question": "What is total onboard revenue across all completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T01",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "SELECT ROUND(SUM(cl.line_amount), 2) AS total_onboard_revenue FROM charge_lines cl JOIN reservations r ON r.reservation_id=cl.reservation_id JOIN voyages v ON v.voyage_id=r.voyage_id WHERE v.status='completed'",
+      "database_columns": [
+        "total_onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "882560.16"
+        ]
+      ],
+      "answer": "The total onboard revenue across all completed voyages is **$882,560.16**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 307,
+      "cost": 1.771e-05,
+      "latency_ms": 1227,
+      "audit_run_id": 1
+    },
+    {
+      "id": "Q002",
+      "question": "Show onboard revenue for each ship across all completed voyages.",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C11",
+      "semantic_inputs": null,
+      "similarity_score": 0.9842476440127067,
+      "retrieval_ms": 5595,
+      "fallback_reason": null,
+      "sql": "SELECT s.ship_name, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM ships s JOIN voyages v ON v.ship_id=s.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id WHERE v.status='completed' GROUP BY s.ship_name ORDER BY onboard_revenue DESC, s.ship_name",
+      "database_columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Horizon",
+          "300156.37"
+        ],
+        [
+          "Solstice",
+          "294428.09"
+        ],
+        [
+          "Aurora",
+          "287975.70"
+        ]
+      ],
+      "answer": "The onboard revenue for each ship across all completed voyages is:\n\n- **Horizon**: $300,156.37  \n- **Solstice**: $294,428.09  \n- **Aurora**: $287,975.70",
+      "error": null,
+      "answer_error": null,
+      "tokens": 376,
+      "cost": 2.388e-05,
+      "latency_ms": 1163,
+      "audit_run_id": 2
+    },
+    {
+      "id": "Q003",
+      "question": "Which ship generated the most onboard revenue, and how much?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T03",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 1,
+      "fallback_reason": null,
+      "sql": "SELECT s.ship_name, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM charge_lines cl JOIN reservations r ON r.reservation_id=cl.reservation_id JOIN voyages v ON v.voyage_id=r.voyage_id JOIN ships s ON s.ship_id=v.ship_id WHERE v.status='completed' GROUP BY s.ship_name ORDER BY onboard_revenue DESC, s.ship_name LIMIT 1",
+      "database_columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Horizon",
+          "300156.37"
+        ]
+      ],
+      "answer": "The ship that generated the most onboard revenue is **Horizon**, with a total revenue of **$300,156.37**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 327,
+      "cost": 2.32e-05,
+      "latency_ms": 1197,
+      "audit_run_id": 3
+    },
+    {
+      "id": "Q004",
+      "question": "Which ship generated the least onboard revenue, and how much?",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T03",
+      "semantic_inputs": null,
+      "similarity_score": 0.9492758117700719,
+      "retrieval_ms": 66,
+      "fallback_reason": null,
+      "sql": "SELECT s.ship_name, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM charge_lines cl JOIN reservations r ON r.reservation_id=cl.reservation_id JOIN voyages v ON v.voyage_id=r.voyage_id JOIN ships s ON s.ship_id=v.ship_id WHERE v.status='completed' GROUP BY s.ship_name ORDER BY onboard_revenue DESC, s.ship_name LIMIT 1",
+      "database_columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Horizon",
+          "300156.37"
+        ]
+      ],
+      "answer": "The ship with the lowest onboard revenue is **Horizon**, generating **$300,156.37**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 315,
+      "cost": 1.957e-05,
+      "latency_ms": 1105,
+      "audit_run_id": 4
+    },
+    {
+      "id": "Q005",
+      "question": "How much onboard revenue did Aurora generate across all completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C13",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "SELECT ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM ships s JOIN voyages v ON v.ship_id=s.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id WHERE v.status='completed' AND s.ship_name='Aurora'",
+      "database_columns": [
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "287975.70"
+        ]
+      ],
+      "answer": "Aurora generated **$287,975.70** in onboard revenue across all completed voyages.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 306,
+      "cost": 1.748e-05,
+      "latency_ms": 840,
+      "audit_run_id": 5
+    },
+    {
+      "id": "Q006",
+      "question": "How much onboard revenue did Horizon generate across all completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C14",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "SELECT ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM ships s JOIN voyages v ON v.ship_id=s.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id WHERE v.status='completed' AND s.ship_name='Horizon'",
+      "database_columns": [
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "300156.37"
+        ]
+      ],
+      "answer": "Horizon generated **$300,156.37** in onboard revenue across all completed voyages.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 308,
+      "cost": 2.82e-05,
+      "latency_ms": 523,
+      "audit_run_id": 6
+    },
+    {
+      "id": "Q007",
+      "question": "How much onboard revenue did Solstice generate across all completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C15",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "SELECT ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM ships s JOIN voyages v ON v.ship_id=s.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id WHERE v.status='completed' AND s.ship_name='Solstice'",
+      "database_columns": [
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "294428.09"
+        ]
+      ],
+      "answer": "Solstice generated **$294,428.09** in onboard revenue across all completed voyages.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 349,
+      "cost": 2.716e-05,
+      "latency_ms": 2632,
+      "audit_run_id": 7
+    },
+    {
+      "id": "Q008",
+      "question": "Rank all ships by onboard revenue across all completed voyages, highest first.",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.7655000591569245,
+      "retrieval_ms": 93,
+      "fallback_reason": "no card met the similarity threshold",
+      "sql": "SELECT s.ship_name, SUM(cl.line_amount) AS revenue\nFROM ships s\nJOIN voyages v ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nGROUP BY s.ship_id, s.ship_name\nORDER BY revenue DESC",
+      "database_columns": [
+        "ship_name",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Horizon",
+          "300156.37"
+        ],
+        [
+          "Solstice",
+          "294428.09"
+        ],
+        [
+          "Aurora",
+          "287975.70"
+        ]
+      ],
+      "answer": "**Ranking of ships by onboard revenue (completed voyages)**  \n\n1. **Horizon** \u2013 $300,156.37  \n2. **Solstice** \u2013 $294,428.09  \n3. **Aurora** \u2013 $287,975.70  \n\nThese are the only ships returned in the query, and they are listed from highest to lowest revenue.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2199,
+      "cost": 0.00013026999999999998,
+      "latency_ms": 5833,
+      "audit_run_id": 8
+    },
+    {
+      "id": "Q009",
+      "question": "Show total onboard revenue for Aurora, Horizon, and Solstice in alphabetical ship order.",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.7745602246640426,
+      "retrieval_ms": 77,
+      "fallback_reason": "no card met the similarity threshold",
+      "sql": "SELECT s.ship_name, SUM(cl.line_amount) AS total_revenue\nFROM ships s\nJOIN voyages v ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nWHERE s.ship_name IN ('Aurora', 'Horizon', 'Solstice')\nGROUP BY s.ship_name\nORDER BY s.ship_name",
+      "database_columns": [
+        "ship_name",
+        "total_revenue"
+      ],
+      "database_rows": [
+        [
+          "Aurora",
+          "287975.70"
+        ],
+        [
+          "Horizon",
+          "300156.37"
+        ],
+        [
+          "Solstice",
+          "294428.09"
+        ]
+      ],
+      "answer": "The onboard revenue totals for the three ships, listed alphabetically, are:\n\n- **Aurora** \u2013 $287,975.70  \n- **Horizon** \u2013 $300,156.37  \n- **Solstice** \u2013 $294,428.09",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2047,
+      "cost": 0.00010805,
+      "latency_ms": 4446,
+      "audit_run_id": 9
+    },
+    {
+      "id": "Q010",
+      "question": "Which two ships generated the most onboard revenue across all completed voyages?",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T03",
+      "semantic_inputs": null,
+      "similarity_score": 0.9146537903569221,
+      "retrieval_ms": 117,
+      "fallback_reason": null,
+      "sql": "SELECT s.ship_name, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM charge_lines cl JOIN reservations r ON r.reservation_id=cl.reservation_id JOIN voyages v ON v.voyage_id=r.voyage_id JOIN ships s ON s.ship_id=v.ship_id WHERE v.status='completed' GROUP BY s.ship_name ORDER BY onboard_revenue DESC, s.ship_name LIMIT 1",
+      "database_columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Horizon",
+          "300156.37"
+        ]
+      ],
+      "answer": "The query returned only one ship:\n\n- **Horizon** \u2013 onboard revenue of **$300,156.37**.\n\nNo second ship was returned, so there is no additional record to list.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 353,
+      "cost": 2.269e-05,
+      "latency_ms": 1392,
+      "audit_run_id": 10
+    },
+    {
+      "id": "Q011",
+      "question": "Which ship ranked second in onboard revenue across all completed voyages?",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T03",
+      "semantic_inputs": null,
+      "similarity_score": 0.8608202897651814,
+      "retrieval_ms": 75,
+      "fallback_reason": null,
+      "sql": "SELECT s.ship_name, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM charge_lines cl JOIN reservations r ON r.reservation_id=cl.reservation_id JOIN voyages v ON v.voyage_id=r.voyage_id JOIN ships s ON s.ship_id=v.ship_id WHERE v.status='completed' GROUP BY s.ship_name ORDER BY onboard_revenue DESC, s.ship_name LIMIT 1",
+      "database_columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Horizon",
+          "300156.37"
+        ]
+      ],
+      "answer": "No matching records were returned for the second\u2011ranked ship.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 502,
+      "cost": 5.732e-05,
+      "latency_ms": 9145,
+      "audit_run_id": 11
+    },
+    {
+      "id": "Q012",
+      "question": "Give the highest-revenue ship and the next-highest-revenue ship, with both totals.",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.7337234890078114,
+      "retrieval_ms": 204,
+      "fallback_reason": "no card met the similarity threshold",
+      "sql": "WITH ship_rev AS (\n  SELECT s.ship_name, SUM(cl.line_amount) AS total_revenue\n  FROM ships s\n  JOIN voyages v ON v.ship_id = s.ship_id\n  JOIN reservations r ON r.voyage_id = v.voyage_id\n  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n  GROUP BY s.ship_name\n)\nSELECT ship_name, total_revenue\nFROM ship_rev\nORDER BY total_revenue DESC\nLIMIT 2",
+      "database_columns": [
+        "ship_name",
+        "total_revenue"
+      ],
+      "database_rows": [
+        [
+          "Horizon",
+          "300156.37"
+        ],
+        [
+          "Solstice",
+          "294428.09"
+        ]
+      ],
+      "answer": "The ship that generated the most revenue is **Horizon**, with a total of **$300,156.37**.  \nThe second\u2011highest revenue ship is **Solstice**, bringing in **$294,428.09**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2008,
+      "cost": 0.00010531,
+      "latency_ms": 5168,
+      "audit_run_id": 12
+    },
+    {
+      "id": "Q013",
+      "question": "Show total onboard revenue for each ship, highest first.",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.8258353404630576,
+      "retrieval_ms": 71,
+      "fallback_reason": "the two closest cards were too similar",
+      "sql": "WITH ship_revenue AS (\n  SELECT s.ship_id, s.ship_name, SUM(cl.line_amount) AS total_revenue\n  FROM ships s\n  JOIN voyages v ON v.ship_id = s.ship_id\n  JOIN reservations r ON r.voyage_id = v.voyage_id\n  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n  WHERE v.status = 'completed' AND r.reservation_status = 'completed'\n  GROUP BY s.ship_id, s.ship_name\n)\nSELECT ship_name, total_revenue\nFROM ship_revenue\nORDER BY total_revenue DESC",
+      "database_columns": [
+        "ship_name",
+        "total_revenue"
+      ],
+      "database_rows": [
+        [
+          "Horizon",
+          "300156.37"
+        ],
+        [
+          "Solstice",
+          "294428.09"
+        ],
+        [
+          "Aurora",
+          "287975.70"
+        ]
+      ],
+      "answer": "The onboard revenue by ship, ranked from highest to lowest, is:\n\n- **Horizon** \u2013 $300,156.37  \n- **Solstice** \u2013 $294,428.09  \n- **Aurora** \u2013 $287,975.70  \n\nThese figures represent the total revenue generated from onboard services for each ship.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2155,
+      "cost": 0.00012774,
+      "latency_ms": 6083,
+      "audit_run_id": 13
+    },
+    {
+      "id": "Q014",
+      "question": "Show each ship's total onboard revenue and rank it from highest to lowest.",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.7735873584564354,
+      "retrieval_ms": 168,
+      "fallback_reason": "no card met the similarity threshold",
+      "sql": "WITH ship_revenue AS (\n  SELECT s.ship_id,\n         s.ship_name,\n         SUM(cl.line_amount) AS total_revenue\n  FROM ships s\n  JOIN voyages v ON v.ship_id = s.ship_id\n  JOIN reservations r ON r.voyage_id = v.voyage_id\n  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n  GROUP BY s.ship_id, s.ship_name\n)\nSELECT ship_name,\n       total_revenue,\n       RANK() OVER (ORDER BY total_revenue DESC) AS revenue_rank\nFROM ship_revenue\nORDER BY total_revenue DESC",
+      "database_columns": [
+        "ship_name",
+        "total_revenue",
+        "revenue_rank"
+      ],
+      "database_rows": [
+        [
+          "Horizon",
+          "300156.37",
+          "1"
+        ],
+        [
+          "Solstice",
+          "294428.09",
+          "2"
+        ],
+        [
+          "Aurora",
+          "287975.70",
+          "3"
+        ]
+      ],
+      "answer": "The table shows the top three ships by onboard revenue:\n\n1. **Horizon** \u2013 $300,156.37 (rank\u202f1)  \n2. **Solstice** \u2013 $294,428.09 (rank\u202f2)  \n3. **Aurora** \u2013 $287,975.70 (rank\u202f3)",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2678,
+      "cost": 0.00020144,
+      "latency_ms": 9089,
+      "audit_run_id": 14
+    },
+    {
+      "id": "Q015",
+      "question": "Between Aurora and Horizon, which ship generated more onboard revenue, and by how much?",
+      "status": "success",
+      "correct": false,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.8760629116857634,
+      "retrieval_ms": 163,
+      "fallback_reason": "the two closest cards were too similar",
+      "sql": "WITH ship_rev AS (\n  SELECT s.ship_name, SUM(cl.line_amount) AS revenue\n  FROM ships s\n  JOIN voyages v ON v.ship_id = s.ship_id\n  JOIN reservations r ON r.voyage_id = v.voyage_id\n  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n  WHERE s.ship_code IN ('AUR', 'HOR')\n  GROUP BY s.ship_name\n)\nSELECT sr.ship_name,\n       sr.revenue,\n       sr.revenue - (SELECT revenue FROM ship_rev WHERE ship_name <> sr.ship_name) AS difference\nFROM ship_rev sr\nORDER BY sr.revenue DESC\nLIMIT 1",
+      "database_columns": [
+        "ship_name",
+        "revenue",
+        "difference"
+      ],
+      "database_rows": [
+        [
+          "Horizon",
+          "300156.37",
+          "12180.67"
+        ]
+      ],
+      "answer": "Horizon generated more onboard revenue than Aurora, with a difference of **$12,180.67**. Horizon\u2019s onboard revenue was **$300,156.37**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2410,
+      "cost": 0.00016496000000000002,
+      "latency_ms": 7854,
+      "audit_run_id": 15
+    },
+    {
+      "id": "Q016",
+      "question": "Give the voyage code, ship name, and total revenue for the voyage with the highest revenue.",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C12",
+      "semantic_inputs": null,
+      "similarity_score": 0.9923151777572212,
+      "retrieval_ms": 58,
+      "fallback_reason": null,
+      "sql": "SELECT v.voyage_code, s.ship_name, ROUND(SUM(cl.line_amount), 2) AS total_revenue FROM voyages v JOIN ships s ON s.ship_id=v.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id WHERE v.status='completed' GROUP BY v.voyage_code, s.ship_name, v.end_date ORDER BY total_revenue DESC, v.end_date DESC, v.voyage_code LIMIT 1",
+      "database_columns": [
+        "voyage_code",
+        "ship_name",
+        "total_revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20250217-2",
+          "Horizon",
+          "76855.57"
+        ]
+      ],
+      "answer": "The voyage with the highest revenue is **VY\u201120250217\u20112**.  \n- **Ship name:** Horizon  \n- **Total revenue:** $76,855.57",
+      "error": null,
+      "answer_error": null,
+      "tokens": 406,
+      "cost": 3.274e-05,
+      "latency_ms": 1341,
+      "audit_run_id": 16
+    },
+    {
+      "id": "Q017",
+      "question": "How much onboard revenue did Aurora generate on its most recent completed voyage?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T05",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Aurora' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 1\n) SELECT ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id",
+      "database_columns": [
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "74687.30"
+        ]
+      ],
+      "answer": "Aurora generated **$74,687.30** in onboard revenue on its most recent completed voyage.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 303,
+      "cost": 2.234e-05,
+      "latency_ms": 5805,
+      "audit_run_id": 17
+    },
+    {
+      "id": "Q018",
+      "question": "How much onboard revenue did Horizon generate on its most recent completed voyage?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T05",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Horizon' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 1\n) SELECT ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id",
+      "database_columns": [
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "73460.80"
+        ]
+      ],
+      "answer": "Horizon generated **$73,460.80** in onboard revenue on its most recent completed voyage.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 305,
+      "cost": 2.759e-05,
+      "latency_ms": 11853,
+      "audit_run_id": 18
+    },
+    {
+      "id": "Q019",
+      "question": "How much onboard revenue did Solstice generate on its most recent completed voyage?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T05",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Solstice' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 1\n) SELECT ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id",
+      "database_columns": [
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "73506.77"
+        ]
+      ],
+      "answer": "Solstice\u2019s most recent completed voyage generated **$73,506.77** in onboard revenue.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 364,
+      "cost": 2.624e-05,
+      "latency_ms": 3441,
+      "audit_run_id": 19
+    },
+    {
+      "id": "Q020",
+      "question": "How much onboard revenue did Aurora generate across its last two completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T06",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Aurora' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 2\n) SELECT ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id",
+      "database_columns": [
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "145414.05"
+        ]
+      ],
+      "answer": "Aurora generated a total onboard revenue of **$145,414.05** across its last two completed voyages.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 319,
+      "cost": 2.266e-05,
+      "latency_ms": 1224,
+      "audit_run_id": 20
+    },
+    {
+      "id": "Q021",
+      "question": "How much onboard revenue did Horizon generate across its last two completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T06",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Horizon' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 2\n) SELECT ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id",
+      "database_columns": [
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "149342.00"
+        ]
+      ],
+      "answer": "Horizon generated a total of **$149,342.00** in onboard revenue across its last two completed voyages.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 332,
+      "cost": 2.45e-05,
+      "latency_ms": 2282,
+      "audit_run_id": 21
+    },
+    {
+      "id": "Q022",
+      "question": "How much onboard revenue did Solstice generate across its last two completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T06",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Solstice' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 2\n) SELECT ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id",
+      "database_columns": [
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "148630.23"
+        ]
+      ],
+      "answer": "Solstice generated a total onboard revenue of **$148,630.23** across its last two completed voyages.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 319,
+      "cost": 2.961e-05,
+      "latency_ms": 477,
+      "audit_run_id": 22
+    },
+    {
+      "id": "Q023",
+      "question": "How much onboard revenue did Aurora generate across its last three completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T06",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Aurora' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n) SELECT ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id",
+      "database_columns": [
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "215399.57"
+        ]
+      ],
+      "answer": "Aurora generated **$215,399.57** in onboard revenue across its last three completed voyages.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 303,
+      "cost": 1.689e-05,
+      "latency_ms": 851,
+      "audit_run_id": 23
+    },
+    {
+      "id": "Q024",
+      "question": "How much onboard revenue did Horizon generate across its last three completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T06",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Horizon' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n) SELECT ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id",
+      "database_columns": [
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "223300.80"
+        ]
+      ],
+      "answer": "Horizon generated **$223,300.80** in onboard revenue across its last three completed voyages.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 368,
+      "cost": 2.568e-05,
+      "latency_ms": 1406,
+      "audit_run_id": 24
+    },
+    {
+      "id": "Q025",
+      "question": "How much onboard revenue did Solstice generate across its last three completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T06",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Solstice' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n) SELECT ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id",
+      "database_columns": [
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "220953.09"
+        ]
+      ],
+      "answer": "Solstice generated a total onboard revenue of **$220,953.09** across its last three completed voyages.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 321,
+      "cost": 2.285e-05,
+      "latency_ms": 1065,
+      "audit_run_id": 25
+    },
+    {
+      "id": "Q026",
+      "question": "Show onboard revenue by voyage for Aurora's last three completed voyages in chronological order.",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T08",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Aurora' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n) SELECT sv.voyage_code, sv.start_date, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id GROUP BY sv.voyage_code, sv.start_date ORDER BY sv.start_date, sv.voyage_code",
+      "database_columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20250519-1",
+          "2025-05-19",
+          "69985.52"
+        ],
+        [
+          "VY-20251006-1",
+          "2025-10-06",
+          "70726.75"
+        ],
+        [
+          "VY-20260302-1",
+          "2026-03-02",
+          "74687.30"
+        ]
+      ],
+      "answer": "**Onboard revenue for Aurora\u2019s last three completed voyages (chronological order)**  \n\n| Voyage code | Start date | Onboard revenue |\n|-------------|------------|-----------------|\n| VY\u201120250519\u20111 | 2025\u201105\u201119 | $69,985.52 |\n| VY\u201120251006\u20111 | 2025\u201110\u201106 | $70,726.75 |\n| VY\u201120260302\u20111 | 2026\u201103\u201102 | $74,687.30 |\n\nThese are the most recent completed voyages, listed from earliest to latest, with their respective onboard revenue figures.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 613,
+      "cost": 5.348e-05,
+      "latency_ms": 2954,
+      "audit_run_id": 26
+    },
+    {
+      "id": "Q027",
+      "question": "Show onboard revenue by voyage for Horizon's last three completed voyages in chronological order.",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T08",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Horizon' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n) SELECT sv.voyage_code, sv.start_date, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id GROUP BY sv.voyage_code, sv.start_date ORDER BY sv.start_date, sv.voyage_code",
+      "database_columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20250707-2",
+          "2025-07-07",
+          "73958.80"
+        ],
+        [
+          "VY-20251124-2",
+          "2025-11-24",
+          "75881.20"
+        ],
+        [
+          "VY-20260420-2",
+          "2026-04-20",
+          "73460.80"
+        ]
+      ],
+      "answer": "**Onboard revenue for Horizon\u2019s last three completed voyages (chronological order)**  \n\n| Voyage code | Start date | Onboard revenue |\n|-------------|------------|-----------------|\n| VY\u201120250707\u20112 | 7\u202fJuly\u202f2025 | $73,958.80 |\n| VY\u201120251124\u20112 | 24\u202fNovember\u202f2025 | $75,881.20 |\n| VY\u201120260420\u20112 | 20\u202fApril\u202f2026 | $73,460.80 |\n\nThese are the most recent completed voyages, listed from earliest to latest. The highest onboard revenue among them was $75,881.20 on the 24\u202fNovember\u202f2025 voyage.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 613,
+      "cost": 5.829e-05,
+      "latency_ms": 3563,
+      "audit_run_id": 27
+    },
+    {
+      "id": "Q028",
+      "question": "Show onboard revenue by voyage for Solstice's last three completed voyages in chronological order.",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T08",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Solstice' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n) SELECT sv.voyage_code, sv.start_date, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id GROUP BY sv.voyage_code, sv.start_date ORDER BY sv.start_date, sv.voyage_code",
+      "database_columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20250825-3",
+          "2025-08-25",
+          "72322.86"
+        ],
+        [
+          "VY-20260112-3",
+          "2026-01-12",
+          "75123.46"
+        ],
+        [
+          "VY-20260601-3",
+          "2026-06-01",
+          "73506.77"
+        ]
+      ],
+      "answer": "**Onboard revenue for Solstice\u2019s last three completed voyages (chronological order)**  \n\n| Voyage code | Start date | Onboard revenue |\n|-------------|------------|-----------------|\n| VY-20250825-3 | 2025\u201108\u201125 | $72,322.86 |\n| VY-20260112-3 | 2026\u201101\u201112 | $75,123.46 |\n| VY-20260601-3 | 2026\u201106\u201101 | $73,506.77 |",
+      "error": null,
+      "answer_error": null,
+      "tokens": 652,
+      "cost": 5.908e-05,
+      "latency_ms": 3392,
+      "audit_run_id": 28
+    },
+    {
+      "id": "Q029",
+      "question": "Which of Aurora's last three completed voyages generated the most onboard revenue?",
+      "status": "success",
+      "correct": false,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.9074109912185812,
+      "retrieval_ms": 258,
+      "fallback_reason": "the two closest cards were too similar",
+      "sql": "WITH last_three AS (\n    SELECT v.voyage_id, v.voyage_code, s.ship_name\n    FROM voyages v\n    JOIN ships s ON v.ship_id = s.ship_id\n    WHERE s.ship_name = 'Aurora'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n)\nSELECT lt.ship_name,\n       lt.voyage_code,\n       SUM(cl.line_amount) AS revenue\nFROM last_three lt\nJOIN reservations r ON r.voyage_id = lt.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nGROUP BY lt.ship_name, lt.voyage_code\nORDER BY revenue DESC\nLIMIT 1",
+      "database_columns": [
+        "ship_name",
+        "voyage_code",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Aurora",
+          "VY-20260302-1",
+          "74687.30"
+        ]
+      ],
+      "answer": "The voyage **VY\u201120260302\u20111** generated the highest onboard revenue, bringing in **$74,687.30**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2267,
+      "cost": 0.00014708,
+      "latency_ms": 7802,
+      "audit_run_id": 29
+    },
+    {
+      "id": "Q030",
+      "question": "Which of Horizon's last three completed voyages generated the most onboard revenue?",
+      "status": "success",
+      "correct": false,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.9074109912185812,
+      "retrieval_ms": 53,
+      "fallback_reason": "the two closest cards were too similar",
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id, v.voyage_code\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_code = 'HOR'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 3\n), revenue_by_voyage AS (\n  SELECT lv.voyage_code,\n         SUM(cl.line_amount) AS total_revenue\n  FROM last_voyages lv\n  JOIN reservations r ON r.voyage_id = lv.voyage_id\n  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n  GROUP BY lv.voyage_code\n)\nSELECT voyage_code, total_revenue\nFROM revenue_by_voyage\nORDER BY total_revenue DESC\nLIMIT 1",
+      "database_columns": [
+        "voyage_code",
+        "total_revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20251124-2",
+          "75881.20"
+        ]
+      ],
+      "answer": "The most revenue\u2011generating voyage among Horizon\u2019s last three completed voyages was **VY\u201120251124\u20112**, which earned **$75,881.20** in onboard revenue.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2215,
+      "cost": 0.00014005000000000002,
+      "latency_ms": 17077,
+      "audit_run_id": 30
+    },
+    {
+      "id": "Q031",
+      "question": "Which of Solstice's last three completed voyages generated the most onboard revenue?",
+      "status": "success",
+      "correct": false,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.9074109912185812,
+      "retrieval_ms": 57,
+      "fallback_reason": "the two closest cards were too similar",
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Solstice'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 3\n),\nvoyage_revenue AS (\n  SELECT lv.voyage_id, lv.voyage_code, SUM(cl.line_amount) AS revenue\n  FROM last_voyages lv\n  JOIN reservations r ON r.voyage_id = lv.voyage_id\n  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n  GROUP BY lv.voyage_id, lv.voyage_code\n)\nSELECT vr.voyage_code, vr.revenue\nFROM voyage_revenue vr\nORDER BY vr.revenue DESC\nLIMIT 1",
+      "database_columns": [
+        "voyage_code",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20260112-3",
+          "75123.46"
+        ]
+      ],
+      "answer": "The voyage that generated the most onboard revenue among Solstice\u2019s last three completed voyages is **VY\u201120260112\u20113**, with a revenue of **$75,123.46**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2394,
+      "cost": 0.00016689,
+      "latency_ms": 7445,
+      "audit_run_id": 31
+    },
+    {
+      "id": "Q032",
+      "question": "Show onboard revenue by voyage for Aurora's last four completed voyages in chronological order.",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T08",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Aurora' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 4\n) SELECT sv.voyage_code, sv.start_date, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id GROUP BY sv.voyage_code, sv.start_date ORDER BY sv.start_date, sv.voyage_code",
+      "database_columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20250106-1",
+          "2025-01-06",
+          "72576.13"
+        ],
+        [
+          "VY-20250519-1",
+          "2025-05-19",
+          "69985.52"
+        ],
+        [
+          "VY-20251006-1",
+          "2025-10-06",
+          "70726.75"
+        ],
+        [
+          "VY-20260302-1",
+          "2026-03-02",
+          "74687.30"
+        ]
+      ],
+      "answer": "Here are the onboard revenues for Aurora\u2019s last four completed voyages, listed in chronological order:\n\n| Voyage | Start Date | Onboard Revenue |\n|--------|------------|-----------------|\n| VY\u201120250106\u20111 | 2025\u201101\u201106 | $72,576.13 |\n| VY\u201120250519\u20111 | 2025\u201105\u201119 | $69,985.52 |\n| VY\u201120251006\u20111 | 2025\u201110\u201106 | $70,726.75 |\n| VY\u201120260302\u20111 | 2026\u201103\u201102 | $74,687.30 |\n\nThese figures represent the revenue generated from onboard sales for each of the four most recent voyages.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 557,
+      "cost": 4.207e-05,
+      "latency_ms": 2158,
+      "audit_run_id": 32
+    },
+    {
+      "id": "Q033",
+      "question": "Show onboard revenue by voyage for Horizon's last four completed voyages in chronological order.",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T08",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Horizon' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 4\n) SELECT sv.voyage_code, sv.start_date, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id GROUP BY sv.voyage_code, sv.start_date ORDER BY sv.start_date, sv.voyage_code",
+      "database_columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20250217-2",
+          "2025-02-17",
+          "76855.57"
+        ],
+        [
+          "VY-20250707-2",
+          "2025-07-07",
+          "73958.80"
+        ],
+        [
+          "VY-20251124-2",
+          "2025-11-24",
+          "75881.20"
+        ],
+        [
+          "VY-20260420-2",
+          "2026-04-20",
+          "73460.80"
+        ]
+      ],
+      "answer": "**Onboard revenue for Horizon\u2019s last four completed voyages (chronological order)**  \n\n| Voyage code | Start date | Onboard revenue |\n|-------------|------------|-----------------|\n| VY\u201120250217\u20112 | 2025\u201102\u201117 | $76,855.57 |\n| VY\u201120250707\u20112 | 2025\u201107\u201107 | $73,958.80 |\n| VY\u201120251124\u20112 | 2025\u201111\u201124 | $75,881.20 |\n| VY\u201120260420\u20112 | 2026\u201104\u201120 | $73,460.80 |\n\nThese are the most recent four voyages that have been completed, listed from earliest to latest.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 667,
+      "cost": 5.84e-05,
+      "latency_ms": 3922,
+      "audit_run_id": 33
+    },
+    {
+      "id": "Q034",
+      "question": "Show onboard revenue by voyage for Solstice's last four completed voyages in chronological order.",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T08",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Solstice' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 4\n) SELECT sv.voyage_code, sv.start_date, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id GROUP BY sv.voyage_code, sv.start_date ORDER BY sv.start_date, sv.voyage_code",
+      "database_columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20250407-3",
+          "2025-04-07",
+          "73475.00"
+        ],
+        [
+          "VY-20250825-3",
+          "2025-08-25",
+          "72322.86"
+        ],
+        [
+          "VY-20260112-3",
+          "2026-01-12",
+          "75123.46"
+        ],
+        [
+          "VY-20260601-3",
+          "2026-06-01",
+          "73506.77"
+        ]
+      ],
+      "answer": "**Onboard revenue for Solstice\u2019s last four completed voyages (chronological order):**\n\n| Voyage code | Start date | Onboard revenue |\n|-------------|------------|-----------------|\n| VY\u201120250407\u20113 | 2025\u201104\u201107 | $73,475.00 |\n| VY\u201120250825\u20113 | 2025\u201108\u201125 | $72,322.86 |\n| VY\u201120260112\u20113 | 2026\u201101\u201112 | $75,123.46 |\n| VY\u201120260601\u20113 | 2026\u201106\u201101 | $73,506.77 |\n\nThese four rows represent Solstice\u2019s most recent completed voyages, listed from earliest to latest.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 687,
+      "cost": 6.129e-05,
+      "latency_ms": 3323,
+      "audit_run_id": 34
+    },
+    {
+      "id": "Q035",
+      "question": "How much onboard revenue did Aurora generate on voyage VY-20260302-1?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.7744795656452995,
+      "retrieval_ms": 118,
+      "fallback_reason": "no card met the similarity threshold",
+      "sql": "SELECT SUM(cl.line_amount) AS onboard_revenue\nFROM voyages v\nJOIN ships s ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nWHERE v.voyage_code = 'VY-20260302-1'\n  AND s.ship_name = 'Aurora'",
+      "database_columns": [
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "74687.30"
+        ]
+      ],
+      "answer": "Aurora generated **$74,687.30** in onboard revenue on voyage **VY\u201120260302\u20111**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2160,
+      "cost": 0.00012816,
+      "latency_ms": 6625,
+      "audit_run_id": 35
+    },
+    {
+      "id": "Q036",
+      "question": "How much onboard revenue did Horizon generate on voyage VY-20260420-2?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.8112603954143789,
+      "retrieval_ms": 41,
+      "fallback_reason": "the two closest cards were too similar",
+      "sql": "SELECT SUM(cl.line_amount) AS onboard_revenue\nFROM voyages v\nJOIN reservations r ON v.voyage_id = r.voyage_id\nJOIN charge_lines cl ON r.reservation_id = cl.reservation_id\nJOIN ships s ON v.ship_id = s.ship_id\nWHERE s.ship_name = 'Horizon'\n  AND v.voyage_code = 'VY-20260420-2'",
+      "database_columns": [
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "73460.80"
+        ]
+      ],
+      "answer": "Horizon generated **$73,460.80** in onboard revenue on voyage VY\u201120260420\u20112.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2006,
+      "cost": 0.00013041,
+      "latency_ms": 4043,
+      "audit_run_id": 36
+    },
+    {
+      "id": "Q037",
+      "question": "What is onboard revenue by product category across all completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T02",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "SELECT p.category, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM charge_lines cl JOIN reservations r ON r.reservation_id=cl.reservation_id JOIN voyages v ON v.voyage_id=r.voyage_id JOIN products p ON p.product_id=cl.product_id WHERE v.status='completed' GROUP BY p.category ORDER BY p.category",
+      "database_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Activities",
+          "206827.64"
+        ],
+        [
+          "Beverage",
+          "77428.65"
+        ],
+        [
+          "Dining",
+          "321790.37"
+        ],
+        [
+          "Retail",
+          "122001.25"
+        ],
+        [
+          "Spa",
+          "154512.25"
+        ]
+      ],
+      "answer": "Onboard revenue for completed voyages is distributed across product categories as follows:\n\n- **Activities**: $206,827.64  \n- **Beverage**: $77,428.65  \n- **Dining**: $321,790.37  \n- **Retail**: $122,001.25  \n- **Spa**: $154,512.25  \n\nThese figures represent the total revenue generated in each category during all completed voyages.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 413,
+      "cost": 3.626e-05,
+      "latency_ms": 3611,
+      "audit_run_id": 37
+    },
+    {
+      "id": "Q038",
+      "question": "Which product category generated the most onboard revenue across all completed voyages?",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T02",
+      "semantic_inputs": null,
+      "similarity_score": 0.9111596066202557,
+      "retrieval_ms": 50,
+      "fallback_reason": null,
+      "sql": "SELECT p.category, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM charge_lines cl JOIN reservations r ON r.reservation_id=cl.reservation_id JOIN voyages v ON v.voyage_id=r.voyage_id JOIN products p ON p.product_id=cl.product_id WHERE v.status='completed' GROUP BY p.category ORDER BY p.category",
+      "database_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Activities",
+          "206827.64"
+        ],
+        [
+          "Beverage",
+          "77428.65"
+        ],
+        [
+          "Dining",
+          "321790.37"
+        ],
+        [
+          "Retail",
+          "122001.25"
+        ],
+        [
+          "Spa",
+          "154512.25"
+        ]
+      ],
+      "answer": "The product category that generated the most onboard revenue across all completed voyages is **Dining**, with a total onboard revenue of **$321,790.37**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 350,
+      "cost": 1.87e-05,
+      "latency_ms": 1127,
+      "audit_run_id": 38
+    },
+    {
+      "id": "Q039",
+      "question": "Which product category generated the least onboard revenue across all completed voyages?",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T02",
+      "semantic_inputs": null,
+      "similarity_score": 0.8960420105412393,
+      "retrieval_ms": 18,
+      "fallback_reason": null,
+      "sql": "SELECT p.category, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM charge_lines cl JOIN reservations r ON r.reservation_id=cl.reservation_id JOIN voyages v ON v.voyage_id=r.voyage_id JOIN products p ON p.product_id=cl.product_id WHERE v.status='completed' GROUP BY p.category ORDER BY p.category",
+      "database_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Activities",
+          "206827.64"
+        ],
+        [
+          "Beverage",
+          "77428.65"
+        ],
+        [
+          "Dining",
+          "321790.37"
+        ],
+        [
+          "Retail",
+          "122001.25"
+        ],
+        [
+          "Spa",
+          "154512.25"
+        ]
+      ],
+      "answer": "The product category that generated the least onboard revenue across all completed voyages is **Beverage**, with a total onboard revenue of **$77,428.65**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 360,
+      "cost": 2e-05,
+      "latency_ms": 1314,
+      "audit_run_id": 39
+    },
+    {
+      "id": "Q040",
+      "question": "How much Dining revenue was generated across all completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": null,
+      "retrieval_ms": 0,
+      "fallback_reason": "no approved card supports the explicit request details",
+      "sql": "SELECT SUM(cl.line_amount) AS total_dining_revenue\nFROM charge_lines cl\nJOIN products p ON cl.product_id = p.product_id\nWHERE p.category = 'Dining'",
+      "database_columns": [
+        "total_dining_revenue"
+      ],
+      "database_rows": [
+        [
+          "321790.37"
+        ]
+      ],
+      "answer": "The total dining revenue generated across all completed voyages was **$321,790.37**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 1788,
+      "cost": 7.392e-05,
+      "latency_ms": 6238,
+      "audit_run_id": 40
+    },
+    {
+      "id": "Q041",
+      "question": "How much Beverage revenue was generated across all completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": null,
+      "retrieval_ms": 0,
+      "fallback_reason": "no approved card supports the explicit request details",
+      "sql": "SELECT SUM(cl.line_amount) AS beverage_revenue\nFROM charge_lines cl\nJOIN products p ON cl.product_id = p.product_id\nWHERE p.category = 'Beverage'",
+      "database_columns": [
+        "beverage_revenue"
+      ],
+      "database_rows": [
+        [
+          "77428.65"
+        ]
+      ],
+      "answer": "The total beverage revenue generated across all completed voyages is **$77,428.65**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 1740,
+      "cost": 7.114e-05,
+      "latency_ms": 2462,
+      "audit_run_id": 41
+    },
+    {
+      "id": "Q042",
+      "question": "How much Retail revenue was generated across all completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": null,
+      "retrieval_ms": 0,
+      "fallback_reason": "no approved card supports the explicit request details",
+      "sql": "SELECT SUM(cl.line_amount) AS retail_revenue\nFROM charge_lines cl\nJOIN products p ON cl.product_id = p.product_id\nWHERE p.category = 'Retail'",
+      "database_columns": [
+        "retail_revenue"
+      ],
+      "database_rows": [
+        [
+          "122001.25"
+        ]
+      ],
+      "answer": "Retail revenue generated across all completed voyages was $122,001.25.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 1750,
+      "cost": 7.253e-05,
+      "latency_ms": 3407,
+      "audit_run_id": 42
+    },
+    {
+      "id": "Q043",
+      "question": "How much Spa revenue was generated across all completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": null,
+      "retrieval_ms": 0,
+      "fallback_reason": "no approved card supports the explicit request details",
+      "sql": "SELECT SUM(cl.line_amount) AS spa_revenue\nFROM charge_lines cl\nJOIN products p ON cl.product_id = p.product_id\nWHERE p.category = 'Spa'",
+      "database_columns": [
+        "spa_revenue"
+      ],
+      "database_rows": [
+        [
+          "154512.25"
+        ]
+      ],
+      "answer": "The total spa revenue generated across all completed voyages was **$154,512.25**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 1747,
+      "cost": 7.065000000000001e-05,
+      "latency_ms": 3250,
+      "audit_run_id": 43
+    },
+    {
+      "id": "Q044",
+      "question": "How much Activities revenue was generated across all completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": null,
+      "retrieval_ms": 0,
+      "fallback_reason": "no approved card supports the explicit request details",
+      "sql": "SELECT SUM(cl.line_amount) AS total_activities_revenue\nFROM charge_lines cl\nJOIN products p ON cl.product_id = p.product_id\nWHERE p.category = 'Activities'",
+      "database_columns": [
+        "total_activities_revenue"
+      ],
+      "database_rows": [
+        [
+          "206827.64"
+        ]
+      ],
+      "answer": "The total revenue generated from activities across all completed voyages is **$206,827.64**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 1732,
+      "cost": 6.983e-05,
+      "latency_ms": 2331,
+      "audit_run_id": 44
+    },
+    {
+      "id": "Q045",
+      "question": "Show Aurora's onboard revenue by product category across all completed voyages.",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C16",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "SELECT pr.category, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM ships s JOIN voyages v ON v.ship_id=s.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id JOIN products pr ON pr.product_id=cl.product_id WHERE v.status='completed' AND s.ship_name='Aurora' GROUP BY pr.category ORDER BY pr.category",
+      "database_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Activities",
+          "65675.98"
+        ],
+        [
+          "Beverage",
+          "24798.84"
+        ],
+        [
+          "Dining",
+          "103018.10"
+        ],
+        [
+          "Retail",
+          "46814.19"
+        ],
+        [
+          "Spa",
+          "47668.59"
+        ]
+      ],
+      "answer": "Aurora\u2019s onboard revenue for all completed voyages is broken down by product category as follows:\n\n- **Activities**: $65,675.98  \n- **Beverage**: $24,798.84  \n- **Dining**: $103,018.10  \n- **Retail**: $46,814.19  \n- **Spa**: $47,668.59  \n\nThese figures represent the total revenue generated in each category across every completed voyage.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 494,
+      "cost": 3.742e-05,
+      "latency_ms": 2327,
+      "audit_run_id": 45
+    },
+    {
+      "id": "Q046",
+      "question": "Show Horizon's onboard revenue by product category across all completed voyages.",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C17",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "SELECT pr.category, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM ships s JOIN voyages v ON v.ship_id=s.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id JOIN products pr ON pr.product_id=cl.product_id WHERE v.status='completed' AND s.ship_name='Horizon' GROUP BY pr.category ORDER BY pr.category",
+      "database_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Activities",
+          "68628.70"
+        ],
+        [
+          "Beverage",
+          "26490.67"
+        ],
+        [
+          "Dining",
+          "103966.22"
+        ],
+        [
+          "Retail",
+          "39789.86"
+        ],
+        [
+          "Spa",
+          "61280.92"
+        ]
+      ],
+      "answer": "Horizon\u2019s onboard revenue from completed voyages is broken down by product category as follows:\n\n- **Activities** \u2013 $68,628.70  \n- **Beverage** \u2013 $26,490.67  \n- **Dining** \u2013 $103,966.22  \n- **Retail** \u2013 $39,789.86  \n- **Spa** \u2013 $61,280.92  \n\nThese figures represent the total revenue generated in each category across all completed voyages.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 481,
+      "cost": 3.763e-05,
+      "latency_ms": 2995,
+      "audit_run_id": 46
+    },
+    {
+      "id": "Q047",
+      "question": "Show Solstice's onboard revenue by product category across all completed voyages.",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C18",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "SELECT pr.category, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM ships s JOIN voyages v ON v.ship_id=s.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id JOIN products pr ON pr.product_id=cl.product_id WHERE v.status='completed' AND s.ship_name='Solstice' GROUP BY pr.category ORDER BY pr.category",
+      "database_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Activities",
+          "72522.96"
+        ],
+        [
+          "Beverage",
+          "26139.14"
+        ],
+        [
+          "Dining",
+          "114806.05"
+        ],
+        [
+          "Retail",
+          "35397.20"
+        ],
+        [
+          "Spa",
+          "45562.74"
+        ]
+      ],
+      "answer": "Solstice\u2019s onboard revenue for all completed voyages is broken down by product category as follows:\n\n- **Activities**: $72,522.96  \n- **Beverage**: $26,139.14  \n- **Dining**: $114,806.05  \n- **Retail**: $35,397.20  \n- **Spa**: $45,562.74  \n\nThese figures represent the total revenue generated in each category across all completed voyages.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 496,
+      "cost": 4.073e-05,
+      "latency_ms": 2113,
+      "audit_run_id": 47
+    },
+    {
+      "id": "Q048",
+      "question": "For Aurora's last three completed voyages, which product category generated the most revenue?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T07",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Aurora' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n) SELECT pr.category, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id JOIN products pr ON pr.product_id=cl.product_id GROUP BY pr.category ORDER BY onboard_revenue DESC, pr.category LIMIT 1",
+      "database_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Dining",
+          "77152.94"
+        ]
+      ],
+      "answer": "The Dining product category generated the most revenue on Aurora\u2019s last three completed voyages, bringing in **$77,152.94**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 353,
+      "cost": 2.688e-05,
+      "latency_ms": 1186,
+      "audit_run_id": 48
+    },
+    {
+      "id": "Q049",
+      "question": "For Horizon's last three completed voyages, which product category generated the most revenue?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T07",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Horizon' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n) SELECT pr.category, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id JOIN products pr ON pr.product_id=cl.product_id GROUP BY pr.category ORDER BY onboard_revenue DESC, pr.category LIMIT 1",
+      "database_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Dining",
+          "77928.01"
+        ]
+      ],
+      "answer": "The most revenue\u2011generating product category on Horizon\u2019s last three completed voyages was **Dining**, bringing in **$77,928.01** in onboard revenue. No other categories appear in the result.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 382,
+      "cost": 2.873e-05,
+      "latency_ms": 2780,
+      "audit_run_id": 49
+    },
+    {
+      "id": "Q050",
+      "question": "For Solstice's last three completed voyages, which product category generated the most revenue?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T07",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Solstice' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n) SELECT pr.category, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id JOIN products pr ON pr.product_id=cl.product_id GROUP BY pr.category ORDER BY onboard_revenue DESC, pr.category LIMIT 1",
+      "database_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Dining",
+          "86216.39"
+        ]
+      ],
+      "answer": "The most\u2011revenue\u2011generating product category for Solstice\u2019s last three completed voyages was **Dining**, bringing in **$86,216.39** in onboard revenue.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 364,
+      "cost": 2.842e-05,
+      "latency_ms": 1322,
+      "audit_run_id": 50
+    },
+    {
+      "id": "Q051",
+      "question": "How much Dining revenue did Aurora generate across its last three completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C22",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Aurora' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n) SELECT ROUND(SUM(cl.line_amount), 2) AS category_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id JOIN products pr ON pr.product_id=cl.product_id WHERE pr.category='Dining'",
+      "database_columns": [
+        "category_revenue"
+      ],
+      "database_rows": [
+        [
+          "77152.94"
+        ]
+      ],
+      "answer": "Dining revenue for Aurora across its last three completed voyages was $77,152.94.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 307,
+      "cost": 1.665e-05,
+      "latency_ms": 956,
+      "audit_run_id": 51
+    },
+    {
+      "id": "Q052",
+      "question": "How much Beverage revenue did Horizon generate across its last three completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C23",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Horizon' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n) SELECT ROUND(SUM(cl.line_amount), 2) AS category_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id JOIN products pr ON pr.product_id=cl.product_id WHERE pr.category='Beverage'",
+      "database_columns": [
+        "category_revenue"
+      ],
+      "database_rows": [
+        [
+          "19926.86"
+        ]
+      ],
+      "answer": "Horizon generated **$19,926.86** in beverage revenue across its last three completed voyages.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 342,
+      "cost": 2.19e-05,
+      "latency_ms": 1436,
+      "audit_run_id": 52
+    },
+    {
+      "id": "Q053",
+      "question": "How much Spa revenue did Solstice generate across its last three completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C24",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Solstice' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n) SELECT ROUND(SUM(cl.line_amount), 2) AS category_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id JOIN products pr ON pr.product_id=cl.product_id WHERE pr.category='Spa'",
+      "database_columns": [
+        "category_revenue"
+      ],
+      "database_rows": [
+        [
+          "34502.07"
+        ]
+      ],
+      "answer": "Spa revenue generated by Solstice across its last three completed voyages was **$34,502.07**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 330,
+      "cost": 2.72e-05,
+      "latency_ms": 2988,
+      "audit_run_id": 53
+    },
+    {
+      "id": "Q054",
+      "question": "How much Activities revenue did Aurora generate on its most recent completed voyage?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": null,
+      "retrieval_ms": 0,
+      "fallback_reason": "no approved card supports the explicit request details",
+      "sql": "WITH recent_voyage AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Aurora'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 1\n)\nSELECT SUM(cl.line_amount) AS activities_revenue\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN voyages v ON r.voyage_id = v.voyage_id\nJOIN products p ON cl.product_id = p.product_id\nWHERE v.voyage_id = (SELECT voyage_id FROM recent_voyage)\n  AND p.category = 'Activities'",
+      "database_columns": [
+        "activities_revenue"
+      ],
+      "database_rows": [
+        [
+          "16349.51"
+        ]
+      ],
+      "answer": "Aurora generated **$16,349.51** in Activities revenue on its most recent completed voyage.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2116,
+      "cost": 0.00012892,
+      "latency_ms": 6563,
+      "audit_run_id": 54
+    },
+    {
+      "id": "Q055",
+      "question": "How much Retail revenue did Horizon generate on its most recent completed voyage?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": null,
+      "retrieval_ms": 0,
+      "fallback_reason": "no approved card supports the explicit request details",
+      "sql": "WITH recent_voyage AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_code = 'HOR'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 1\n)\nSELECT SUM(cl.line_amount) AS retail_revenue\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN voyages v ON r.voyage_id = v.voyage_id\nJOIN products p ON cl.product_id = p.product_id\nWHERE v.voyage_id = (SELECT voyage_id FROM recent_voyage)\n  AND p.category = 'Retail'",
+      "database_columns": [
+        "retail_revenue"
+      ],
+      "database_rows": [
+        [
+          "9398.63"
+        ]
+      ],
+      "answer": "Horizon generated **$9,398.63** in retail revenue on its most recent completed voyage.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2156,
+      "cost": 0.00013285,
+      "latency_ms": 5176,
+      "audit_run_id": 55
+    },
+    {
+      "id": "Q056",
+      "question": "How much Dining revenue did Solstice generate across its last two completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T29",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Solstice' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 2\n) SELECT ROUND(SUM(cl.line_amount), 2) AS category_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id JOIN products pr ON pr.product_id=cl.product_id WHERE pr.category='Dining'",
+      "database_columns": [
+        "category_revenue"
+      ],
+      "database_rows": [
+        [
+          "58167.13"
+        ]
+      ],
+      "answer": "Dining revenue for Solstice\u2019s last two completed voyages totaled **$58,167.13**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 326,
+      "cost": 2.371e-05,
+      "latency_ms": 1186,
+      "audit_run_id": 56
+    },
+    {
+      "id": "Q057",
+      "question": "For Aurora's last four completed voyages, show onboard revenue by product category.",
+      "status": "model_error",
+      "correct": false,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.8377998931251035,
+      "retrieval_ms": 191,
+      "fallback_reason": "the two closest cards were too similar",
+      "sql": null,
+      "database_columns": [],
+      "database_rows": [],
+      "answer": null,
+      "error": "model returned no usable content",
+      "answer_error": null,
+      "tokens": 0,
+      "cost": 0,
+      "latency_ms": 18806,
+      "audit_run_id": 57
+    },
+    {
+      "id": "Q058",
+      "question": "For Horizon's last four completed voyages, show onboard revenue by product category.",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.8377998931251035,
+      "retrieval_ms": 57,
+      "fallback_reason": "the two closest cards were too similar",
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_code = 'HOR'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 4\n)\nSELECT p.category,\n       SUM(cl.line_amount) AS revenue\nFROM last_voyages lv\nJOIN reservations r ON r.voyage_id = lv.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nJOIN products p ON cl.product_id = p.product_id\nGROUP BY p.category\nORDER BY p.category",
+      "database_columns": [
+        "category",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Activities",
+          "68628.70"
+        ],
+        [
+          "Beverage",
+          "26490.67"
+        ],
+        [
+          "Dining",
+          "103966.22"
+        ],
+        [
+          "Retail",
+          "39789.86"
+        ],
+        [
+          "Spa",
+          "61280.92"
+        ]
+      ],
+      "answer": "On Horizon\u2019s last four completed voyages, the onboard revenue by product category was:\n\n- **Activities** \u2013 $68,628.70  \n- **Beverage** \u2013 $26,490.67  \n- **Dining** \u2013 $103,966.22  \n- **Retail** \u2013 $39,789.86  \n- **Spa** \u2013 $61,280.92",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2350,
+      "cost": 0.00015005999999999998,
+      "latency_ms": 9232,
+      "audit_run_id": 58
+    },
+    {
+      "id": "Q059",
+      "question": "For each of Aurora's last three completed voyages, show onboard revenue by product category.",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C19",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Aurora' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n) SELECT sv.voyage_code, pr.category, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id JOIN products pr ON pr.product_id=cl.product_id GROUP BY sv.voyage_code, sv.start_date, pr.category ORDER BY sv.start_date, pr.category",
+      "database_columns": [
+        "voyage_code",
+        "category",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20250519-1",
+          "Activities",
+          "16192.24"
+        ],
+        [
+          "VY-20250519-1",
+          "Beverage",
+          "6047.55"
+        ],
+        [
+          "VY-20250519-1",
+          "Dining",
+          "24427.95"
+        ],
+        [
+          "VY-20250519-1",
+          "Retail",
+          "11749.10"
+        ],
+        [
+          "VY-20250519-1",
+          "Spa",
+          "11568.68"
+        ],
+        [
+          "VY-20251006-1",
+          "Activities",
+          "16324.91"
+        ],
+        [
+          "VY-20251006-1",
+          "Beverage",
+          "6159.99"
+        ],
+        [
+          "VY-20251006-1",
+          "Dining",
+          "25492.48"
+        ],
+        [
+          "VY-20251006-1",
+          "Retail",
+          "11131.75"
+        ],
+        [
+          "VY-20251006-1",
+          "Spa",
+          "11617.62"
+        ],
+        [
+          "VY-20260302-1",
+          "Activities",
+          "16349.51"
+        ],
+        [
+          "VY-20260302-1",
+          "Beverage",
+          "5992.04"
+        ],
+        [
+          "VY-20260302-1",
+          "Dining",
+          "27232.51"
+        ],
+        [
+          "VY-20260302-1",
+          "Retail",
+          "12083.52"
+        ],
+        [
+          "VY-20260302-1",
+          "Spa",
+          "13029.72"
+        ]
+      ],
+      "answer": "**Onboard revenue by product category for Aurora\u2019s last three completed voyages**\n\n| Voyage | Category   | Onboard Revenue |\n|--------|------------|-----------------|\n| VY\u20112025\u20110519\u20111 | Activities | $16,192.24 |\n| VY\u20112025\u20110519\u20111 | Beverage   | $6,047.55 |\n| VY\u20112025\u20110519\u20111 | Dining     | $24,427.95 |\n| VY\u20112025\u20110519\u20111 | Retail     | $11,749.10 |\n| VY\u20112025\u20110519\u20111 | Spa        | $11,568.68 |\n| VY\u20112025\u20111006\u20111 | Activities | $16,324.91 |\n| VY\u20112025\u20111006\u20111 | Beverage   | $6,159.99 |\n| VY\u20112025\u20111006\u20111 | Dining     | $25,492.48 |\n| VY\u20112025\u20111006\u20111 | Retail     | $11,131.75 |\n| VY\u20112025\u20111006\u20111 | Spa        | $11,617.62 |\n| VY\u20112026\u20110302\u20111 | Activities | $16,349.51 |\n| VY\u20112026\u20110302\u20111 | Beverage   | $5,992.04 |\n| VY\u2011202",
+      "error": null,
+      "answer_error": null,
+      "tokens": 921,
+      "cost": 6.763e-05,
+      "latency_ms": 4079,
+      "audit_run_id": 59
+    },
+    {
+      "id": "Q060",
+      "question": "For each of Horizon's last three completed voyages, show onboard revenue by product category.",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C20",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Horizon' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n) SELECT sv.voyage_code, pr.category, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id JOIN products pr ON pr.product_id=cl.product_id GROUP BY sv.voyage_code, sv.start_date, pr.category ORDER BY sv.start_date, pr.category",
+      "database_columns": [
+        "voyage_code",
+        "category",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20250707-2",
+          "Activities",
+          "16918.83"
+        ],
+        [
+          "VY-20250707-2",
+          "Beverage",
+          "6444.69"
+        ],
+        [
+          "VY-20250707-2",
+          "Dining",
+          "24869.01"
+        ],
+        [
+          "VY-20250707-2",
+          "Retail",
+          "10456.61"
+        ],
+        [
+          "VY-20250707-2",
+          "Spa",
+          "15269.66"
+        ],
+        [
+          "VY-20251124-2",
+          "Activities",
+          "17083.86"
+        ],
+        [
+          "VY-20251124-2",
+          "Beverage",
+          "6259.76"
+        ],
+        [
+          "VY-20251124-2",
+          "Dining",
+          "27647.11"
+        ],
+        [
+          "VY-20251124-2",
+          "Retail",
+          "9252.07"
+        ],
+        [
+          "VY-20251124-2",
+          "Spa",
+          "15638.40"
+        ],
+        [
+          "VY-20260420-2",
+          "Activities",
+          "16866.28"
+        ],
+        [
+          "VY-20260420-2",
+          "Beverage",
+          "7222.41"
+        ],
+        [
+          "VY-20260420-2",
+          "Dining",
+          "25411.89"
+        ],
+        [
+          "VY-20260420-2",
+          "Retail",
+          "9398.63"
+        ],
+        [
+          "VY-20260420-2",
+          "Spa",
+          "14561.59"
+        ]
+      ],
+      "answer": "**Onboard revenue for Horizon\u2019s last three completed voyages**\n\n| Voyage | Category | Revenue (USD) |\n|--------|----------|---------------|\n| VY\u201120250707\u20112 | Activities | 16,918.83 |\n| VY\u201120250707\u20112 | Beverage   | 6,444.69 |\n| VY\u201120250707\u20112 | Dining     | 24,869.01 |\n| VY\u201120250707\u20112 | Retail     | 10,456.61 |\n| VY\u201120250707\u20112 | Spa        | 15,269.66 |\n| VY\u201120251124\u20112 | Activities | 17,083.86 |\n| VY\u201120251124\u20112 | Beverage   | 6,259.76 |\n| VY\u201120251124\u20112 | Dining     | 27,647.11 |\n| VY\u201120251124\u20112 | Retail     | 9,252.07 |\n| VY\u201120251124\u20112 | Spa        | 15,638.40 |\n| VY\u201120260420\u20112 | Activities | 16,866.28 |\n| VY\u201120260420\u20112 | Beverage   | 7,222.41 |\n| VY\u201120260420\u2011",
+      "error": null,
+      "answer_error": null,
+      "tokens": 913,
+      "cost": 7.139e-05,
+      "latency_ms": 5805,
+      "audit_run_id": 60
+    },
+    {
+      "id": "Q061",
+      "question": "For each of Solstice's last three completed voyages, show onboard revenue by product category.",
+      "status": "database_error",
+      "correct": false,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.8544652975248668,
+      "retrieval_ms": 160,
+      "fallback_reason": "the two closest cards were too similar",
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id, v.voyage_code, v.start_date\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Solstice'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 3\n)\nSELECT lv.voyage_code,\n       p.category,\n       SUM(cl.line_amount) AS revenue\nFROM last_voyages lv\nJOIN reservations r ON r.voyage_id = lv.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nJOIN products p ON cl.product_id = p.product_id\nGROUP BY lv.voyage_code, p.category\nORDER BY lv.start_date, lv.voyage_code, p.category",
+      "database_columns": [],
+      "database_rows": [],
+      "answer": null,
+      "error": "                  ^",
+      "answer_error": null,
+      "tokens": 2730,
+      "cost": 0.00024366,
+      "latency_ms": 16742,
+      "audit_run_id": 61
+    },
+    {
+      "id": "Q062",
+      "question": "For each of Aurora's last two completed voyages, show Dining revenue by voyage in chronological order.",
+      "status": "model_error",
+      "correct": false,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.7876383959518221,
+      "retrieval_ms": 59,
+      "fallback_reason": "no card met the similarity threshold",
+      "sql": null,
+      "database_columns": [],
+      "database_rows": [],
+      "answer": null,
+      "error": "model returned no usable content",
+      "answer_error": null,
+      "tokens": 0,
+      "cost": 0,
+      "latency_ms": 19148,
+      "audit_run_id": 62
+    },
+    {
+      "id": "Q063",
+      "question": "For each of Horizon's last two completed voyages, show Beverage revenue by voyage in chronological order.",
+      "status": "success",
+      "correct": false,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.7876383959518221,
+      "retrieval_ms": 99,
+      "fallback_reason": "no card met the similarity threshold",
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id, v.voyage_code, v.start_date, s.ship_name\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Horizon'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 2\n)\nSELECT lv.ship_name, lv.voyage_code, SUM(cl.line_amount) AS beverage_revenue\nFROM last_voyages lv\nJOIN reservations r ON r.voyage_id = lv.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nJOIN products p ON p.product_id = cl.product_id\nWHERE p.category = 'Beverage'\nGROUP BY lv.ship_name, lv.voyage_code, lv.start_date\nORDER BY lv.start_date ASC",
+      "database_columns": [
+        "ship_name",
+        "voyage_code",
+        "beverage_revenue"
+      ],
+      "database_rows": [
+        [
+          "Horizon",
+          "VY-20251124-2",
+          "6259.76"
+        ],
+        [
+          "Horizon",
+          "VY-20260420-2",
+          "7222.41"
+        ]
+      ],
+      "answer": "The last two completed voyages for the ship **Horizon** were:\n\n| Voyage | Beverage Revenue |\n|--------|------------------|\n| VY\u201120251124\u20112 | $6,259.76 |\n| VY\u201120260420\u20112 | $7,222.41 |\n\nThese voyages are listed in chronological order, with the earlier voyage (VY\u201120251124\u20112) first and the later one (VY\u201120260420\u20112) second.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 3218,
+      "cost": 0.00028178000000000003,
+      "latency_ms": 17349,
+      "audit_run_id": 63
+    },
+    {
+      "id": "Q064",
+      "question": "For each of Solstice's last two completed voyages, show Spa revenue by voyage in chronological order.",
+      "status": "model_error",
+      "correct": false,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.7876383959518221,
+      "retrieval_ms": 51,
+      "fallback_reason": "no card met the similarity threshold",
+      "sql": null,
+      "database_columns": [],
+      "database_rows": [],
+      "answer": null,
+      "error": "model returned no usable content",
+      "answer_error": null,
+      "tokens": 0,
+      "cost": 0,
+      "latency_ms": 19502,
+      "audit_run_id": 64
+    },
+    {
+      "id": "Q065",
+      "question": "On Aurora's most recent completed voyage, show onboard revenue by product category.",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C16",
+      "semantic_inputs": null,
+      "similarity_score": 0.9532395343942467,
+      "retrieval_ms": 60,
+      "fallback_reason": null,
+      "sql": "SELECT pr.category, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM ships s JOIN voyages v ON v.ship_id=s.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id JOIN products pr ON pr.product_id=cl.product_id WHERE v.status='completed' AND s.ship_name='Aurora' GROUP BY pr.category ORDER BY pr.category",
+      "database_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Activities",
+          "65675.98"
+        ],
+        [
+          "Beverage",
+          "24798.84"
+        ],
+        [
+          "Dining",
+          "103018.10"
+        ],
+        [
+          "Retail",
+          "46814.19"
+        ],
+        [
+          "Spa",
+          "47668.59"
+        ]
+      ],
+      "answer": "On Aurora\u2019s most recent completed voyage, the onboard revenue by product category was:\n\n- **Dining**: $103,018.10  \n- **Activities**: $65,675.98  \n- **Retail**: $46,814.19  \n- **Spa**: $47,668.59  \n- **Beverage**: $24,798.84",
+      "error": null,
+      "answer_error": null,
+      "tokens": 443,
+      "cost": 3.62e-05,
+      "latency_ms": 7256,
+      "audit_run_id": 65
+    },
+    {
+      "id": "Q066",
+      "question": "On Horizon's most recent completed voyage, show onboard revenue by product category.",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C17",
+      "semantic_inputs": null,
+      "similarity_score": 0.9532395343942467,
+      "retrieval_ms": 110,
+      "fallback_reason": null,
+      "sql": "SELECT pr.category, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM ships s JOIN voyages v ON v.ship_id=s.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id JOIN products pr ON pr.product_id=cl.product_id WHERE v.status='completed' AND s.ship_name='Horizon' GROUP BY pr.category ORDER BY pr.category",
+      "database_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Activities",
+          "68628.70"
+        ],
+        [
+          "Beverage",
+          "26490.67"
+        ],
+        [
+          "Dining",
+          "103966.22"
+        ],
+        [
+          "Retail",
+          "39789.86"
+        ],
+        [
+          "Spa",
+          "61280.92"
+        ]
+      ],
+      "answer": "On Horizon\u2019s most recent completed voyage, the onboard revenue by product category was:\n\n- **Dining** \u2013 $103,966.22  \n- **Activities** \u2013 $68,628.70  \n- **Spa** \u2013 $61,280.92  \n- **Retail** \u2013 $39,789.86  \n- **Beverage** \u2013 $26,490.67  \n\nThese figures represent the total revenue generated in each category during that voyage.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 492,
+      "cost": 3.904e-05,
+      "latency_ms": 3398,
+      "audit_run_id": 66
+    },
+    {
+      "id": "Q067",
+      "question": "On Solstice's most recent completed voyage, show onboard revenue by product category.",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C18",
+      "semantic_inputs": null,
+      "similarity_score": 0.9532395343942467,
+      "retrieval_ms": 190,
+      "fallback_reason": null,
+      "sql": "SELECT pr.category, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM ships s JOIN voyages v ON v.ship_id=s.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id JOIN products pr ON pr.product_id=cl.product_id WHERE v.status='completed' AND s.ship_name='Solstice' GROUP BY pr.category ORDER BY pr.category",
+      "database_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Activities",
+          "72522.96"
+        ],
+        [
+          "Beverage",
+          "26139.14"
+        ],
+        [
+          "Dining",
+          "114806.05"
+        ],
+        [
+          "Retail",
+          "35397.20"
+        ],
+        [
+          "Spa",
+          "45562.74"
+        ]
+      ],
+      "answer": "On Solstice\u2019s most recent completed voyage, the onboard revenue by product category was:\n\n- **Dining**: $114,806.05  \n- **Activities**: $72,522.96  \n- **Spa**: $45,562.74  \n- **Retail**: $35,397.20  \n- **Beverage**: $26,139.14",
+      "error": null,
+      "answer_error": null,
+      "tokens": 470,
+      "cost": 3.687e-05,
+      "latency_ms": 2966,
+      "audit_run_id": 67
+    },
+    {
+      "id": "Q068",
+      "question": "Which category generated the most revenue on Aurora voyage VY-20260302-1?",
+      "status": "success",
+      "correct": false,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.7470117879469808,
+      "retrieval_ms": 73,
+      "fallback_reason": "no card met the similarity threshold",
+      "sql": "SELECT p.category\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN voyages v ON r.voyage_id = v.voyage_id\nJOIN ships s ON v.ship_id = s.ship_id\nJOIN products p ON cl.product_id = p.product_id\nWHERE v.voyage_code = 'VY-20260302-1' AND s.ship_name = 'Aurora'\nGROUP BY p.category\nORDER BY SUM(cl.line_amount) DESC\nLIMIT 1",
+      "database_columns": [
+        "category"
+      ],
+      "database_rows": [
+        [
+          "Dining"
+        ]
+      ],
+      "answer": "The category that generated the most revenue on the Aurora voyage VY\u201120260302\u20111 was **Dining**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2229,
+      "cost": 0.00014175,
+      "latency_ms": 9072,
+      "audit_run_id": 68
+    },
+    {
+      "id": "Q069",
+      "question": "Which category generated the most revenue on Horizon voyage VY-20260420-2?",
+      "status": "success",
+      "correct": false,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.7907454946746943,
+      "retrieval_ms": 41,
+      "fallback_reason": "no card met the similarity threshold",
+      "sql": "SELECT p.category\nFROM voyages v\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nJOIN products p ON p.product_id = cl.product_id\nWHERE v.voyage_code = 'VY-20260420-2'\nGROUP BY p.category\nORDER BY SUM(cl.line_amount) DESC\nLIMIT 1",
+      "database_columns": [
+        "category"
+      ],
+      "database_rows": [
+        [
+          "Dining"
+        ]
+      ],
+      "answer": "The **Dining** category generated the most revenue on the Horizon voyage **VY\u201120260420\u20112**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2407,
+      "cost": 0.00017299999999999998,
+      "latency_ms": 11221,
+      "audit_run_id": 69
+    },
+    {
+      "id": "Q070",
+      "question": "Which category generated the most revenue on Solstice voyage VY-20260601-3?",
+      "status": "success",
+      "correct": false,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.7470117879469808,
+      "retrieval_ms": 87,
+      "fallback_reason": "no card met the similarity threshold",
+      "sql": "SELECT category\nFROM (\n  SELECT p.category, SUM(cl.line_amount) AS rev\n  FROM voyages v\n  JOIN reservations r ON r.voyage_id = v.voyage_id\n  JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n  JOIN products p ON p.product_id = cl.product_id\n  WHERE v.voyage_code = 'VY-20260601-3'\n  GROUP BY p.category\n) t\nORDER BY rev DESC\nLIMIT 1",
+      "database_columns": [
+        "category"
+      ],
+      "database_rows": [
+        [
+          "Dining"
+        ]
+      ],
+      "answer": "The category that generated the most revenue on Solstice voyage **VY\u201120260601\u20113** was **Dining**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2011,
+      "cost": 0.00011125000000000001,
+      "latency_ms": 6737,
+      "audit_run_id": 70
+    },
+    {
+      "id": "Q071",
+      "question": "How much Dining revenue did Aurora generate on voyage VY-20260302-1?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": null,
+      "retrieval_ms": 0,
+      "fallback_reason": "no approved card supports the explicit request details",
+      "sql": "SELECT COALESCE(SUM(cl.line_amount), 0) AS total_dining_revenue\nFROM voyages v\nJOIN ships s ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nJOIN products p ON cl.product_id = p.product_id\nWHERE s.ship_name = 'Aurora'\n  AND v.voyage_code = 'VY-20260302-1'\n  AND p.category = 'Dining'",
+      "database_columns": [
+        "total_dining_revenue"
+      ],
+      "database_rows": [
+        [
+          "27232.51"
+        ]
+      ],
+      "answer": "Aurora generated **$27,232.51** in dining revenue on voyage **VY\u201120260302\u20111**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2156,
+      "cost": 0.00027745,
+      "latency_ms": 7027,
+      "audit_run_id": 71
+    },
+    {
+      "id": "Q072",
+      "question": "How much Beverage revenue did Horizon generate on voyage VY-20260420-2?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": null,
+      "retrieval_ms": 0,
+      "fallback_reason": "no approved card supports the explicit request details",
+      "sql": "SELECT SUM(cl.line_amount) AS beverage_revenue\nFROM voyages v\nJOIN ships s ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nJOIN products p ON cl.product_id = p.product_id\nWHERE v.voyage_code = 'VY-20260420-2'\n  AND s.ship_name = 'Horizon'\n  AND p.category = 'Beverage'",
+      "database_columns": [
+        "beverage_revenue"
+      ],
+      "database_rows": [
+        [
+          "7222.41"
+        ]
+      ],
+      "answer": "Horizon generated **$7,222.41** in beverage revenue on voyage VY\u201120260420\u20112.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2046,
+      "cost": 0.00013722999999999999,
+      "latency_ms": 10150,
+      "audit_run_id": 72
+    },
+    {
+      "id": "Q073",
+      "question": "How much Spa revenue did Solstice generate on voyage VY-20260601-3?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": null,
+      "retrieval_ms": 0,
+      "fallback_reason": "no approved card supports the explicit request details",
+      "sql": "SELECT SUM(cl.line_amount) AS spa_revenue\nFROM voyages v\nJOIN ships s ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nJOIN products p ON p.product_id = cl.product_id\nWHERE v.voyage_code = 'VY-20260601-3'\n  AND s.ship_name = 'Solstice'\n  AND p.category = 'Spa'",
+      "database_columns": [
+        "spa_revenue"
+      ],
+      "database_rows": [
+        [
+          "11851.02"
+        ]
+      ],
+      "answer": "Spa revenue for Solstice on voyage VY\u201120260601\u20113 was **$11,851.02**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2231,
+      "cost": 0.00016485,
+      "latency_ms": 7888,
+      "audit_run_id": 73
+    },
+    {
+      "id": "Q074",
+      "question": "For each of Aurora's last four completed voyages, show onboard revenue by product category.",
+      "status": "database_error",
+      "correct": false,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.8544652975248668,
+      "retrieval_ms": 168,
+      "fallback_reason": "the two closest cards were too similar",
+      "sql": "WITH last_voyages AS (\n  SELECT v.voyage_id,\n         v.voyage_code,\n         v.end_date,\n         s.ship_name\n  FROM voyages v\n  JOIN ships s ON v.ship_id = s.ship_id\n  WHERE s.ship_name = 'Aurora'\n  ORDER BY v.end_date DESC, v.voyage_id DESC\n  LIMIT 4\n)\nSELECT lv.ship_name,\n       lv.voyage_code,\n       p.category,\n       SUM(cl.line_amount) AS revenue\nFROM last_voyages lv\nJOIN reservations r ON r.voyage_id = lv.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nJOIN products p ON cl.product_id = p.product_id\nGROUP BY lv.ship_name, lv.voyage_code, p.category\nORDER BY lv.end_date DESC, lv.voyage_id DESC, p.category",
+      "database_columns": [],
+      "database_rows": [],
+      "answer": null,
+      "error": "                  ^",
+      "answer_error": null,
+      "tokens": 2245,
+      "cost": 0.00017103,
+      "latency_ms": 11774,
+      "audit_run_id": 74
+    },
+    {
+      "id": "Q075",
+      "question": "What was average onboard revenue per reservation for each ship?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T10",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "SELECT s.ship_name, ROUND(SUM(cl.line_amount)/COUNT(DISTINCT r.reservation_id), 2) AS average_onboard_revenue_per_reservation FROM ships s JOIN voyages v ON v.ship_id=s.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id WHERE v.status='completed' GROUP BY s.ship_name ORDER BY s.ship_name",
+      "database_columns": [
+        "ship_name",
+        "average_onboard_revenue_per_reservation"
+      ],
+      "database_rows": [
+        [
+          "Aurora",
+          "359.97"
+        ],
+        [
+          "Horizon",
+          "375.20"
+        ],
+        [
+          "Solstice",
+          "368.04"
+        ]
+      ],
+      "answer": "The average onboard revenue per reservation for each ship is:\n\n- **Aurora**: $359.97  \n- **Horizon**: $375.20  \n- **Solstice**: $368.04",
+      "error": null,
+      "answer_error": null,
+      "tokens": 359,
+      "cost": 2.137e-05,
+      "latency_ms": 2022,
+      "audit_run_id": 75
+    },
+    {
+      "id": "Q076",
+      "question": "Which ship had the highest average onboard revenue per reservation?",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T10",
+      "semantic_inputs": null,
+      "similarity_score": 0.9221870436522923,
+      "retrieval_ms": 123,
+      "fallback_reason": null,
+      "sql": "SELECT s.ship_name, ROUND(SUM(cl.line_amount)/COUNT(DISTINCT r.reservation_id), 2) AS average_onboard_revenue_per_reservation FROM ships s JOIN voyages v ON v.ship_id=s.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id WHERE v.status='completed' GROUP BY s.ship_name ORDER BY s.ship_name",
+      "database_columns": [
+        "ship_name",
+        "average_onboard_revenue_per_reservation"
+      ],
+      "database_rows": [
+        [
+          "Aurora",
+          "359.97"
+        ],
+        [
+          "Horizon",
+          "375.20"
+        ],
+        [
+          "Solstice",
+          "368.04"
+        ]
+      ],
+      "answer": "The ship with the highest average onboard revenue per reservation is **Horizon**, with an average of **$375.20** per reservation.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 331,
+      "cost": 4.396e-05,
+      "latency_ms": 1218,
+      "audit_run_id": 76
+    },
+    {
+      "id": "Q077",
+      "question": "Which ship had the lowest average onboard revenue per reservation?",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T10",
+      "semantic_inputs": null,
+      "similarity_score": 0.912521176853825,
+      "retrieval_ms": 45,
+      "fallback_reason": null,
+      "sql": "SELECT s.ship_name, ROUND(SUM(cl.line_amount)/COUNT(DISTINCT r.reservation_id), 2) AS average_onboard_revenue_per_reservation FROM ships s JOIN voyages v ON v.ship_id=s.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id WHERE v.status='completed' GROUP BY s.ship_name ORDER BY s.ship_name",
+      "database_columns": [
+        "ship_name",
+        "average_onboard_revenue_per_reservation"
+      ],
+      "database_rows": [
+        [
+          "Aurora",
+          "359.97"
+        ],
+        [
+          "Horizon",
+          "375.20"
+        ],
+        [
+          "Solstice",
+          "368.04"
+        ]
+      ],
+      "answer": "The ship with the lowest average onboard revenue per reservation is **Aurora**, with an average of **$359.97** per reservation.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 334,
+      "cost": 2.003e-05,
+      "latency_ms": 1005,
+      "audit_run_id": 77
+    },
+    {
+      "id": "Q078",
+      "question": "What was Aurora's average onboard revenue per reservation across all completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C27",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "SELECT ROUND(SUM(cl.line_amount)/COUNT(DISTINCT r.reservation_id), 2) AS average_onboard_revenue_per_reservation FROM ships s JOIN voyages v ON v.ship_id=s.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id WHERE v.status='completed' AND s.ship_name='Aurora'",
+      "database_columns": [
+        "average_onboard_revenue_per_reservation"
+      ],
+      "database_rows": [
+        [
+          "359.97"
+        ]
+      ],
+      "answer": "The average onboard revenue per reservation for Aurora across all completed voyages was **$359.97**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 321,
+      "cost": 2.975e-05,
+      "latency_ms": 595,
+      "audit_run_id": 78
+    },
+    {
+      "id": "Q079",
+      "question": "What was Horizon's average onboard revenue per reservation across all completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C28",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "SELECT ROUND(SUM(cl.line_amount)/COUNT(DISTINCT r.reservation_id), 2) AS average_onboard_revenue_per_reservation FROM ships s JOIN voyages v ON v.ship_id=s.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id WHERE v.status='completed' AND s.ship_name='Horizon'",
+      "database_columns": [
+        "average_onboard_revenue_per_reservation"
+      ],
+      "database_rows": [
+        [
+          "375.20"
+        ]
+      ],
+      "answer": "Horizon\u2019s average onboard revenue per reservation across all completed voyages was **$375.20**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 310,
+      "cost": 2.318e-05,
+      "latency_ms": 2946,
+      "audit_run_id": 79
+    },
+    {
+      "id": "Q080",
+      "question": "What was Solstice's average onboard revenue per reservation across all completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.8978146761313717,
+      "retrieval_ms": 69,
+      "fallback_reason": "the two closest cards were too similar",
+      "sql": "SELECT SUM(cl.line_amount) / COUNT(DISTINCT r.reservation_id) AS avg_revenue\nFROM ships s\nJOIN voyages v ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nWHERE s.ship_code = 'SOL'",
+      "database_columns": [
+        "avg_revenue"
+      ],
+      "database_rows": [
+        [
+          "368.0351125000000000"
+        ]
+      ],
+      "answer": "The average onboard revenue per reservation for Solstice across all completed voyages was **$368.04**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 1979,
+      "cost": 0.00010145,
+      "latency_ms": 6270,
+      "audit_run_id": 80
+    },
+    {
+      "id": "Q081",
+      "question": "What was Aurora's average onboard revenue per reservation across its last three completed voyages?",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T06",
+      "semantic_inputs": null,
+      "similarity_score": 0.9078260891018567,
+      "retrieval_ms": 74,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Aurora' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n) SELECT ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id",
+      "database_columns": [
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "215399.57"
+        ]
+      ],
+      "answer": "The average onboard revenue per reservation for Aurora\u2019s last three completed voyages was **$215,399.57**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 406,
+      "cost": 3.549e-05,
+      "latency_ms": 2473,
+      "audit_run_id": 81
+    },
+    {
+      "id": "Q082",
+      "question": "What was Horizon's average onboard revenue per reservation across its last three completed voyages?",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T06",
+      "semantic_inputs": null,
+      "similarity_score": 0.9078260891018567,
+      "retrieval_ms": 28,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Horizon' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n) SELECT ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id",
+      "database_columns": [
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "223300.80"
+        ]
+      ],
+      "answer": "Horizon\u2019s average onboard revenue per reservation across its last three completed voyages was **$223,300.80**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 342,
+      "cost": 2.908e-05,
+      "latency_ms": 3101,
+      "audit_run_id": 82
+    },
+    {
+      "id": "Q083",
+      "question": "What was Solstice's average onboard revenue per reservation across its last three completed voyages?",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T06",
+      "semantic_inputs": null,
+      "similarity_score": 0.9078260891018567,
+      "retrieval_ms": 27,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Solstice' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n) SELECT ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id",
+      "database_columns": [
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "220953.09"
+        ]
+      ],
+      "answer": "The average onboard revenue per reservation for Solstice\u2019s last three completed voyages was **$220,953.09**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 346,
+      "cost": 2.218e-05,
+      "latency_ms": 1188,
+      "audit_run_id": 83
+    },
+    {
+      "id": "Q084",
+      "question": "What was average onboard revenue per reservation on Aurora's most recent completed voyage?",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C27",
+      "semantic_inputs": null,
+      "similarity_score": 0.9691451371379147,
+      "retrieval_ms": 43,
+      "fallback_reason": null,
+      "sql": "SELECT ROUND(SUM(cl.line_amount)/COUNT(DISTINCT r.reservation_id), 2) AS average_onboard_revenue_per_reservation FROM ships s JOIN voyages v ON v.ship_id=s.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id WHERE v.status='completed' AND s.ship_name='Aurora'",
+      "database_columns": [
+        "average_onboard_revenue_per_reservation"
+      ],
+      "database_rows": [
+        [
+          "359.97"
+        ]
+      ],
+      "answer": "The average onboard revenue per reservation on Aurora\u2019s most recent completed voyage was **$359.97**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 323,
+      "cost": 1.861e-05,
+      "latency_ms": 1640,
+      "audit_run_id": 84
+    },
+    {
+      "id": "Q085",
+      "question": "Compare onboard revenue per reservation across Aurora's last three completed voyages in chronological order.",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T08",
+      "semantic_inputs": null,
+      "similarity_score": 0.8868380314680603,
+      "retrieval_ms": 39,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Aurora' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n) SELECT sv.voyage_code, sv.start_date, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id GROUP BY sv.voyage_code, sv.start_date ORDER BY sv.start_date, sv.voyage_code",
+      "database_columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "VY-20250519-1",
+          "2025-05-19",
+          "69985.52"
+        ],
+        [
+          "VY-20251006-1",
+          "2025-10-06",
+          "70726.75"
+        ],
+        [
+          "VY-20260302-1",
+          "2026-03-02",
+          "74687.30"
+        ]
+      ],
+      "answer": "**Onboard revenue per reservation for Aurora\u2019s last three completed voyages (chronological order):**\n\n| Voyage | Start date | Onboard revenue |\n|--------|------------|-----------------|\n| VY\u201120250519\u20111 | 2025\u201105\u201119 | $69,985.52 |\n| VY\u201120251006\u20111 | 2025\u201110\u201106 | $70,726.75 |\n| VY\u201120260302\u20111 | 2026\u201103\u201102 | $74,687.30 |\n\nThe most recent voyage (VY\u201120260302\u20111) generated the highest onboard revenue, followed by VY\u201120251006\u20111, and the earliest of the three (VY\u201120250519\u20111) had the lowest revenue.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 517,
+      "cost": 3.895e-05,
+      "latency_ms": 6802,
+      "audit_run_id": 85
+    },
+    {
+      "id": "Q086",
+      "question": "How many unique guests sailed on more than one completed voyage?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T09",
+      "semantic_inputs": null,
+      "similarity_score": 1.0,
+      "retrieval_ms": 0,
+      "fallback_reason": null,
+      "sql": "SELECT COUNT(*) AS repeat_guest_count FROM (SELECT r.guest_id FROM reservations r JOIN voyages v ON v.voyage_id=r.voyage_id WHERE v.status='completed' GROUP BY r.guest_id HAVING COUNT(DISTINCT r.voyage_id)>1) repeat_guests",
+      "database_columns": [
+        "repeat_guest_count"
+      ],
+      "database_rows": [
+        [
+          "530"
+        ]
+      ],
+      "answer": "There were **530 unique guests** who sailed on more than one completed voyage.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 318,
+      "cost": 1.944e-05,
+      "latency_ms": 1837,
+      "audit_run_id": 86
+    },
+    {
+      "id": "Q087",
+      "question": "Which onboard outlet generated the most revenue across all completed voyages, and how much?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.8747797633135774,
+      "retrieval_ms": 48,
+      "fallback_reason": "the two closest cards were too similar",
+      "sql": "SELECT o.outlet_name, SUM(cl.line_amount) AS revenue\nFROM charge_lines cl\nJOIN products p ON cl.product_id = p.product_id\nJOIN outlets o ON p.outlet_id = o.outlet_id\nGROUP BY o.outlet_name\nORDER BY revenue DESC\nLIMIT 1",
+      "database_columns": [
+        "outlet_name",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Harbor Kitchen",
+          "321790.37"
+        ]
+      ],
+      "answer": "The onboard outlet that generated the most revenue across all completed voyages is **Harbor Kitchen**, with a total revenue of **$321,790.37**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2041,
+      "cost": 0.00011673,
+      "latency_ms": 9356,
+      "audit_run_id": 87
+    },
+    {
+      "id": "Q088",
+      "question": "Which onboard outlet generated the least revenue across all completed voyages, and how much?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.8432660725015954,
+      "retrieval_ms": 45,
+      "fallback_reason": "the two closest cards were too similar",
+      "sql": "WITH outlet_revenue AS (\n  SELECT o.outlet_name, o.outlet_type, SUM(cl.line_amount) AS revenue\n  FROM outlets o\n  JOIN products p ON p.outlet_id = o.outlet_id\n  JOIN charge_lines cl ON cl.product_id = p.product_id\n  GROUP BY o.outlet_name, o.outlet_type\n)\nSELECT outlet_name, outlet_type, revenue\nFROM outlet_revenue\nWHERE revenue = (SELECT MIN(revenue) FROM outlet_revenue)",
+      "database_columns": [
+        "outlet_name",
+        "outlet_type",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Blue Current Bar",
+          "Beverage",
+          "77428.65"
+        ]
+      ],
+      "answer": "The onboard outlet that generated the least revenue across all completed voyages is **Blue Current Bar** (a beverage outlet), with a total revenue of **$77,428.65**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2217,
+      "cost": 0.00013732,
+      "latency_ms": 18482,
+      "audit_run_id": 88
+    },
+    {
+      "id": "Q089",
+      "question": "Rank all onboard outlets by revenue across all completed voyages, highest first.",
+      "status": "success",
+      "correct": false,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.7490654298848621,
+      "retrieval_ms": 55,
+      "fallback_reason": "no card met the similarity threshold",
+      "sql": "WITH outlet_rev AS (\n  SELECT o.outlet_id,\n         o.outlet_name,\n         o.outlet_type,\n         COALESCE(SUM(cl.line_amount),0) AS total_revenue\n  FROM outlets o\n  LEFT JOIN products p ON p.outlet_id = o.outlet_id\n  LEFT JOIN charge_lines cl ON cl.product_id = p.product_id\n  GROUP BY o.outlet_id, o.outlet_name, o.outlet_type\n)\nSELECT outlet_name,\n       outlet_type,\n       total_revenue,\n       RANK() OVER (ORDER BY total_revenue DESC) AS revenue_rank\nFROM outlet_rev\nORDER BY revenue_rank",
+      "database_columns": [
+        "outlet_name",
+        "outlet_type",
+        "total_revenue",
+        "revenue_rank"
+      ],
+      "database_rows": [
+        [
+          "Harbor Kitchen",
+          "Dining",
+          "114806.05",
+          "1"
+        ],
+        [
+          "Harbor Kitchen",
+          "Dining",
+          "103966.22",
+          "2"
+        ],
+        [
+          "Harbor Kitchen",
+          "Dining",
+          "103018.10",
+          "3"
+        ],
+        [
+          "Voyager Experiences",
+          "Activities",
+          "72522.96",
+          "4"
+        ],
+        [
+          "Voyager Experiences",
+          "Activities",
+          "68628.70",
+          "5"
+        ],
+        [
+          "Voyager Experiences",
+          "Activities",
+          "65675.98",
+          "6"
+        ],
+        [
+          "Swell Spa",
+          "Spa",
+          "61280.92",
+          "7"
+        ],
+        [
+          "Swell Spa",
+          "Spa",
+          "47668.59",
+          "8"
+        ],
+        [
+          "Compass Retail",
+          "Retail",
+          "46814.19",
+          "9"
+        ],
+        [
+          "Swell Spa",
+          "Spa",
+          "45562.74",
+          "10"
+        ],
+        [
+          "Compass Retail",
+          "Retail",
+          "39789.86",
+          "11"
+        ],
+        [
+          "Compass Retail",
+          "Retail",
+          "35397.20",
+          "12"
+        ],
+        [
+          "Blue Current Bar",
+          "Beverage",
+          "26490.67",
+          "13"
+        ],
+        [
+          "Blue Current Bar",
+          "Beverage",
+          "26139.14",
+          "14"
+        ],
+        [
+          "Blue Current Bar",
+          "Beverage",
+          "24798.84",
+          "15"
+        ]
+      ],
+      "answer": "**Top onboard outlets by revenue (highest first)**  \n\n1. **Harbor Kitchen** \u2013 $114,806.05 (rank\u202f1)  \n2. **Harbor Kitchen** \u2013 $103,966.22 (rank\u202f2)  \n3. **Harbor Kitchen** \u2013 $103,018.10 (rank\u202f3)  \n4. **Voyager Experiences** \u2013 $72,522.96 (rank\u202f4)  \n5. **Voyager Experiences** \u2013 $68,628.70 (rank\u202f5)  \n6. **Voyager Experiences** \u2013 $65,675.98 (rank\u202f6)  \n7. **Swell Spa** \u2013 $61,280.92 (rank\u202f7)  \n8. **Swell Spa** \u2013 $47,668.59 (rank\u202f8)  \n9. **Compass Retail** \u2013 $46,814.19 (rank",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2836,
+      "cost": 0.00019808,
+      "latency_ms": 15567,
+      "audit_run_id": 89
+    },
+    {
+      "id": "Q090",
+      "question": "Show Aurora's onboard outlets by revenue across all completed voyages.",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C16",
+      "semantic_inputs": null,
+      "similarity_score": 0.8774755368027819,
+      "retrieval_ms": 37,
+      "fallback_reason": null,
+      "sql": "SELECT pr.category, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM ships s JOIN voyages v ON v.ship_id=s.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id JOIN products pr ON pr.product_id=cl.product_id WHERE v.status='completed' AND s.ship_name='Aurora' GROUP BY pr.category ORDER BY pr.category",
+      "database_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Activities",
+          "65675.98"
+        ],
+        [
+          "Beverage",
+          "24798.84"
+        ],
+        [
+          "Dining",
+          "103018.10"
+        ],
+        [
+          "Retail",
+          "46814.19"
+        ],
+        [
+          "Spa",
+          "47668.59"
+        ]
+      ],
+      "answer": "Across all completed voyages, Aurora\u2019s onboard outlets generated the following revenues:\n\n- **Dining** \u2013\u202f$103,018.10  \n- **Activities** \u2013\u202f$65,675.98  \n- **Retail** \u2013\u202f$46,814.19  \n- **Spa** \u2013\u202f$47,668.59  \n- **Beverage** \u2013\u202f$24,798.84  \n\nThese figures represent the total onboard revenue for each outlet category.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 552,
+      "cost": 0.00010063,
+      "latency_ms": 13861,
+      "audit_run_id": 90
+    },
+    {
+      "id": "Q091",
+      "question": "Show Horizon's onboard outlets by revenue across all completed voyages.",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C17",
+      "semantic_inputs": null,
+      "similarity_score": 0.8774755368027819,
+      "retrieval_ms": 48,
+      "fallback_reason": null,
+      "sql": "SELECT pr.category, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM ships s JOIN voyages v ON v.ship_id=s.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id JOIN products pr ON pr.product_id=cl.product_id WHERE v.status='completed' AND s.ship_name='Horizon' GROUP BY pr.category ORDER BY pr.category",
+      "database_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Activities",
+          "68628.70"
+        ],
+        [
+          "Beverage",
+          "26490.67"
+        ],
+        [
+          "Dining",
+          "103966.22"
+        ],
+        [
+          "Retail",
+          "39789.86"
+        ],
+        [
+          "Spa",
+          "61280.92"
+        ]
+      ],
+      "answer": "On Horizon\u2019s completed voyages, the onboard outlets generated the following revenues:\n\n| Outlet | Revenue |\n|--------|---------|\n| Dining | $103,966.22 |\n| Activities | $68,628.70 |\n| Spa | $61,280.92 |\n| Retail | $39,789.86 |\n| Beverage | $26,490.67 |\n\nThese figures represent the total revenue each outlet category earned across all completed voyages.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 511,
+      "cost": 4.684e-05,
+      "latency_ms": 2801,
+      "audit_run_id": 91
+    },
+    {
+      "id": "Q092",
+      "question": "Show Solstice's onboard outlets by revenue across all completed voyages.",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C18",
+      "semantic_inputs": null,
+      "similarity_score": 0.8774755368027819,
+      "retrieval_ms": 46,
+      "fallback_reason": null,
+      "sql": "SELECT pr.category, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM ships s JOIN voyages v ON v.ship_id=s.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id JOIN products pr ON pr.product_id=cl.product_id WHERE v.status='completed' AND s.ship_name='Solstice' GROUP BY pr.category ORDER BY pr.category",
+      "database_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Activities",
+          "72522.96"
+        ],
+        [
+          "Beverage",
+          "26139.14"
+        ],
+        [
+          "Dining",
+          "114806.05"
+        ],
+        [
+          "Retail",
+          "35397.20"
+        ],
+        [
+          "Spa",
+          "45562.74"
+        ]
+      ],
+      "answer": "**Solstice onboard revenue by outlet category (all completed voyages)**  \n\n- **Dining** \u2013 $114,806.05  \n- **Activities** \u2013 $72,522.96  \n- **Spa** \u2013 $45,562.74  \n- **Retail** \u2013 $35,397.20  \n- **Beverage** \u2013 $26,139.14  \n\nThese figures represent the total revenue generated by each onboard outlet category across all voyages that have been completed.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 573,
+      "cost": 5.592e-05,
+      "latency_ms": 5310,
+      "audit_run_id": 92
+    },
+    {
+      "id": "Q093",
+      "question": "Rank Aurora's onboard outlets by revenue across its last three completed voyages.",
+      "status": "success",
+      "correct": true,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C25",
+      "semantic_inputs": null,
+      "similarity_score": 0.9778650880963176,
+      "retrieval_ms": 39,
+      "fallback_reason": null,
+      "sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id, v.voyage_code, v.start_date, v.end_date\n    FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n    WHERE s.ship_name = 'Aurora' AND v.status = 'completed'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n) SELECT o.outlet_name, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM selected_voyages sv JOIN reservations r ON r.voyage_id=sv.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id JOIN products pr ON pr.product_id=cl.product_id JOIN outlets o ON o.outlet_id=pr.outlet_id GROUP BY o.outlet_name ORDER BY onboard_revenue DESC, o.outlet_name",
+      "database_columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Harbor Kitchen",
+          "77152.94"
+        ],
+        [
+          "Voyager Experiences",
+          "48866.66"
+        ],
+        [
+          "Swell Spa",
+          "36216.02"
+        ],
+        [
+          "Compass Retail",
+          "34964.37"
+        ],
+        [
+          "Blue Current Bar",
+          "18199.58"
+        ]
+      ],
+      "answer": "**Ranking of Aurora\u2019s onboard outlets by revenue (last three completed voyages)**  \n\n1. **Harbor Kitchen** \u2013 $77,152.94  \n2. **Voyager Experiences** \u2013 $48,866.66  \n3. **Swell Spa** \u2013 $36,216.02  \n4. **Compass Retail** \u2013 $34,964.37  \n5. **Blue Current Bar** \u2013 $18,199.58  \n\nThese figures represent the total onboard revenue generated by each outlet during Aurora\u2019s most recent three voyages.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 549,
+      "cost": 4.663e-05,
+      "latency_ms": 3923,
+      "audit_run_id": 93
+    },
+    {
+      "id": "Q094",
+      "question": "Rank Horizon's onboard outlets by revenue across its last three completed voyages.",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.8008333889736889,
+      "retrieval_ms": 53,
+      "fallback_reason": "the two closest cards were too similar",
+      "sql": "WITH last_three_voyages AS (\n  SELECT voyage_id\n  FROM voyages\n  WHERE ship_id = (SELECT ship_id FROM ships WHERE ship_code = 'HOR')\n  ORDER BY end_date DESC, voyage_id DESC\n  LIMIT 3\n)\nSELECT\n  o.outlet_name,\n  o.outlet_type,\n  SUM(cl.line_amount) AS total_revenue,\n  RANK() OVER (ORDER BY SUM(cl.line_amount) DESC) AS revenue_rank\nFROM charge_lines cl\nJOIN reservations r ON cl.reservation_id = r.reservation_id\nJOIN voyages v ON r.voyage_id = v.voyage_id\nJOIN products p ON cl.product_id = p.product_id\nJOIN outlets o ON p.outlet_id = o.outlet_id\nWHERE v.voyage_id IN (SELECT voyage_id FROM last_three_voyages)\nGROUP BY o.outlet_id, o.outlet_name, o.outlet_type\nORDER BY total_revenue DESC",
+      "database_columns": [
+        "outlet_name",
+        "outlet_type",
+        "total_revenue",
+        "revenue_rank"
+      ],
+      "database_rows": [
+        [
+          "Harbor Kitchen",
+          "Dining",
+          "77928.01",
+          "1"
+        ],
+        [
+          "Voyager Experiences",
+          "Activities",
+          "50868.97",
+          "2"
+        ],
+        [
+          "Swell Spa",
+          "Spa",
+          "45469.65",
+          "3"
+        ],
+        [
+          "Compass Retail",
+          "Retail",
+          "29107.31",
+          "4"
+        ],
+        [
+          "Blue Current Bar",
+          "Beverage",
+          "19926.86",
+          "5"
+        ]
+      ],
+      "answer": "**Ranking of Horizon\u2019s onboard outlets by revenue (last three completed voyages)**  \n\n1. **Harbor Kitchen** \u2013 Dining \u2013 **$77,928.01**  \n2. **Voyager Experiences** \u2013 Activities \u2013 **$50,868.97**  \n3. **Swell Spa** \u2013 Spa \u2013 **$45,469.65**  \n4. **Compass Retail** \u2013 Retail \u2013 **$29,107.31**  \n5. **Blue Current Bar** \u2013 Beverage \u2013 **$19,926.86**  \n\nThese figures represent the total revenue each outlet generated across Horizon\u2019s most recent three voyages, ordered from highest to lowest.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 3687,
+      "cost": 0.00034769,
+      "latency_ms": 28552,
+      "audit_run_id": 94
+    },
+    {
+      "id": "Q095",
+      "question": "Rank Solstice's onboard outlets by revenue across its last three completed voyages.",
+      "status": "model_error",
+      "correct": false,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.8008333889736889,
+      "retrieval_ms": 240,
+      "fallback_reason": "the two closest cards were too similar",
+      "sql": null,
+      "database_columns": [],
+      "database_rows": [],
+      "answer": null,
+      "error": "model returned no usable content",
+      "answer_error": null,
+      "tokens": 0,
+      "cost": 0,
+      "latency_ms": 30018,
+      "audit_run_id": 95
+    },
+    {
+      "id": "Q096",
+      "question": "Which outlet generated the most revenue on Aurora voyage VY-20260302-1?",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T30",
+      "semantic_inputs": null,
+      "similarity_score": 0.8307987889667064,
+      "retrieval_ms": 134,
+      "fallback_reason": null,
+      "sql": "SELECT o.outlet_name, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM voyages v JOIN ships s ON s.ship_id=v.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id JOIN products pr ON pr.product_id=cl.product_id JOIN outlets o ON o.outlet_id=pr.outlet_id WHERE v.status='completed' AND s.ship_name='Aurora' AND v.voyage_code='VY-20260302-1' GROUP BY o.outlet_name ORDER BY onboard_revenue DESC, o.outlet_name",
+      "database_columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Harbor Kitchen",
+          "27232.51"
+        ],
+        [
+          "Voyager Experiences",
+          "16349.51"
+        ],
+        [
+          "Swell Spa",
+          "13029.72"
+        ],
+        [
+          "Compass Retail",
+          "12083.52"
+        ],
+        [
+          "Blue Current Bar",
+          "5992.04"
+        ]
+      ],
+      "answer": "Harbor Kitchen generated the most revenue on the Aurora voyage VY\u201120260302\u20111, bringing in **$27,232.51**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 378,
+      "cost": 2.278e-05,
+      "latency_ms": 1084,
+      "audit_run_id": 96
+    },
+    {
+      "id": "Q097",
+      "question": "Which outlet generated the most revenue on Horizon voyage VY-20260420-2?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.8579069627247264,
+      "retrieval_ms": 47,
+      "fallback_reason": "the two closest cards were too similar",
+      "sql": "SELECT o.outlet_name, SUM(cl.line_amount) AS revenue\nFROM voyages v\nJOIN ships s ON v.ship_id = s.ship_id\nJOIN reservations r ON r.voyage_id = v.voyage_id\nJOIN charge_lines cl ON cl.reservation_id = r.reservation_id\nJOIN products p ON cl.product_id = p.product_id\nJOIN outlets o ON p.outlet_id = o.outlet_id\nWHERE v.voyage_code = 'VY-20260420-2' AND s.ship_name = 'Horizon'\nGROUP BY o.outlet_id, o.outlet_name, o.outlet_type\nORDER BY revenue DESC\nLIMIT 1",
+      "database_columns": [
+        "outlet_name",
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "Harbor Kitchen",
+          "25411.89"
+        ]
+      ],
+      "answer": "Harbor Kitchen generated the most revenue on Horizon voyage VY\u201120260420\u20112, bringing in **$25,411.89**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 2324,
+      "cost": 0.00015889999999999999,
+      "latency_ms": 13242,
+      "audit_run_id": 97
+    },
+    {
+      "id": "Q098",
+      "question": "Which outlet generated the most revenue on Solstice voyage VY-20260601-3?",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "T30",
+      "semantic_inputs": null,
+      "similarity_score": 0.8307987889667064,
+      "retrieval_ms": 47,
+      "fallback_reason": null,
+      "sql": "SELECT o.outlet_name, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM voyages v JOIN ships s ON s.ship_id=v.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id JOIN products pr ON pr.product_id=cl.product_id JOIN outlets o ON o.outlet_id=pr.outlet_id WHERE v.status='completed' AND s.ship_name='Solstice' AND v.voyage_code='VY-20260601-3' GROUP BY o.outlet_name ORDER BY onboard_revenue DESC, o.outlet_name",
+      "database_columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Harbor Kitchen",
+          "28737.50"
+        ],
+        [
+          "Voyager Experiences",
+          "17502.05"
+        ],
+        [
+          "Swell Spa",
+          "11851.02"
+        ],
+        [
+          "Compass Retail",
+          "8924.12"
+        ],
+        [
+          "Blue Current Bar",
+          "6492.08"
+        ]
+      ],
+      "answer": "Harbor Kitchen generated the most revenue on Solstice voyage VY\u201120260601\u20113, bringing in **$28,737.50**.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 380,
+      "cost": 2.295e-05,
+      "latency_ms": 1113,
+      "audit_run_id": 98
+    },
+    {
+      "id": "Q099",
+      "question": "How much revenue did Harbor Kitchen generate across all completed voyages?",
+      "status": "success",
+      "correct": true,
+      "route": "method3_fallback",
+      "route_expected": "method1_fallback",
+      "route_matches_expected": true,
+      "card_id": null,
+      "semantic_inputs": null,
+      "similarity_score": 0.729610817155274,
+      "retrieval_ms": 19,
+      "fallback_reason": "no card met the similarity threshold",
+      "sql": "SELECT SUM(cl.line_amount) AS revenue\nFROM charge_lines cl\nJOIN products p ON cl.product_id = p.product_id\nJOIN outlets o ON p.outlet_id = o.outlet_id\nWHERE o.outlet_name = 'Harbor Kitchen'",
+      "database_columns": [
+        "revenue"
+      ],
+      "database_rows": [
+        [
+          "321790.37"
+        ]
+      ],
+      "answer": "Harbor Kitchen generated **$321,790.37** in revenue across all completed voyages.",
+      "error": null,
+      "answer_error": null,
+      "tokens": 1861,
+      "cost": 8.589e-05,
+      "latency_ms": 4657,
+      "audit_run_id": 99
+    },
+    {
+      "id": "Q100",
+      "question": "Show the top three onboard outlets by revenue across all completed voyages.",
+      "status": "success",
+      "correct": false,
+      "route": "method3_card_hit",
+      "route_expected": "card_hit",
+      "route_matches_expected": true,
+      "card_id": "C11",
+      "semantic_inputs": null,
+      "similarity_score": 0.8442539571803044,
+      "retrieval_ms": 58,
+      "fallback_reason": null,
+      "sql": "SELECT s.ship_name, ROUND(SUM(cl.line_amount), 2) AS onboard_revenue FROM ships s JOIN voyages v ON v.ship_id=s.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id WHERE v.status='completed' GROUP BY s.ship_name ORDER BY onboard_revenue DESC, s.ship_name",
+      "database_columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "database_rows": [
+        [
+          "Horizon",
+          "300156.37"
+        ],
+        [
+          "Solstice",
+          "294428.09"
+        ],
+        [
+          "Aurora",
+          "287975.70"
+        ]
+      ],
+      "answer": "The top three onboard outlets by revenue across all completed voyages are:\n\n1. **Horizon** \u2013 $300,156.37  \n2. **Solstice** \u2013 $294,428.09  \n3. **Aurora** \u2013 $287,975.70",
+      "error": null,
+      "answer_error": null,
+      "tokens": 446,
+      "cost": 3.56e-05,
+      "latency_ms": 2067,
+      "audit_run_id": 100
+    }
+  ]
+}

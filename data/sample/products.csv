@@ -1,0 +1,101 @@
+product_id,outlet_id,product_code,product_name,category,list_price
+1,1,AUR-DIN-01,Sunrise Breakfast,Dining,18.00
+2,1,AUR-DIN-02,Seaside Lunch,Dining,24.00
+3,1,AUR-DIN-03,Chef's Dinner,Dining,44.00
+4,1,AUR-DIN-04,Oceanview Tasting,Dining,58.00
+5,1,AUR-DIN-05,Late Night Plate,Dining,16.00
+6,1,AUR-DIN-06,Family Dinner,Dining,36.00
+7,1,AUR-DIN-07,Fresh Catch,Dining,49.00
+8,1,AUR-DIN-08,Garden Bowl,Dining,22.00
+9,1,AUR-DIN-09,Dessert Trio,Dining,14.00
+10,1,AUR-DIN-10,Celebration Cake,Dining,32.00
+11,2,AUR-BEV-01,Sparkling Water,Beverage,5.00
+12,2,AUR-BEV-02,Citrus Cooler,Beverage,9.00
+13,2,AUR-BEV-03,House Coffee,Beverage,6.00
+14,2,AUR-BEV-04,Harbor Mocktail,Beverage,12.00
+15,2,AUR-BEV-05,Island Cocktail,Beverage,16.00
+16,2,AUR-BEV-06,Wine by the Glass,Beverage,14.00
+17,2,AUR-BEV-07,Craft Soda,Beverage,7.00
+18,2,AUR-BEV-08,Premium Coffee,Beverage,8.00
+19,2,AUR-BEV-09,Sunset Spritz,Beverage,15.00
+20,2,AUR-BEV-10,Tasting Flight,Beverage,20.00
+21,3,AUR-RET-01,Voyage Journal,Retail,18.00
+22,3,AUR-RET-02,Port Postcard Set,Retail,9.00
+23,3,AUR-RET-03,Canvas Tote,Retail,26.00
+24,3,AUR-RET-04,Sun Hat,Retail,32.00
+25,3,AUR-RET-05,Ship Hoodie,Retail,48.00
+26,3,AUR-RET-06,Travel Adapter,Retail,29.00
+27,3,AUR-RET-07,Photo Print,Retail,22.00
+28,3,AUR-RET-08,Local Craft,Retail,38.00
+29,3,AUR-RET-09,Reusable Bottle,Retail,24.00
+30,3,AUR-RET-10,Keepsake Ornament,Retail,16.00
+31,4,AUR-SPA-01,Massage Session,Spa,95.00
+32,4,AUR-SPA-02,Facial Treatment,Spa,88.00
+33,4,AUR-SPA-03,Thermal Pass,Spa,42.00
+34,4,AUR-SPA-04,Salon Service,Spa,55.00
+35,4,AUR-SPA-05,Wellness Class,Spa,24.00
+36,4,AUR-SPA-06,Aromatherapy Add-on,Spa,18.00
+37,4,AUR-SPA-07,Recovery Treatment,Spa,72.00
+38,4,AUR-SPA-08,Spa Day Pass,Spa,64.00
+39,4,AUR-SPA-09,Manicure,Spa,36.00
+40,4,AUR-SPA-10,Relaxation Package,Spa,120.00
+41,5,AUR-ACT-01,Shore Activity,Activities,68.00
+42,5,AUR-ACT-02,Harbor Walking Tour,Activities,44.00
+43,5,AUR-ACT-03,Photo Session,Activities,32.00
+44,5,AUR-ACT-04,Cooking Workshop,Activities,38.00
+45,5,AUR-ACT-05,Navigation Talk,Activities,14.00
+46,5,AUR-ACT-06,Art Class,Activities,24.00
+47,5,AUR-ACT-07,Deck Experience,Activities,20.00
+48,5,AUR-ACT-08,Local Tasting,Activities,52.00
+49,5,AUR-ACT-09,Family Game Pass,Activities,16.00
+50,5,AUR-ACT-10,Sunset Viewing,Activities,28.00
+51,6,HOR-DIN-01,Sunrise Breakfast,Dining,18.00
+52,6,HOR-DIN-02,Seaside Lunch,Dining,24.00
+53,6,HOR-DIN-03,Chef's Dinner,Dining,44.00
+54,6,HOR-DIN-04,Oceanview Tasting,Dining,58.00
+55,6,HOR-DIN-05,Late Night Plate,Dining,16.00
+56,6,HOR-DIN-06,Family Dinner,Dining,36.00
+57,6,HOR-DIN-07,Fresh Catch,Dining,49.00
+58,6,HOR-DIN-08,Garden Bowl,Dining,22.00
+59,6,HOR-DIN-09,Dessert Trio,Dining,14.00
+60,6,HOR-DIN-10,Celebration Cake,Dining,32.00
+61,7,HOR-BEV-01,Sparkling Water,Beverage,5.00
+62,7,HOR-BEV-02,Citrus Cooler,Beverage,9.00
+63,7,HOR-BEV-03,House Coffee,Beverage,6.00
+64,7,HOR-BEV-04,Harbor Mocktail,Beverage,12.00
+65,7,HOR-BEV-05,Island Cocktail,Beverage,16.00
+66,7,HOR-BEV-06,Wine by the Glass,Beverage,14.00
+67,7,HOR-BEV-07,Craft Soda,Beverage,7.00
+68,7,HOR-BEV-08,Premium Coffee,Beverage,8.00
+69,7,HOR-BEV-09,Sunset Spritz,Beverage,15.00
+70,7,HOR-BEV-10,Tasting Flight,Beverage,20.00
+71,8,HOR-RET-01,Voyage Journal,Retail,18.00
+72,8,HOR-RET-02,Port Postcard Set,Retail,9.00
+73,8,HOR-RET-03,Canvas Tote,Retail,26.00
+74,8,HOR-RET-04,Sun Hat,Retail,32.00
+75,8,HOR-RET-05,Ship Hoodie,Retail,48.00
+76,8,HOR-RET-06,Travel Adapter,Retail,29.00
+77,8,HOR-RET-07,Photo Print,Retail,22.00
+78,8,HOR-RET-08,Local Craft,Retail,38.00
+79,8,HOR-RET-09,Reusable Bottle,Retail,24.00
+80,8,HOR-RET-10,Keepsake Ornament,Retail,16.00
+81,9,HOR-SPA-01,Massage Session,Spa,95.00
+82,9,HOR-SPA-02,Facial Treatment,Spa,88.00
+83,9,HOR-SPA-03,Thermal Pass,Spa,42.00
+84,9,HOR-SPA-04,Salon Service,Spa,55.00
+85,9,HOR-SPA-05,Wellness Class,Spa,24.00
+86,9,HOR-SPA-06,Aromatherapy Add-on,Spa,18.00
+87,9,HOR-SPA-07,Recovery Treatment,Spa,72.00
+88,9,HOR-SPA-08,Spa Day Pass,Spa,64.00
+89,9,HOR-SPA-09,Manicure,Spa,36.00
+90,9,HOR-SPA-10,Relaxation Package,Spa,120.00
+91,10,HOR-ACT-01,Shore Activity,Activities,68.00
+92,10,HOR-ACT-02,Harbor Walking Tour,Activities,44.00
+93,10,HOR-ACT-03,Photo Session,Activities,32.00
+94,10,HOR-ACT-04,Cooking Workshop,Activities,38.00
+95,10,HOR-ACT-05,Navigation Talk,Activities,14.00
+96,10,HOR-ACT-06,Art Class,Activities,24.00
+97,10,HOR-ACT-07,Deck Experience,Activities,20.00
+98,10,HOR-ACT-08,Local Tasting,Activities,52.00
+99,10,HOR-ACT-09,Family Game Pass,Activities,16.00
+100,10,HOR-ACT-10,Sunset Viewing,Activities,28.00

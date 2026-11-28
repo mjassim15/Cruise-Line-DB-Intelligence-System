@@ -1,0 +1,207 @@
+{
+  "phase": "Method 2 Phase 4",
+  "case_count": 5,
+  "passed_count": 5,
+  "failed_count": 0,
+  "invalid_metric_status": "rejected",
+  "unsupported_filter_status": "rejected",
+  "fallback_status": "rejected",
+  "results": [
+    {
+      "name": "total",
+      "request": {
+        "route": "semantic_hit",
+        "metric": "onboard_revenue",
+        "filters": {
+          "status": "completed"
+        },
+        "group_by": [],
+        "sort": null,
+        "limit": null,
+        "confidence": 0.94,
+        "reason": "Matched approved recipe alias."
+      },
+      "status": "success",
+      "route": "semantic_hit",
+      "metric": "onboard_revenue",
+      "columns": [
+        "revenue"
+      ],
+      "rows": [
+        [
+          "882560.16"
+        ]
+      ],
+      "sql": "SELECT ROUND(SUM(cl.line_amount), 2) AS revenue FROM charge_lines cl JOIN products p ON p.product_id=cl.product_id JOIN reservations r ON r.reservation_id=cl.reservation_id JOIN voyages v ON v.voyage_id=r.voyage_id JOIN ships s ON s.ship_id=v.ship_id WHERE v.status = 'completed'",
+      "error": null,
+      "passed": true
+    },
+    {
+      "name": "by category",
+      "request": {
+        "route": "semantic_hit",
+        "metric": "onboard_revenue",
+        "filters": {
+          "status": "completed"
+        },
+        "group_by": [
+          "category"
+        ],
+        "sort": null,
+        "limit": null,
+        "confidence": 0.94,
+        "reason": "Matched approved recipe alias."
+      },
+      "status": "success",
+      "route": "semantic_hit",
+      "metric": "onboard_revenue",
+      "columns": [
+        "p.category",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "Dining",
+          "321790.37"
+        ],
+        [
+          "Activities",
+          "206827.64"
+        ],
+        [
+          "Spa",
+          "154512.25"
+        ],
+        [
+          "Retail",
+          "122001.25"
+        ],
+        [
+          "Beverage",
+          "77428.65"
+        ]
+      ],
+      "sql": "SELECT p.category, ROUND(SUM(cl.line_amount), 2) AS revenue FROM charge_lines cl JOIN products p ON p.product_id=cl.product_id JOIN reservations r ON r.reservation_id=cl.reservation_id JOIN voyages v ON v.voyage_id=r.voyage_id JOIN ships s ON s.ship_id=v.ship_id WHERE v.status = 'completed' GROUP BY p.category ORDER BY revenue DESC",
+      "error": null,
+      "passed": true
+    },
+    {
+      "name": "filtered",
+      "request": {
+        "route": "semantic_hit",
+        "metric": "onboard_revenue",
+        "filters": {
+          "status": "completed",
+          "ship": "Horizon"
+        },
+        "group_by": [
+          "category"
+        ],
+        "sort": null,
+        "limit": null,
+        "confidence": 0.94,
+        "reason": "Matched approved recipe alias."
+      },
+      "status": "success",
+      "route": "semantic_hit",
+      "metric": "onboard_revenue",
+      "columns": [
+        "p.category",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "Dining",
+          "103966.22"
+        ],
+        [
+          "Activities",
+          "68628.70"
+        ],
+        [
+          "Spa",
+          "61280.92"
+        ],
+        [
+          "Retail",
+          "39789.86"
+        ],
+        [
+          "Beverage",
+          "26490.67"
+        ]
+      ],
+      "sql": "SELECT p.category, ROUND(SUM(cl.line_amount), 2) AS revenue FROM charge_lines cl JOIN products p ON p.product_id=cl.product_id JOIN reservations r ON r.reservation_id=cl.reservation_id JOIN voyages v ON v.voyage_id=r.voyage_id JOIN ships s ON s.ship_id=v.ship_id WHERE v.status = 'completed' AND s.ship_name = 'Horizon' GROUP BY p.category ORDER BY revenue DESC",
+      "error": null,
+      "passed": true
+    },
+    {
+      "name": "repeat guests",
+      "request": {
+        "route": "semantic_hit",
+        "metric": "repeat_guest_count",
+        "filters": {
+          "status": "completed"
+        },
+        "group_by": [],
+        "sort": null,
+        "limit": null,
+        "confidence": 0.94,
+        "reason": "Matched approved recipe alias."
+      },
+      "status": "success",
+      "route": "semantic_hit",
+      "metric": "repeat_guest_count",
+      "columns": [
+        "repeat_guests"
+      ],
+      "rows": [
+        [
+          "530"
+        ]
+      ],
+      "sql": "SELECT COUNT(*) AS repeat_guests FROM (\n\n        SELECT r.guest_id FROM reservations r\n\n        GROUP BY r.guest_id HAVING COUNT(DISTINCT r.voyage_id) > 1) x",
+      "error": null,
+      "passed": true
+    },
+    {
+      "name": "leadership",
+      "request": {
+        "route": "semantic_hit",
+        "metric": "onboard_revenue_per_guest_day",
+        "filters": {
+          "status": "completed"
+        },
+        "group_by": [],
+        "sort": "desc",
+        "limit": null,
+        "confidence": 0.9,
+        "reason": "Matched approved recipe alias."
+      },
+      "status": "success",
+      "route": "semantic_hit",
+      "metric": "onboard_revenue_per_guest_day",
+      "columns": [
+        "ship_name",
+        "revenue_per_guest_day"
+      ],
+      "rows": [
+        [
+          "Horizon",
+          "53.60"
+        ],
+        [
+          "Solstice",
+          "52.58"
+        ],
+        [
+          "Aurora",
+          "51.42"
+        ]
+      ],
+      "sql": "WITH revenue AS (SELECT v.ship_id, SUM(cl.line_amount) revenue\n\n        FROM charge_lines cl JOIN reservations r ON r.reservation_id=cl.reservation_id\n\n        JOIN voyages v ON v.voyage_id=r.voyage_id GROUP BY v.ship_id),\n\n        days AS (SELECT ship_id, AVG(end_date-start_date) voyage_days FROM voyages GROUP BY ship_id),\n\n        res AS (SELECT v.ship_id, COUNT(*) reservations FROM reservations r JOIN voyages v ON v.voyage_id=r.voyage_id GROUP BY v.ship_id)\n\n        SELECT s.ship_name, ROUND(revenue/(reservations*voyage_days),2) revenue_per_guest_day\n\n        FROM revenue JOIN days USING(ship_id) JOIN res USING(ship_id) JOIN ships s USING(ship_id)\n\n        ORDER BY revenue_per_guest_day DESC, s.ship_name",
+      "error": null,
+      "passed": true
+    }
+  ]
+}

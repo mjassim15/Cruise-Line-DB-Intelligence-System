@@ -1,0 +1,3 @@
+voyage_id,voyage_code,ship_id,start_date,end_date,status
+1,VY-20250106-1,1,2025-01-06,2025-01-13,completed
+2,VY-20250217-2,2,2025-02-17,2025-02-24,completed

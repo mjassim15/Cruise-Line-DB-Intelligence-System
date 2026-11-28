@@ -1,0 +1,35 @@
+{
+  "phase": "Method 2 Phase 6",
+  "passed_count": 7,
+  "failed_count": 0,
+  "checks": [
+    {
+      "name": "semantic route audited",
+      "passed": true
+    },
+    {
+      "name": "semantic zero model cost",
+      "passed": true
+    },
+    {
+      "name": "fallback route audited",
+      "passed": true
+    },
+    {
+      "name": "fallback model usage retained",
+      "passed": true
+    },
+    {
+      "name": "SQL evidence rendered",
+      "passed": true
+    },
+    {
+      "name": "route labels rendered",
+      "passed": true
+    },
+    {
+      "name": "definition version recorded",
+      "passed": true
+    }
+  ]
+}

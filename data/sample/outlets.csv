@@ -1,0 +1,11 @@
+outlet_id,ship_id,outlet_code,outlet_name,outlet_type
+1,1,DIN,Harbor Kitchen,Dining
+2,1,BEV,Blue Current Bar,Beverage
+3,1,RET,Compass Retail,Retail
+4,1,SPA,Swell Spa,Spa
+5,1,ACT,Voyager Experiences,Activities
+6,2,DIN,Harbor Kitchen,Dining
+7,2,BEV,Blue Current Bar,Beverage
+8,2,RET,Compass Retail,Retail
+9,2,SPA,Swell Spa,Spa
+10,2,ACT,Voyager Experiences,Activities

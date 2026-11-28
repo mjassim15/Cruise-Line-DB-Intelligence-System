@@ -1,0 +1,11 @@
+-- Run from the repository root with psql. The full CSV files stay local.
+\copy ports FROM 'data/local/full/ports.csv' WITH (FORMAT csv, HEADER true)
+\copy ships FROM 'data/local/full/ships.csv' WITH (FORMAT csv, HEADER true)
+\copy voyages FROM 'data/local/full/voyages.csv' WITH (FORMAT csv, HEADER true)
+\copy voyage_stops FROM 'data/local/full/voyage_stops.csv' WITH (FORMAT csv, HEADER true)
+\copy cabins FROM 'data/local/full/cabins.csv' WITH (FORMAT csv, HEADER true)
+\copy guests FROM 'data/local/full/guests.csv' WITH (FORMAT csv, HEADER true)
+\copy reservations FROM 'data/local/full/reservations.csv' WITH (FORMAT csv, HEADER true)
+\copy outlets FROM 'data/local/full/outlets.csv' WITH (FORMAT csv, HEADER true)
+\copy products FROM 'data/local/full/products.csv' WITH (FORMAT csv, HEADER true)
+\copy charge_lines (charge_line_id, charge_code, reservation_id, product_id, charged_at, quantity, unit_amount) FROM 'data/local/full/charge_lines.csv' WITH (FORMAT csv, HEADER true)

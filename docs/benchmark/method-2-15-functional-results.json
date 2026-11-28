@@ -1,0 +1,161 @@
+{
+  "test": "Method 2 live 15-question functional test",
+  "questions": [
+    {
+      "id": "Q01",
+      "route": "semantic_hit",
+      "status": "success",
+      "metric": "onboard_revenue",
+      "tokens": 1551,
+      "cost": 7.421e-05,
+      "result": "882560.16",
+      "error": null
+    },
+    {
+      "id": "Q02",
+      "route": "method1_fallback",
+      "status": "success",
+      "metric": null,
+      "tokens": 2796,
+      "cost": 0.00014996,
+      "result": "Horizon|300156.37",
+      "error": null
+    },
+    {
+      "id": "Q03",
+      "route": "semantic_hit",
+      "status": "success",
+      "metric": "onboard_revenue",
+      "tokens": 1607,
+      "cost": 7.041e-05,
+      "result": "Dining|321790.37\nActivities|206827.64\nSpa|154512.25\nRetail|122001.25\nBeverage|77428.65",
+      "error": null
+    },
+    {
+      "id": "Q04",
+      "route": "semantic_hit",
+      "status": "success",
+      "metric": "outlet_revenue",
+      "tokens": 1479,
+      "cost": 5.073e-05,
+      "result": "Harbor Kitchen|321790.37",
+      "error": null
+    },
+    {
+      "id": "Q05",
+      "route": "semantic_hit",
+      "status": "success",
+      "metric": "repeat_guest_count",
+      "tokens": 1487,
+      "cost": 5.229e-05,
+      "result": "530",
+      "error": null
+    },
+    {
+      "id": "Q06",
+      "route": "method1_fallback",
+      "status": "success",
+      "metric": null,
+      "tokens": 1499,
+      "cost": 0.00011933,
+      "result": "47.08",
+      "error": null
+    },
+    {
+      "id": "Q07",
+      "route": "semantic_hit",
+      "status": "rejected",
+      "metric": "average_charge_amount",
+      "tokens": 1510,
+      "cost": 5.514e-05,
+      "result": null,
+      "error": "average_charge_amount has no executable parameter variation yet: []"
+    },
+    {
+      "id": "Q08",
+      "route": "semantic_hit",
+      "status": "success",
+      "metric": "ship_voyage_revenue_ranking",
+      "tokens": 1706,
+      "cost": 8.382e-05,
+      "result": "VY-20250217-2|Horizon|76855.57\nVY-20251124-2|Horizon|75881.20\nVY-20260112-3|Solstice|75123.46",
+      "error": null
+    },
+    {
+      "id": "Q09",
+      "route": "method1_fallback",
+      "status": "success",
+      "metric": null,
+      "tokens": 1211,
+      "cost": 7.553e-05,
+      "result": "1|AUR|Aurora|240|2018|4|2025-01-06|2026-03-02\n2|HOR|Horizon|240|2020|4|2025-02-17|2026-04-20\n3|SOL|Solstice|240|2022|4|2025-04-07|2026-06-01",
+      "error": null
+    },
+    {
+      "id": "Q10",
+      "route": "method1_fallback",
+      "status": "success",
+      "metric": null,
+      "tokens": 3119,
+      "cost": 0.00019889000000000002,
+      "result": "1|AUR|Aurora|Activities|65675.98\n1|AUR|Aurora|Beverage|24798.84\n1|AUR|Aurora|Dining|103018.10\n1|AUR|Aurora|Retail|46814.19\n1|AUR|Aurora|Spa|47668.59\n2|HOR|Horizon|Activities|68628.70\n2|HOR|Horizon|Beverage|26490.67\n2|HOR|Horizon|Dining|103966.22\n2|HOR|Horizon|Retail|39789.86\n2|HOR|Horizon|Spa|61280.92\n3|SOL|Solstice|Activities|72522.96\n3|SOL|Solstice|Beverage|26139.14\n3|SOL|Solstice|Dining|114806.05\n3|SOL|Solstice|Retail|35397.20\n3|SOL|Solstice|Spa|45562.74",
+      "error": null
+    },
+    {
+      "id": "C01",
+      "route": "semantic_hit",
+      "status": "success",
+      "metric": "ship_revenue_per_reservation",
+      "tokens": 1563,
+      "cost": 6.261e-05,
+      "result": "Horizon|800|375.20",
+      "error": null
+    },
+    {
+      "id": "C02",
+      "route": "semantic_hit",
+      "status": "success",
+      "metric": "ship_category_revenue_share",
+      "tokens": 1563,
+      "cost": 6.297e-05,
+      "result": "Aurora|Dining|103018.10|35.77\nAurora|Activities|65675.98|22.81\nAurora|Spa|47668.59|16.55\nAurora|Retail|46814.19|16.26\nAurora|Beverage|24798.84|8.61\nHorizon|Dining|103966.22|34.64\nHorizon|Activities|68628.70|22.86\nHorizon|Spa|61280.92|20.42\nHorizon|Retail|39789.86|13.26\nHorizon|Beverage|26490.67|8.83\nSolstice|Dining|114806.05|38.99\nSolstice|Activities|72522.96|24.63\nSolstice|Spa|45562.74|15.47\nSolstice|Retail|35397.20|12.02\nSolstice|Beverage|26139.14|8.88",
+      "error": null
+    },
+    {
+      "id": "C03",
+      "route": "semantic_hit",
+      "status": "success",
+      "metric": "guest_voyage_spend_summary",
+      "tokens": 1557,
+      "cost": 7.391e-05,
+      "result": "1657|Julian Cole|4|1597.64\n5|Theo Hart|4|1476.91\n1267|Caleb Lopez|4|1451.71",
+      "error": null
+    },
+    {
+      "id": "C04",
+      "route": "semantic_hit",
+      "status": "success",
+      "metric": "loyalty_tier_summary",
+      "tokens": 1787,
+      "cost": 9.537e-05,
+      "result": "Platinum|614.88|39.36\nGold|510.58|25.55\nSilver|500.68|30.35\nBlue|463.49|29.26",
+      "error": null
+    },
+    {
+      "id": "C05",
+      "route": "semantic_hit",
+      "status": "success",
+      "metric": "ship_category_extremes",
+      "tokens": 1509,
+      "cost": 5.415e-05,
+      "result": "Aurora|Dining|103018.10|Beverage|24798.84|78219.26\nHorizon|Dining|103966.22|Beverage|26490.67|77475.55\nSolstice|Dining|114806.05|Beverage|26139.14|88666.91",
+      "error": null
+    }
+  ],
+  "totals": {
+    "runs": 15,
+    "input_tokens": 20429,
+    "output_tokens": 5515,
+    "estimated_cost": 0.00127932
+  }
+}

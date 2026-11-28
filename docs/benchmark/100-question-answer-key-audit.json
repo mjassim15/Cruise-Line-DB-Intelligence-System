@@ -1,0 +1,993 @@
+{
+  "purpose": "Independent PostgreSQL answer-key re-execution against the frozen materialized values.",
+  "questions": [
+    {
+      "id": "Q001",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "total_onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q002",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "row_count": 3
+    },
+    {
+      "id": "Q003",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q004",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q005",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q006",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q007",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q008",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "row_count": 3
+    },
+    {
+      "id": "Q009",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "row_count": 3
+    },
+    {
+      "id": "Q010",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "row_count": 2
+    },
+    {
+      "id": "Q011",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q012",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "row_count": 2
+    },
+    {
+      "id": "Q013",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "row_count": 3
+    },
+    {
+      "id": "Q014",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "ship_name",
+        "onboard_revenue",
+        "revenue_rank"
+      ],
+      "row_count": 3
+    },
+    {
+      "id": "Q015",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "row_count": 2
+    },
+    {
+      "id": "Q016",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "voyage_code",
+        "ship_name",
+        "total_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q017",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q018",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q019",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q020",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q021",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q022",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q023",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q024",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q025",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q026",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "row_count": 3
+    },
+    {
+      "id": "Q027",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "row_count": 3
+    },
+    {
+      "id": "Q028",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "row_count": 3
+    },
+    {
+      "id": "Q029",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q030",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q031",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q032",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "row_count": 4
+    },
+    {
+      "id": "Q033",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "row_count": 4
+    },
+    {
+      "id": "Q034",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "row_count": 4
+    },
+    {
+      "id": "Q035",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q036",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q037",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 5
+    },
+    {
+      "id": "Q038",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q039",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q040",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q041",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q042",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q043",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q044",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q045",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 5
+    },
+    {
+      "id": "Q046",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 5
+    },
+    {
+      "id": "Q047",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 5
+    },
+    {
+      "id": "Q048",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q049",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q050",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q051",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q052",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q053",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q054",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q055",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q056",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q057",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 5
+    },
+    {
+      "id": "Q058",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 5
+    },
+    {
+      "id": "Q059",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "voyage_code",
+        "start_date",
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 15
+    },
+    {
+      "id": "Q060",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "voyage_code",
+        "start_date",
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 15
+    },
+    {
+      "id": "Q061",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "voyage_code",
+        "start_date",
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 15
+    },
+    {
+      "id": "Q062",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "voyage_code",
+        "start_date",
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 2
+    },
+    {
+      "id": "Q063",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "voyage_code",
+        "start_date",
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 2
+    },
+    {
+      "id": "Q064",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "voyage_code",
+        "start_date",
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 2
+    },
+    {
+      "id": "Q065",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 5
+    },
+    {
+      "id": "Q066",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 5
+    },
+    {
+      "id": "Q067",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 5
+    },
+    {
+      "id": "Q068",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q069",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q070",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q071",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q072",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q073",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q074",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "voyage_code",
+        "start_date",
+        "category",
+        "onboard_revenue"
+      ],
+      "row_count": 20
+    },
+    {
+      "id": "Q075",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "ship_name",
+        "average_onboard_revenue_per_reservation"
+      ],
+      "row_count": 3
+    },
+    {
+      "id": "Q076",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "ship_name",
+        "average_onboard_revenue_per_reservation"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q077",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "ship_name",
+        "average_onboard_revenue_per_reservation"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q078",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "average_onboard_revenue_per_reservation"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q079",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "average_onboard_revenue_per_reservation"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q080",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "average_onboard_revenue_per_reservation"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q081",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "average_onboard_revenue_per_reservation"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q082",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "average_onboard_revenue_per_reservation"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q083",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "average_onboard_revenue_per_reservation"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q084",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "average_onboard_revenue_per_reservation"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q085",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "voyage_code",
+        "start_date",
+        "average_onboard_revenue_per_reservation"
+      ],
+      "row_count": 3
+    },
+    {
+      "id": "Q086",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "repeat_guest_count"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q087",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q088",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q089",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "row_count": 5
+    },
+    {
+      "id": "Q090",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "row_count": 5
+    },
+    {
+      "id": "Q091",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "row_count": 5
+    },
+    {
+      "id": "Q092",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "row_count": 5
+    },
+    {
+      "id": "Q093",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "row_count": 5
+    },
+    {
+      "id": "Q094",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "row_count": 5
+    },
+    {
+      "id": "Q095",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "row_count": 5
+    },
+    {
+      "id": "Q096",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q097",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q098",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q099",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "onboard_revenue"
+      ],
+      "row_count": 1
+    },
+    {
+      "id": "Q100",
+      "safe": true,
+      "match": true,
+      "columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "row_count": 3
+    }
+  ]
+}

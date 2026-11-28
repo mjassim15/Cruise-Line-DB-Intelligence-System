@@ -1,0 +1,1764 @@
+{
+  "purpose": "Pre-evaluation expected-route audit only; no live AI model calls and no correctness scores.",
+  "method2": [
+    {
+      "id": "Q001",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "voyage_window": "all_completed",
+        "view": "fleet_total"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q002",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q003",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "voyage_window": "all_completed",
+        "view": "top_ship"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q004",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q005",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Aurora",
+        "voyage_window": "all_completed",
+        "view": "total"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q006",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Horizon",
+        "voyage_window": "all_completed",
+        "view": "total"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q007",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Solstice",
+        "voyage_window": "all_completed",
+        "view": "total"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q008",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q009",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q010",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q011",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q012",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q013",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q014",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q015",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q016",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q017",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Aurora",
+        "voyage_window": "latest_completed",
+        "view": "total"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q018",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Horizon",
+        "voyage_window": "latest_completed",
+        "view": "total"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q019",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Solstice",
+        "voyage_window": "latest_completed",
+        "view": "total"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q020",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Aurora",
+        "voyage_window": "last_n_completed",
+        "view": "total",
+        "voyage_count": 2
+      },
+      "valid": true
+    },
+    {
+      "id": "Q021",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Horizon",
+        "voyage_window": "last_n_completed",
+        "view": "total",
+        "voyage_count": 2
+      },
+      "valid": true
+    },
+    {
+      "id": "Q022",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Solstice",
+        "voyage_window": "last_n_completed",
+        "view": "total",
+        "voyage_count": 2
+      },
+      "valid": true
+    },
+    {
+      "id": "Q023",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Aurora",
+        "voyage_window": "last_n_completed",
+        "view": "total",
+        "voyage_count": 3
+      },
+      "valid": true
+    },
+    {
+      "id": "Q024",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Horizon",
+        "voyage_window": "last_n_completed",
+        "view": "total",
+        "voyage_count": 3
+      },
+      "valid": true
+    },
+    {
+      "id": "Q025",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Solstice",
+        "voyage_window": "last_n_completed",
+        "view": "total",
+        "voyage_count": 3
+      },
+      "valid": true
+    },
+    {
+      "id": "Q026",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Aurora",
+        "voyage_window": "last_n_completed",
+        "view": "by_voyage",
+        "voyage_count": 3
+      },
+      "valid": true
+    },
+    {
+      "id": "Q027",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Horizon",
+        "voyage_window": "last_n_completed",
+        "view": "by_voyage",
+        "voyage_count": 3
+      },
+      "valid": true
+    },
+    {
+      "id": "Q028",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Solstice",
+        "voyage_window": "last_n_completed",
+        "view": "by_voyage",
+        "voyage_count": 3
+      },
+      "valid": true
+    },
+    {
+      "id": "Q029",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q030",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q031",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q032",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Aurora",
+        "voyage_window": "last_n_completed",
+        "view": "by_voyage",
+        "voyage_count": 4
+      },
+      "valid": true
+    },
+    {
+      "id": "Q033",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Horizon",
+        "voyage_window": "last_n_completed",
+        "view": "by_voyage",
+        "voyage_count": 4
+      },
+      "valid": true
+    },
+    {
+      "id": "Q034",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Solstice",
+        "voyage_window": "last_n_completed",
+        "view": "by_voyage",
+        "voyage_count": 4
+      },
+      "valid": true
+    },
+    {
+      "id": "Q035",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q036",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q037",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "voyage_window": "all_completed",
+        "view": "by_category"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q038",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q039",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q040",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "category": "Dining",
+        "voyage_window": "all_completed",
+        "view": "total"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q041",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "category": "Beverage",
+        "voyage_window": "all_completed",
+        "view": "total"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q042",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "category": "Retail",
+        "voyage_window": "all_completed",
+        "view": "total"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q043",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "category": "Spa",
+        "voyage_window": "all_completed",
+        "view": "total"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q044",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "category": "Activities",
+        "voyage_window": "all_completed",
+        "view": "total"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q045",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Aurora",
+        "voyage_window": "all_completed",
+        "view": "by_category"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q046",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Horizon",
+        "voyage_window": "all_completed",
+        "view": "by_category"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q047",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Solstice",
+        "voyage_window": "all_completed",
+        "view": "by_category"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q048",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Aurora",
+        "voyage_window": "last_n_completed",
+        "voyage_count": 3,
+        "view": "top_category"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q049",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Horizon",
+        "voyage_window": "last_n_completed",
+        "voyage_count": 3,
+        "view": "top_category"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q050",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Solstice",
+        "voyage_window": "last_n_completed",
+        "voyage_count": 3,
+        "view": "top_category"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q051",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Aurora",
+        "category": "Dining",
+        "voyage_window": "last_n_completed",
+        "view": "total",
+        "voyage_count": 3
+      },
+      "valid": true
+    },
+    {
+      "id": "Q052",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Horizon",
+        "category": "Beverage",
+        "voyage_window": "last_n_completed",
+        "view": "total",
+        "voyage_count": 3
+      },
+      "valid": true
+    },
+    {
+      "id": "Q053",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Solstice",
+        "category": "Spa",
+        "voyage_window": "last_n_completed",
+        "view": "total",
+        "voyage_count": 3
+      },
+      "valid": true
+    },
+    {
+      "id": "Q054",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Aurora",
+        "category": "Activities",
+        "voyage_window": "latest_completed",
+        "view": "total"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q055",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Horizon",
+        "category": "Retail",
+        "voyage_window": "latest_completed",
+        "view": "total"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q056",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Solstice",
+        "category": "Dining",
+        "voyage_window": "last_n_completed",
+        "view": "total",
+        "voyage_count": 2
+      },
+      "valid": true
+    },
+    {
+      "id": "Q057",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Aurora",
+        "voyage_window": "last_n_completed",
+        "voyage_count": 4,
+        "view": "by_category"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q058",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Horizon",
+        "voyage_window": "last_n_completed",
+        "voyage_count": 4,
+        "view": "by_category"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q059",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q060",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q061",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q062",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q063",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q064",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q065",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Aurora",
+        "voyage_window": "latest_completed",
+        "view": "by_category"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q066",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Horizon",
+        "voyage_window": "latest_completed",
+        "view": "by_category"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q067",
+      "route": "semantic_hit",
+      "recipe": "onboard_revenue",
+      "inputs": {
+        "ship": "Solstice",
+        "voyage_window": "latest_completed",
+        "view": "by_category"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q068",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q069",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q070",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q071",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q072",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q073",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q074",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q075",
+      "route": "semantic_hit",
+      "recipe": "revenue_per_reservation_by_ship",
+      "inputs": {
+        "view": "average_per_reservation_by_ship"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q076",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q077",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q078",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q079",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q080",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q081",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q082",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q083",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q084",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q085",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q086",
+      "route": "semantic_hit",
+      "recipe": "repeat_guest_count",
+      "inputs": {
+        "view": "repeat_guest_count"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q087",
+      "route": "semantic_hit",
+      "recipe": "top_outlet_by_revenue",
+      "inputs": {
+        "view": "top_outlet"
+      },
+      "valid": true
+    },
+    {
+      "id": "Q088",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q089",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q090",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q091",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q092",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q093",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q094",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q095",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q096",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q097",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q098",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q099",
+      "route": "method1_fallback",
+      "valid": true
+    },
+    {
+      "id": "Q100",
+      "route": "method1_fallback",
+      "valid": true
+    }
+  ],
+  "method3": [
+    {
+      "id": "Q001",
+      "route": "card_hit",
+      "card_id": "T01",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q002",
+      "route": "card_hit",
+      "card_id": "C11",
+      "score": 0.9842476440127067,
+      "runner_up_score": 0.8388664359143249,
+      "reason": null
+    },
+    {
+      "id": "Q003",
+      "route": "card_hit",
+      "card_id": "T03",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q004",
+      "route": "card_hit",
+      "card_id": "T03",
+      "score": 0.9492758117700719,
+      "runner_up_score": 0.863583025887777,
+      "reason": null
+    },
+    {
+      "id": "Q005",
+      "route": "card_hit",
+      "card_id": "C13",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q006",
+      "route": "card_hit",
+      "card_id": "C14",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q007",
+      "route": "card_hit",
+      "card_id": "C15",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q008",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.7655000591569245,
+      "runner_up_score": 0.7645253777427785,
+      "reason": "no card met the similarity threshold"
+    },
+    {
+      "id": "Q009",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.7745602246640426,
+      "runner_up_score": 0.7470903347422666,
+      "reason": "no card met the similarity threshold"
+    },
+    {
+      "id": "Q010",
+      "route": "card_hit",
+      "card_id": "T03",
+      "score": 0.9146537903569221,
+      "runner_up_score": 0.8333913786892437,
+      "reason": null
+    },
+    {
+      "id": "Q011",
+      "route": "card_hit",
+      "card_id": "T03",
+      "score": 0.8608202897651814,
+      "runner_up_score": 0.7760821028728005,
+      "reason": null
+    },
+    {
+      "id": "Q012",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.7337234890078114,
+      "runner_up_score": 0.7216361869834166,
+      "reason": "no card met the similarity threshold"
+    },
+    {
+      "id": "Q013",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.8258353404630576,
+      "runner_up_score": 0.7912714717213231,
+      "reason": "the two closest cards were too similar"
+    },
+    {
+      "id": "Q014",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.7735873584564354,
+      "runner_up_score": 0.7584778391607309,
+      "reason": "no card met the similarity threshold"
+    },
+    {
+      "id": "Q015",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.8760629116857634,
+      "runner_up_score": 0.8526931399965761,
+      "reason": "the two closest cards were too similar"
+    },
+    {
+      "id": "Q016",
+      "route": "card_hit",
+      "card_id": "C12",
+      "score": 0.9923151777572212,
+      "runner_up_score": 0.7456293766959816,
+      "reason": null
+    },
+    {
+      "id": "Q017",
+      "route": "card_hit",
+      "card_id": "T05",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q018",
+      "route": "card_hit",
+      "card_id": "T05",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q019",
+      "route": "card_hit",
+      "card_id": "T05",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q020",
+      "route": "card_hit",
+      "card_id": "T06",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q021",
+      "route": "card_hit",
+      "card_id": "T06",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q022",
+      "route": "card_hit",
+      "card_id": "T06",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q023",
+      "route": "card_hit",
+      "card_id": "T06",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q024",
+      "route": "card_hit",
+      "card_id": "T06",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q025",
+      "route": "card_hit",
+      "card_id": "T06",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q026",
+      "route": "card_hit",
+      "card_id": "T08",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q027",
+      "route": "card_hit",
+      "card_id": "T08",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q028",
+      "route": "card_hit",
+      "card_id": "T08",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q029",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.9074109912185812,
+      "runner_up_score": 0.8910074414058037,
+      "reason": "the two closest cards were too similar"
+    },
+    {
+      "id": "Q030",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.9074109912185812,
+      "runner_up_score": 0.8910074414058037,
+      "reason": "the two closest cards were too similar"
+    },
+    {
+      "id": "Q031",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.9074109912185812,
+      "runner_up_score": 0.8910074414058037,
+      "reason": "the two closest cards were too similar"
+    },
+    {
+      "id": "Q032",
+      "route": "card_hit",
+      "card_id": "T08",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q033",
+      "route": "card_hit",
+      "card_id": "T08",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q034",
+      "route": "card_hit",
+      "card_id": "T08",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q035",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.7744795656452995,
+      "runner_up_score": 0.0,
+      "reason": "no card met the similarity threshold"
+    },
+    {
+      "id": "Q036",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.8112603954143789,
+      "runner_up_score": 0.7744795656452995,
+      "reason": "the two closest cards were too similar"
+    },
+    {
+      "id": "Q037",
+      "route": "card_hit",
+      "card_id": "T02",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q038",
+      "route": "card_hit",
+      "card_id": "T02",
+      "score": 0.9111596066202557,
+      "runner_up_score": 0.8225583519534968,
+      "reason": null
+    },
+    {
+      "id": "Q039",
+      "route": "card_hit",
+      "card_id": "T02",
+      "score": 0.8960420105412393,
+      "runner_up_score": 0.7924245324278462,
+      "reason": null
+    },
+    {
+      "id": "Q040",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": null,
+      "runner_up_score": null,
+      "reason": "no approved card supports the explicit request details"
+    },
+    {
+      "id": "Q041",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": null,
+      "runner_up_score": null,
+      "reason": "no approved card supports the explicit request details"
+    },
+    {
+      "id": "Q042",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": null,
+      "runner_up_score": null,
+      "reason": "no approved card supports the explicit request details"
+    },
+    {
+      "id": "Q043",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": null,
+      "runner_up_score": null,
+      "reason": "no approved card supports the explicit request details"
+    },
+    {
+      "id": "Q044",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": null,
+      "runner_up_score": null,
+      "reason": "no approved card supports the explicit request details"
+    },
+    {
+      "id": "Q045",
+      "route": "card_hit",
+      "card_id": "C16",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q046",
+      "route": "card_hit",
+      "card_id": "C17",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q047",
+      "route": "card_hit",
+      "card_id": "C18",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q048",
+      "route": "card_hit",
+      "card_id": "T07",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q049",
+      "route": "card_hit",
+      "card_id": "T07",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q050",
+      "route": "card_hit",
+      "card_id": "T07",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q051",
+      "route": "card_hit",
+      "card_id": "C22",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q052",
+      "route": "card_hit",
+      "card_id": "C23",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q053",
+      "route": "card_hit",
+      "card_id": "C24",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q054",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": null,
+      "runner_up_score": null,
+      "reason": "no approved card supports the explicit request details"
+    },
+    {
+      "id": "Q055",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": null,
+      "runner_up_score": null,
+      "reason": "no approved card supports the explicit request details"
+    },
+    {
+      "id": "Q056",
+      "route": "card_hit",
+      "card_id": "T29",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q057",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.8377998931251035,
+      "runner_up_score": 0.8318672417927743,
+      "reason": "the two closest cards were too similar"
+    },
+    {
+      "id": "Q058",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.8377998931251035,
+      "runner_up_score": 0.8318672417927743,
+      "reason": "the two closest cards were too similar"
+    },
+    {
+      "id": "Q059",
+      "route": "card_hit",
+      "card_id": "C19",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q060",
+      "route": "card_hit",
+      "card_id": "C20",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q061",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.8544652975248668,
+      "runner_up_score": 0.8368835594451054,
+      "reason": "the two closest cards were too similar"
+    },
+    {
+      "id": "Q062",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.7876383959518221,
+      "runner_up_score": 0.0,
+      "reason": "no card met the similarity threshold"
+    },
+    {
+      "id": "Q063",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.7876383959518221,
+      "runner_up_score": 0.0,
+      "reason": "no card met the similarity threshold"
+    },
+    {
+      "id": "Q064",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.7876383959518221,
+      "runner_up_score": 0.0,
+      "reason": "no card met the similarity threshold"
+    },
+    {
+      "id": "Q065",
+      "route": "card_hit",
+      "card_id": "C16",
+      "score": 0.9532395343942467,
+      "runner_up_score": 0.7814646882462536,
+      "reason": null
+    },
+    {
+      "id": "Q066",
+      "route": "card_hit",
+      "card_id": "C17",
+      "score": 0.9532395343942467,
+      "runner_up_score": 0.7814646882462536,
+      "reason": null
+    },
+    {
+      "id": "Q067",
+      "route": "card_hit",
+      "card_id": "C18",
+      "score": 0.9532395343942467,
+      "runner_up_score": 0.7814646882462536,
+      "reason": null
+    },
+    {
+      "id": "Q068",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.7470117879469808,
+      "runner_up_score": 0.0,
+      "reason": "no card met the similarity threshold"
+    },
+    {
+      "id": "Q069",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.7907454946746943,
+      "runner_up_score": 0.7470117879469808,
+      "reason": "no card met the similarity threshold"
+    },
+    {
+      "id": "Q070",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.7470117879469808,
+      "runner_up_score": 0.0,
+      "reason": "no card met the similarity threshold"
+    },
+    {
+      "id": "Q071",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": null,
+      "runner_up_score": null,
+      "reason": "no approved card supports the explicit request details"
+    },
+    {
+      "id": "Q072",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": null,
+      "runner_up_score": null,
+      "reason": "no approved card supports the explicit request details"
+    },
+    {
+      "id": "Q073",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": null,
+      "runner_up_score": null,
+      "reason": "no approved card supports the explicit request details"
+    },
+    {
+      "id": "Q074",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.8544652975248668,
+      "runner_up_score": 0.8368835594451054,
+      "reason": "the two closest cards were too similar"
+    },
+    {
+      "id": "Q075",
+      "route": "card_hit",
+      "card_id": "T10",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q076",
+      "route": "card_hit",
+      "card_id": "T10",
+      "score": 0.9221870436522923,
+      "runner_up_score": 0.875235961312275,
+      "reason": null
+    },
+    {
+      "id": "Q077",
+      "route": "card_hit",
+      "card_id": "T10",
+      "score": 0.912521176853825,
+      "runner_up_score": 0.8315641916763489,
+      "reason": null
+    },
+    {
+      "id": "Q078",
+      "route": "card_hit",
+      "card_id": "C27",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q079",
+      "route": "card_hit",
+      "card_id": "C28",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q080",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.8978146761313717,
+      "runner_up_score": 0.8789243841193517,
+      "reason": "the two closest cards were too similar"
+    },
+    {
+      "id": "Q081",
+      "route": "card_hit",
+      "card_id": "T06",
+      "score": 0.9078260891018567,
+      "runner_up_score": 0.7686210421134171,
+      "reason": null
+    },
+    {
+      "id": "Q082",
+      "route": "card_hit",
+      "card_id": "T06",
+      "score": 0.9078260891018567,
+      "runner_up_score": 0.7686210421134171,
+      "reason": null
+    },
+    {
+      "id": "Q083",
+      "route": "card_hit",
+      "card_id": "T06",
+      "score": 0.9078260891018567,
+      "runner_up_score": 0.7304047557860743,
+      "reason": null
+    },
+    {
+      "id": "Q084",
+      "route": "card_hit",
+      "card_id": "C27",
+      "score": 0.9691451371379147,
+      "runner_up_score": 0.8948771613132654,
+      "reason": null
+    },
+    {
+      "id": "Q085",
+      "route": "card_hit",
+      "card_id": "T08",
+      "score": 0.8868380314680603,
+      "runner_up_score": 0.8036488398056083,
+      "reason": null
+    },
+    {
+      "id": "Q086",
+      "route": "card_hit",
+      "card_id": "T09",
+      "score": 1.0,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q087",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.8747797633135774,
+      "runner_up_score": 0.8679568857882801,
+      "reason": "the two closest cards were too similar"
+    },
+    {
+      "id": "Q088",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.8432660725015954,
+      "runner_up_score": 0.8413835353565376,
+      "reason": "the two closest cards were too similar"
+    },
+    {
+      "id": "Q089",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.7490654298848621,
+      "runner_up_score": 0.7311090562117961,
+      "reason": "no card met the similarity threshold"
+    },
+    {
+      "id": "Q090",
+      "route": "card_hit",
+      "card_id": "C16",
+      "score": 0.8774755368027819,
+      "runner_up_score": 0.7952983846360042,
+      "reason": null
+    },
+    {
+      "id": "Q091",
+      "route": "card_hit",
+      "card_id": "C17",
+      "score": 0.8774755368027819,
+      "runner_up_score": 0.7952983846360042,
+      "reason": null
+    },
+    {
+      "id": "Q092",
+      "route": "card_hit",
+      "card_id": "C18",
+      "score": 0.8774755368027819,
+      "runner_up_score": 0.7952983846360042,
+      "reason": null
+    },
+    {
+      "id": "Q093",
+      "route": "card_hit",
+      "card_id": "C25",
+      "score": 0.9778650880963176,
+      "runner_up_score": 0.8008333889736889,
+      "reason": null
+    },
+    {
+      "id": "Q094",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.8008333889736889,
+      "runner_up_score": 0.7889826277179615,
+      "reason": "the two closest cards were too similar"
+    },
+    {
+      "id": "Q095",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.8008333889736889,
+      "runner_up_score": 0.7704077197792399,
+      "reason": "the two closest cards were too similar"
+    },
+    {
+      "id": "Q096",
+      "route": "card_hit",
+      "card_id": "T30",
+      "score": 0.8307987889667064,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q097",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.8579069627247264,
+      "runner_up_score": 0.8307987889667064,
+      "reason": "the two closest cards were too similar"
+    },
+    {
+      "id": "Q098",
+      "route": "card_hit",
+      "card_id": "T30",
+      "score": 0.8307987889667064,
+      "runner_up_score": 0.0,
+      "reason": null
+    },
+    {
+      "id": "Q099",
+      "route": "method1_fallback",
+      "card_id": null,
+      "score": 0.729610817155274,
+      "runner_up_score": 0.7148065399964773,
+      "reason": "no card met the similarity threshold"
+    },
+    {
+      "id": "Q100",
+      "route": "card_hit",
+      "card_id": "C11",
+      "score": 0.8442539571803044,
+      "runner_up_score": 0.7749546010226526,
+      "reason": null
+    }
+  ],
+  "route_label_changes_from_prior_manual_baseline": [
+    {
+      "id": "Q004",
+      "previous_method2": "method1_fallback",
+      "actual_method2": "method1_fallback",
+      "previous_method3": "method1_fallback",
+      "actual_method3": "card_hit"
+    },
+    {
+      "id": "Q008",
+      "previous_method2": "method1_fallback",
+      "actual_method2": "method1_fallback",
+      "previous_method3": "card_hit",
+      "actual_method3": "method1_fallback"
+    },
+    {
+      "id": "Q010",
+      "previous_method2": "method1_fallback",
+      "actual_method2": "method1_fallback",
+      "previous_method3": "method1_fallback",
+      "actual_method3": "card_hit"
+    },
+    {
+      "id": "Q011",
+      "previous_method2": "method1_fallback",
+      "actual_method2": "method1_fallback",
+      "previous_method3": "method1_fallback",
+      "actual_method3": "card_hit"
+    },
+    {
+      "id": "Q013",
+      "previous_method2": "method1_fallback",
+      "actual_method2": "method1_fallback",
+      "previous_method3": "card_hit",
+      "actual_method3": "method1_fallback"
+    },
+    {
+      "id": "Q038",
+      "previous_method2": "method1_fallback",
+      "actual_method2": "method1_fallback",
+      "previous_method3": "method1_fallback",
+      "actual_method3": "card_hit"
+    },
+    {
+      "id": "Q039",
+      "previous_method2": "method1_fallback",
+      "actual_method2": "method1_fallback",
+      "previous_method3": "method1_fallback",
+      "actual_method3": "card_hit"
+    },
+    {
+      "id": "Q065",
+      "previous_method2": "semantic_hit",
+      "actual_method2": "semantic_hit",
+      "previous_method3": "method1_fallback",
+      "actual_method3": "card_hit"
+    },
+    {
+      "id": "Q066",
+      "previous_method2": "semantic_hit",
+      "actual_method2": "semantic_hit",
+      "previous_method3": "method1_fallback",
+      "actual_method3": "card_hit"
+    },
+    {
+      "id": "Q067",
+      "previous_method2": "semantic_hit",
+      "actual_method2": "semantic_hit",
+      "previous_method3": "method1_fallback",
+      "actual_method3": "card_hit"
+    },
+    {
+      "id": "Q076",
+      "previous_method2": "method1_fallback",
+      "actual_method2": "method1_fallback",
+      "previous_method3": "method1_fallback",
+      "actual_method3": "card_hit"
+    },
+    {
+      "id": "Q077",
+      "previous_method2": "method1_fallback",
+      "actual_method2": "method1_fallback",
+      "previous_method3": "method1_fallback",
+      "actual_method3": "card_hit"
+    },
+    {
+      "id": "Q081",
+      "previous_method2": "method1_fallback",
+      "actual_method2": "method1_fallback",
+      "previous_method3": "method1_fallback",
+      "actual_method3": "card_hit"
+    },
+    {
+      "id": "Q082",
+      "previous_method2": "method1_fallback",
+      "actual_method2": "method1_fallback",
+      "previous_method3": "method1_fallback",
+      "actual_method3": "card_hit"
+    },
+    {
+      "id": "Q083",
+      "previous_method2": "method1_fallback",
+      "actual_method2": "method1_fallback",
+      "previous_method3": "method1_fallback",
+      "actual_method3": "card_hit"
+    },
+    {
+      "id": "Q084",
+      "previous_method2": "method1_fallback",
+      "actual_method2": "method1_fallback",
+      "previous_method3": "method1_fallback",
+      "actual_method3": "card_hit"
+    },
+    {
+      "id": "Q085",
+      "previous_method2": "method1_fallback",
+      "actual_method2": "method1_fallback",
+      "previous_method3": "method1_fallback",
+      "actual_method3": "card_hit"
+    },
+    {
+      "id": "Q087",
+      "previous_method2": "semantic_hit",
+      "actual_method2": "semantic_hit",
+      "previous_method3": "card_hit",
+      "actual_method3": "method1_fallback"
+    },
+    {
+      "id": "Q090",
+      "previous_method2": "method1_fallback",
+      "actual_method2": "method1_fallback",
+      "previous_method3": "method1_fallback",
+      "actual_method3": "card_hit"
+    },
+    {
+      "id": "Q091",
+      "previous_method2": "method1_fallback",
+      "actual_method2": "method1_fallback",
+      "previous_method3": "method1_fallback",
+      "actual_method3": "card_hit"
+    },
+    {
+      "id": "Q092",
+      "previous_method2": "method1_fallback",
+      "actual_method2": "method1_fallback",
+      "previous_method3": "method1_fallback",
+      "actual_method3": "card_hit"
+    },
+    {
+      "id": "Q097",
+      "previous_method2": "method1_fallback",
+      "actual_method2": "method1_fallback",
+      "previous_method3": "card_hit",
+      "actual_method3": "method1_fallback"
+    },
+    {
+      "id": "Q100",
+      "previous_method2": "method1_fallback",
+      "actual_method2": "method1_fallback",
+      "previous_method3": "method1_fallback",
+      "actual_method3": "card_hit"
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "phase": "Method 2 Phase 3",
+  "case_count": 16,
+  "passed_count": 16,
+  "failed_count": 0,
+  "unsupported_route": "method1_fallback",
+  "helper_contract_checks": [
+    true,
+    false
+  ],
+  "results": [
+    {
+      "id": "Q01",
+      "question": "What is the total onboard charge revenue across all completed voyages?",
+      "expected": "onboard_revenue",
+      "request": {
+        "route": "semantic_hit",
+        "metric": "onboard_revenue",
+        "filters": {
+          "status": "completed"
+        },
+        "group_by": [],
+        "sort": null,
+        "limit": null,
+        "confidence": 0.94,
+        "reason": "Matched approved recipe alias."
+      },
+      "passed": true
+    },
+    {
+      "id": "Q02",
+      "question": "Which ship generated the most onboard charge revenue, and how much did it generate?",
+      "expected": "onboard_revenue",
+      "request": {
+        "route": "semantic_hit",
+        "metric": "onboard_revenue",
+        "filters": {
+          "status": "completed"
+        },
+        "group_by": [],
+        "sort": "desc",
+        "limit": null,
+        "confidence": 0.94,
+        "reason": "Matched approved recipe alias."
+      },
+      "passed": true
+    },
+    {
+      "id": "Q03",
+      "question": "What was the total onboard charge revenue by product category?",
+      "expected": "onboard_revenue",
+      "request": {
+        "route": "semantic_hit",
+        "metric": "onboard_revenue",
+        "filters": {
+          "status": "completed"
+        },
+        "group_by": [
+          "category"
+        ],
+        "sort": null,
+        "limit": null,
+        "confidence": 0.94,
+        "reason": "Matched approved recipe alias."
+      },
+      "passed": true
+    },
+    {
+      "id": "Q04",
+      "question": "Which onboard outlet generated the most revenue, and how much did it generate?",
+      "expected": "outlet_revenue",
+      "request": {
+        "route": "semantic_hit",
+        "metric": "outlet_revenue",
+        "filters": {
+          "status": "completed"
+        },
+        "group_by": [],
+        "sort": "desc",
+        "limit": null,
+        "confidence": 0.94,
+        "reason": "Matched approved recipe alias."
+      },
+      "passed": true
+    },
+    {
+      "id": "Q05",
+      "question": "How many unique guests sailed on more than one completed voyage?",
+      "expected": "repeat_guest_count",
+      "request": {
+        "route": "semantic_hit",
+        "metric": "repeat_guest_count",
+        "filters": {
+          "status": "completed"
+        },
+        "group_by": [],
+        "sort": null,
+        "limit": null,
+        "confidence": 0.94,
+        "reason": "Matched approved recipe alias."
+      },
+      "passed": true
+    },
+    {
+      "id": "Q06",
+      "question": "What percentage of all reservations belonged to guests who sailed on more than one completed voyage?",
+      "expected": "returning_reservation_share",
+      "request": {
+        "route": "semantic_hit",
+        "metric": "returning_reservation_share",
+        "filters": {
+          "status": "completed"
+        },
+        "group_by": [],
+        "sort": null,
+        "limit": null,
+        "confidence": 0.9,
+        "reason": "Matched approved recipe alias."
+      },
+      "passed": true
+    },
+    {
+      "id": "Q07",
+      "question": "Which cabin class had the highest average charge-line amount, and what was the average?",
+      "expected": "average_charge_amount",
+      "request": {
+        "route": "semantic_hit",
+        "metric": "average_charge_amount",
+        "filters": {
+          "status": "completed"
+        },
+        "group_by": [],
+        "sort": "desc",
+        "limit": null,
+        "confidence": 0.9,
+        "reason": "Matched approved recipe alias."
+      },
+      "passed": true
+    },
+    {
+      "id": "Q08",
+      "question": "Which three completed voyages generated the most onboard charge revenue?",
+      "expected": "ship_voyage_revenue_ranking",
+      "request": {
+        "route": "semantic_hit",
+        "metric": "ship_voyage_revenue_ranking",
+        "filters": {
+          "status": "completed"
+        },
+        "group_by": [],
+        "sort": "desc",
+        "limit": 3,
+        "confidence": 0.9,
+        "reason": "Matched approved recipe alias."
+      },
+      "passed": true
+    },
+    {
+      "id": "Q09",
+      "question": "How many completed voyages did each ship have, with earliest and latest start dates?",
+      "expected": "completed_voyage_summary",
+      "request": {
+        "route": "semantic_hit",
+        "metric": "completed_voyage_summary",
+        "filters": {
+          "status": "completed"
+        },
+        "group_by": [
+          "ship"
+        ],
+        "sort": null,
+        "limit": null,
+        "confidence": 0.9,
+        "reason": "Matched approved recipe alias."
+      },
+      "passed": true
+    },
+    {
+      "id": "Q10",
+      "question": "For each ship, what was its onboard charge revenue by product category?",
+      "expected": "onboard_revenue",
+      "request": {
+        "route": "semantic_hit",
+        "metric": "onboard_revenue",
+        "filters": {
+          "status": "completed"
+        },
+        "group_by": [
+          "ship",
+          "category"
+        ],
+        "sort": null,
+        "limit": null,
+        "confidence": 0.94,
+        "reason": "Matched approved recipe alias."
+      },
+      "passed": true
+    },
+    {
+      "id": "C01",
+      "question": "Which ship had the highest average onboard revenue per reservation?",
+      "expected": "ship_revenue_per_reservation",
+      "request": {
+        "route": "semantic_hit",
+        "metric": "ship_revenue_per_reservation",
+        "filters": {
+          "status": "completed"
+        },
+        "group_by": [],
+        "sort": "desc",
+        "limit": null,
+        "confidence": 0.9,
+        "reason": "Matched approved recipe alias."
+      },
+      "passed": true
+    },
+    {
+      "id": "C02",
+      "question": "For each ship, what percentage of revenue came from each product category?",
+      "expected": "ship_category_revenue_share",
+      "request": {
+        "route": "semantic_hit",
+        "metric": "ship_category_revenue_share",
+        "filters": {
+          "status": "completed"
+        },
+        "group_by": [
+          "ship"
+        ],
+        "sort": null,
+        "limit": null,
+        "confidence": 0.9,
+        "reason": "Matched approved recipe alias."
+      },
+      "passed": true
+    },
+    {
+      "id": "C03",
+      "question": "Which three guests sailed on the most completed voyages and how much did each spend?",
+      "expected": "guest_voyage_spend_summary",
+      "request": {
+        "route": "semantic_hit",
+        "metric": "guest_voyage_spend_summary",
+        "filters": {
+          "status": "completed"
+        },
+        "group_by": [],
+        "sort": "desc",
+        "limit": 3,
+        "confidence": 0.9,
+        "reason": "Matched approved recipe alias."
+      },
+      "passed": true
+    },
+    {
+      "id": "C04",
+      "question": "For each loyalty tier, what was average spend and repeat percentage?",
+      "expected": "loyalty_tier_summary",
+      "request": {
+        "route": "semantic_hit",
+        "metric": "loyalty_tier_summary",
+        "filters": {
+          "status": "completed"
+        },
+        "group_by": [
+          "loyalty_tier"
+        ],
+        "sort": null,
+        "limit": null,
+        "confidence": 0.9,
+        "reason": "Matched approved recipe alias."
+      },
+      "passed": true
+    },
+    {
+      "id": "C05",
+      "question": "For each ship, which category generated the most and least revenue?",
+      "expected": "ship_category_extremes",
+      "request": {
+        "route": "semantic_hit",
+        "metric": "ship_category_extremes",
+        "filters": {
+          "status": "completed"
+        },
+        "group_by": [
+          "ship"
+        ],
+        "sort": "desc",
+        "limit": null,
+        "confidence": 0.9,
+        "reason": "Matched approved recipe alias."
+      },
+      "passed": true
+    },
+    {
+      "id": "F01",
+      "question": "How much revenue did Horizon make by category?",
+      "expected": "onboard_revenue",
+      "request": {
+        "route": "semantic_hit",
+        "metric": "onboard_revenue",
+        "filters": {
+          "status": "completed",
+          "ship": "Horizon"
+        },
+        "group_by": [
+          "category"
+        ],
+        "sort": null,
+        "limit": null,
+        "confidence": 0.94,
+        "reason": "Matched approved recipe alias."
+      },
+      "passed": true
+    }
+  ]
+}

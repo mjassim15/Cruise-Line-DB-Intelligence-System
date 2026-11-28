@@ -1,0 +1,976 @@
+{
+  "phase": "Method 2 Phase 2",
+  "database": "cruise_intelligence",
+  "verification": "Each approved recipe was executed in PostgreSQL and compared row-for-row with an independently written reference query.",
+  "recipe_count": 18,
+  "passed_count": 18,
+  "failed_count": 0,
+  "results": [
+    {
+      "key": "onboard_revenue",
+      "family": "Revenue",
+      "plain_english": "Add all onboard charge revenue.",
+      "example_question": "How much onboard revenue did we make by category?",
+      "passed": true,
+      "recipe_rows": [
+        {
+          "category": "Dining",
+          "revenue": "321790.37"
+        },
+        {
+          "category": "Activities",
+          "revenue": "206827.64"
+        },
+        {
+          "category": "Spa",
+          "revenue": "154512.25"
+        },
+        {
+          "category": "Retail",
+          "revenue": "122001.25"
+        },
+        {
+          "category": "Beverage",
+          "revenue": "77428.65"
+        }
+      ],
+      "reference_rows": [
+        {
+          "category": "Dining",
+          "revenue": "321790.37"
+        },
+        {
+          "category": "Activities",
+          "revenue": "206827.64"
+        },
+        {
+          "category": "Spa",
+          "revenue": "154512.25"
+        },
+        {
+          "category": "Retail",
+          "revenue": "122001.25"
+        },
+        {
+          "category": "Beverage",
+          "revenue": "77428.65"
+        }
+      ],
+      "recipe_sql": "SELECT p.category, ROUND(SUM(cl.line_amount), 2) AS revenue\n\n        FROM charge_lines cl JOIN products p ON p.product_id = cl.product_id\n\n        GROUP BY p.category ORDER BY revenue DESC, p.category",
+      "reference_sql": "SELECT category, ROUND(SUM(line_amount), 2) AS revenue\n\n        FROM (SELECT p.category, cl.line_amount FROM charge_lines cl\n\n        JOIN products p ON p.product_id = cl.product_id) x\n\n        GROUP BY category ORDER BY revenue DESC, category",
+      "error": null
+    },
+    {
+      "key": "outlet_revenue",
+      "family": "Revenue",
+      "plain_english": "Rank onboard outlets by revenue.",
+      "example_question": "Which onboard outlet made the most revenue?",
+      "passed": true,
+      "recipe_rows": [
+        {
+          "outlet_name": "Harbor Kitchen",
+          "revenue": "321790.37"
+        },
+        {
+          "outlet_name": "Voyager Experiences",
+          "revenue": "206827.64"
+        },
+        {
+          "outlet_name": "Swell Spa",
+          "revenue": "154512.25"
+        }
+      ],
+      "reference_rows": [
+        {
+          "outlet_name": "Harbor Kitchen",
+          "revenue": "321790.37"
+        },
+        {
+          "outlet_name": "Voyager Experiences",
+          "revenue": "206827.64"
+        },
+        {
+          "outlet_name": "Swell Spa",
+          "revenue": "154512.25"
+        }
+      ],
+      "recipe_sql": "SELECT o.outlet_name, ROUND(SUM(cl.line_amount), 2) AS revenue\n\n        FROM charge_lines cl JOIN products p ON p.product_id = cl.product_id\n\n        JOIN outlets o ON o.outlet_id = p.outlet_id\n\n        GROUP BY o.outlet_name ORDER BY revenue DESC, o.outlet_name LIMIT 3",
+      "reference_sql": "SELECT outlet_name, ROUND(SUM(line_amount), 2) AS revenue\n\n        FROM (SELECT o.outlet_name, cl.line_amount FROM charge_lines cl\n\n        JOIN products p ON p.product_id = cl.product_id\n\n        JOIN outlets o ON o.outlet_id = p.outlet_id) x\n\n        GROUP BY outlet_name ORDER BY revenue DESC, outlet_name LIMIT 3",
+      "error": null
+    },
+    {
+      "key": "repeat_guest_count",
+      "family": "Guests",
+      "plain_english": "Count guests who completed more than one voyage.",
+      "example_question": "How many guests sailed more than once?",
+      "passed": true,
+      "recipe_rows": [
+        {
+          "repeat_guests": "530"
+        }
+      ],
+      "reference_rows": [
+        {
+          "repeat_guests": "530"
+        }
+      ],
+      "recipe_sql": "SELECT COUNT(*) AS repeat_guests FROM (\n\n        SELECT r.guest_id FROM reservations r\n\n        GROUP BY r.guest_id HAVING COUNT(DISTINCT r.voyage_id) > 1) x",
+      "reference_sql": "SELECT COUNT(*) AS repeat_guests FROM (\n\n        SELECT guest_id, COUNT(*) AS voyages FROM reservations\n\n        GROUP BY guest_id) x WHERE voyages > 1",
+      "error": null
+    },
+    {
+      "key": "returning_reservation_share",
+      "family": "Guests",
+      "plain_english": "Calculate the reservation share from returning guests.",
+      "example_question": "What percentage of reservations came from returning guests?",
+      "passed": true,
+      "recipe_rows": [
+        {
+          "returning_reservation_pct": "47.08"
+        }
+      ],
+      "reference_rows": [
+        {
+          "returning_reservation_pct": "47.08"
+        }
+      ],
+      "recipe_sql": "WITH guest_counts AS (SELECT guest_id, COUNT(*) AS voyage_count\n\n        FROM reservations GROUP BY guest_id)\n\n        SELECT ROUND(100.0 * SUM(CASE WHEN voyage_count > 1 THEN voyage_count ELSE 0 END)\n\n        / NULLIF(SUM(voyage_count), 0), 2) AS returning_reservation_pct\n\n        FROM guest_counts",
+      "reference_sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE guest_id IN (\n\n        SELECT guest_id FROM reservations GROUP BY guest_id HAVING COUNT(*) > 1))\n\n        / COUNT(*), 2) AS returning_reservation_pct FROM reservations",
+      "error": null
+    },
+    {
+      "key": "average_charge_amount",
+      "family": "Revenue",
+      "plain_english": "Compare average charge-line amount by cabin class.",
+      "example_question": "Which cabin class has the highest average onboard charge?",
+      "passed": true,
+      "recipe_rows": [
+        {
+          "cabin_class": "Balcony",
+          "avg_charge": "34.18"
+        },
+        {
+          "cabin_class": "Oceanview",
+          "avg_charge": "29.24"
+        },
+        {
+          "cabin_class": "Interior",
+          "avg_charge": "25.44"
+        }
+      ],
+      "reference_rows": [
+        {
+          "cabin_class": "Balcony",
+          "avg_charge": "34.18"
+        },
+        {
+          "cabin_class": "Oceanview",
+          "avg_charge": "29.24"
+        },
+        {
+          "cabin_class": "Interior",
+          "avg_charge": "25.44"
+        }
+      ],
+      "recipe_sql": "SELECT c.cabin_class, ROUND(AVG(cl.line_amount), 2) AS avg_charge\n\n        FROM charge_lines cl JOIN reservations r ON r.reservation_id = cl.reservation_id\n\n        JOIN cabins c ON c.cabin_id = r.cabin_id\n\n        GROUP BY c.cabin_class ORDER BY avg_charge DESC, c.cabin_class",
+      "reference_sql": "SELECT cabin_class, ROUND(avg(line_amount), 2) AS avg_charge\n\n        FROM (SELECT c.cabin_class, cl.line_amount FROM charge_lines cl\n\n        JOIN reservations r ON r.reservation_id = cl.reservation_id\n\n        JOIN cabins c ON c.cabin_id = r.cabin_id) x\n\n        GROUP BY cabin_class ORDER BY avg_charge DESC, cabin_class",
+      "error": null
+    },
+    {
+      "key": "completed_voyage_summary",
+      "family": "Voyages",
+      "plain_english": "Count voyages and show their date range by ship.",
+      "example_question": "How many completed voyages did each ship run, and over what dates?",
+      "passed": true,
+      "recipe_rows": [
+        {
+          "ship_name": "Aurora",
+          "voyage_count": "4",
+          "first_start": "2025-01-06",
+          "last_start": "2026-03-02"
+        },
+        {
+          "ship_name": "Horizon",
+          "voyage_count": "4",
+          "first_start": "2025-02-17",
+          "last_start": "2026-04-20"
+        },
+        {
+          "ship_name": "Solstice",
+          "voyage_count": "4",
+          "first_start": "2025-04-07",
+          "last_start": "2026-06-01"
+        }
+      ],
+      "reference_rows": [
+        {
+          "ship_name": "Aurora",
+          "voyage_count": "4",
+          "first_start": "2025-01-06",
+          "last_start": "2026-03-02"
+        },
+        {
+          "ship_name": "Horizon",
+          "voyage_count": "4",
+          "first_start": "2025-02-17",
+          "last_start": "2026-04-20"
+        },
+        {
+          "ship_name": "Solstice",
+          "voyage_count": "4",
+          "first_start": "2025-04-07",
+          "last_start": "2026-06-01"
+        }
+      ],
+      "recipe_sql": "SELECT s.ship_name, COUNT(v.voyage_id) AS voyage_count,\n\n        MIN(v.start_date) AS first_start, MAX(v.start_date) AS last_start\n\n        FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n\n        WHERE v.status = 'completed' GROUP BY s.ship_name\n\n        ORDER BY s.ship_name",
+      "reference_sql": "SELECT ship_name, COUNT(*) AS voyage_count, MIN(start_date) AS first_start,\n\n        MAX(start_date) AS last_start FROM (SELECT s.ship_name, v.start_date\n\n        FROM voyages v JOIN ships s ON s.ship_id = v.ship_id\n\n        WHERE status = 'completed') x GROUP BY ship_name ORDER BY ship_name",
+      "error": null
+    },
+    {
+      "key": "ship_voyage_revenue_ranking",
+      "family": "Revenue",
+      "plain_english": "Rank voyages by onboard revenue.",
+      "example_question": "What are the top three voyages by onboard revenue?",
+      "passed": true,
+      "recipe_rows": [
+        {
+          "voyage_code": "VY-20250217-2",
+          "ship_name": "Horizon",
+          "revenue": "76855.57"
+        },
+        {
+          "voyage_code": "VY-20251124-2",
+          "ship_name": "Horizon",
+          "revenue": "75881.20"
+        },
+        {
+          "voyage_code": "VY-20260112-3",
+          "ship_name": "Solstice",
+          "revenue": "75123.46"
+        }
+      ],
+      "reference_rows": [
+        {
+          "voyage_code": "VY-20250217-2",
+          "ship_name": "Horizon",
+          "revenue": "76855.57"
+        },
+        {
+          "voyage_code": "VY-20251124-2",
+          "ship_name": "Horizon",
+          "revenue": "75881.20"
+        },
+        {
+          "voyage_code": "VY-20260112-3",
+          "ship_name": "Solstice",
+          "revenue": "75123.46"
+        }
+      ],
+      "recipe_sql": "SELECT v.voyage_code, s.ship_name, ROUND(SUM(cl.line_amount), 2) AS revenue\n\n        FROM charge_lines cl JOIN reservations r ON r.reservation_id = cl.reservation_id\n\n        JOIN voyages v ON v.voyage_id = r.voyage_id JOIN ships s ON s.ship_id = v.ship_id\n\n        GROUP BY v.voyage_code, s.ship_name ORDER BY revenue DESC, v.voyage_code LIMIT 3",
+      "reference_sql": "SELECT voyage_code, ship_name, ROUND(revenue, 2) AS revenue FROM (\n\n        SELECT v.voyage_code, s.ship_name, SUM(cl.line_amount) AS revenue\n\n        FROM charge_lines cl JOIN reservations r ON r.reservation_id = cl.reservation_id\n\n        JOIN voyages v ON v.voyage_id = r.voyage_id JOIN ships s ON s.ship_id = v.ship_id\n\n        GROUP BY v.voyage_code, s.ship_name) x ORDER BY revenue DESC, voyage_code LIMIT 3",
+      "error": null
+    },
+    {
+      "key": "ship_revenue_per_reservation",
+      "family": "Revenue",
+      "plain_english": "Show average onboard revenue per reservation by ship.",
+      "example_question": "Which ship has the highest onboard revenue per reservation?",
+      "passed": true,
+      "recipe_rows": [
+        {
+          "ship_name": "Horizon",
+          "reservations": "800",
+          "avg_revenue": "375.20"
+        },
+        {
+          "ship_name": "Solstice",
+          "reservations": "800",
+          "avg_revenue": "368.04"
+        },
+        {
+          "ship_name": "Aurora",
+          "reservations": "800",
+          "avg_revenue": "359.97"
+        }
+      ],
+      "reference_rows": [
+        {
+          "ship_name": "Horizon",
+          "reservations": "800",
+          "avg_revenue": "375.20"
+        },
+        {
+          "ship_name": "Solstice",
+          "reservations": "800",
+          "avg_revenue": "368.04"
+        },
+        {
+          "ship_name": "Aurora",
+          "reservations": "800",
+          "avg_revenue": "359.97"
+        }
+      ],
+      "recipe_sql": "WITH revenue AS (SELECT v.ship_id, SUM(cl.line_amount) AS revenue\n\n        FROM charge_lines cl JOIN reservations r ON r.reservation_id = cl.reservation_id\n\n        JOIN voyages v ON v.voyage_id = r.voyage_id GROUP BY v.ship_id),\n\n        res AS (SELECT v.ship_id, COUNT(*) AS reservations FROM reservations r\n\n        JOIN voyages v ON v.voyage_id = r.voyage_id GROUP BY v.ship_id)\n\n        SELECT s.ship_name, res.reservations, ROUND(revenue / res.reservations, 2) AS avg_revenue\n\n        FROM revenue JOIN res USING (ship_id) JOIN ships s USING (ship_id)\n\n        ORDER BY avg_revenue DESC, s.ship_name",
+      "reference_sql": "SELECT ship_name, reservations, ROUND(revenue / reservations, 2) AS avg_revenue\n\n        FROM (SELECT s.ship_name, s.ship_id, SUM(cl.line_amount) AS revenue,\n\n        COUNT(DISTINCT r.reservation_id) AS reservations\n\n        FROM charge_lines cl JOIN reservations r ON r.reservation_id = cl.reservation_id\n\n        JOIN voyages v ON v.voyage_id = r.voyage_id JOIN ships s ON s.ship_id = v.ship_id\n\n        GROUP BY s.ship_name, s.ship_id) x ORDER BY avg_revenue DESC, ship_name",
+      "error": null
+    },
+    {
+      "key": "ship_category_revenue_share",
+      "family": "Revenue",
+      "plain_english": "Show category revenue and its share within each ship.",
+      "example_question": "What percentage of each ship's revenue comes from each category?",
+      "passed": true,
+      "recipe_rows": [
+        {
+          "ship_name": "Aurora",
+          "category": "Dining",
+          "revenue": "103018.10",
+          "share_pct": "35.77"
+        },
+        {
+          "ship_name": "Aurora",
+          "category": "Activities",
+          "revenue": "65675.98",
+          "share_pct": "22.81"
+        },
+        {
+          "ship_name": "Aurora",
+          "category": "Spa",
+          "revenue": "47668.59",
+          "share_pct": "16.55"
+        },
+        {
+          "ship_name": "Aurora",
+          "category": "Retail",
+          "revenue": "46814.19",
+          "share_pct": "16.26"
+        },
+        {
+          "ship_name": "Aurora",
+          "category": "Beverage",
+          "revenue": "24798.84",
+          "share_pct": "8.61"
+        },
+        {
+          "ship_name": "Horizon",
+          "category": "Dining",
+          "revenue": "103966.22",
+          "share_pct": "34.64"
+        },
+        {
+          "ship_name": "Horizon",
+          "category": "Activities",
+          "revenue": "68628.70",
+          "share_pct": "22.86"
+        },
+        {
+          "ship_name": "Horizon",
+          "category": "Spa",
+          "revenue": "61280.92",
+          "share_pct": "20.42"
+        },
+        {
+          "ship_name": "Horizon",
+          "category": "Retail",
+          "revenue": "39789.86",
+          "share_pct": "13.26"
+        },
+        {
+          "ship_name": "Horizon",
+          "category": "Beverage",
+          "revenue": "26490.67",
+          "share_pct": "8.83"
+        },
+        {
+          "ship_name": "Solstice",
+          "category": "Dining",
+          "revenue": "114806.05",
+          "share_pct": "38.99"
+        },
+        {
+          "ship_name": "Solstice",
+          "category": "Activities",
+          "revenue": "72522.96",
+          "share_pct": "24.63"
+        },
+        {
+          "ship_name": "Solstice",
+          "category": "Spa",
+          "revenue": "45562.74",
+          "share_pct": "15.47"
+        },
+        {
+          "ship_name": "Solstice",
+          "category": "Retail",
+          "revenue": "35397.20",
+          "share_pct": "12.02"
+        },
+        {
+          "ship_name": "Solstice",
+          "category": "Beverage",
+          "revenue": "26139.14",
+          "share_pct": "8.88"
+        }
+      ],
+      "reference_rows": [
+        {
+          "ship_name": "Aurora",
+          "category": "Dining",
+          "revenue": "103018.10",
+          "share_pct": "35.77"
+        },
+        {
+          "ship_name": "Aurora",
+          "category": "Activities",
+          "revenue": "65675.98",
+          "share_pct": "22.81"
+        },
+        {
+          "ship_name": "Aurora",
+          "category": "Spa",
+          "revenue": "47668.59",
+          "share_pct": "16.55"
+        },
+        {
+          "ship_name": "Aurora",
+          "category": "Retail",
+          "revenue": "46814.19",
+          "share_pct": "16.26"
+        },
+        {
+          "ship_name": "Aurora",
+          "category": "Beverage",
+          "revenue": "24798.84",
+          "share_pct": "8.61"
+        },
+        {
+          "ship_name": "Horizon",
+          "category": "Dining",
+          "revenue": "103966.22",
+          "share_pct": "34.64"
+        },
+        {
+          "ship_name": "Horizon",
+          "category": "Activities",
+          "revenue": "68628.70",
+          "share_pct": "22.86"
+        },
+        {
+          "ship_name": "Horizon",
+          "category": "Spa",
+          "revenue": "61280.92",
+          "share_pct": "20.42"
+        },
+        {
+          "ship_name": "Horizon",
+          "category": "Retail",
+          "revenue": "39789.86",
+          "share_pct": "13.26"
+        },
+        {
+          "ship_name": "Horizon",
+          "category": "Beverage",
+          "revenue": "26490.67",
+          "share_pct": "8.83"
+        },
+        {
+          "ship_name": "Solstice",
+          "category": "Dining",
+          "revenue": "114806.05",
+          "share_pct": "38.99"
+        },
+        {
+          "ship_name": "Solstice",
+          "category": "Activities",
+          "revenue": "72522.96",
+          "share_pct": "24.63"
+        },
+        {
+          "ship_name": "Solstice",
+          "category": "Spa",
+          "revenue": "45562.74",
+          "share_pct": "15.47"
+        },
+        {
+          "ship_name": "Solstice",
+          "category": "Retail",
+          "revenue": "35397.20",
+          "share_pct": "12.02"
+        },
+        {
+          "ship_name": "Solstice",
+          "category": "Beverage",
+          "revenue": "26139.14",
+          "share_pct": "8.88"
+        }
+      ],
+      "recipe_sql": "WITH by_cat AS (SELECT s.ship_name, p.category, SUM(cl.line_amount) AS revenue\n\n        FROM charge_lines cl JOIN products p ON p.product_id = cl.product_id\n\n        JOIN outlets o ON o.outlet_id = p.outlet_id JOIN ships s ON s.ship_id = o.ship_id\n\n        GROUP BY s.ship_name, p.category), totals AS (SELECT ship_name, SUM(revenue) total\n\n        FROM by_cat GROUP BY ship_name) SELECT b.ship_name, b.category,\n\n        ROUND(b.revenue, 2) AS revenue, ROUND(100*b.revenue/t.total, 2) AS share_pct\n\n        FROM by_cat b JOIN totals t USING (ship_name) ORDER BY b.ship_name, revenue DESC",
+      "reference_sql": "SELECT ship_name, category, ROUND(revenue, 2) AS revenue, ROUND(100*revenue/ship_total, 2) AS share_pct\n\n        FROM (SELECT s.ship_name, p.category, SUM(cl.line_amount) revenue,\n\n        SUM(SUM(cl.line_amount)) OVER (PARTITION BY s.ship_name) ship_total\n\n        FROM charge_lines cl JOIN products p ON p.product_id = cl.product_id\n\n        JOIN outlets o ON o.outlet_id = p.outlet_id JOIN ships s ON s.ship_id = o.ship_id\n\n        GROUP BY s.ship_name, p.category) x ORDER BY ship_name, revenue DESC",
+      "error": null
+    },
+    {
+      "key": "guest_voyage_spend_summary",
+      "family": "Guests",
+      "plain_english": "Rank guests by completed voyages and total onboard spend.",
+      "example_question": "Which guests sailed most often, and how much did they spend?",
+      "passed": true,
+      "recipe_rows": [
+        {
+          "guest_id": "1657",
+          "guest_name": "Julian Cole",
+          "voyages": "4",
+          "spend": "1597.64"
+        },
+        {
+          "guest_id": "5",
+          "guest_name": "Theo Hart",
+          "voyages": "4",
+          "spend": "1476.91"
+        },
+        {
+          "guest_id": "1267",
+          "guest_name": "Caleb Lopez",
+          "voyages": "4",
+          "spend": "1451.71"
+        }
+      ],
+      "reference_rows": [
+        {
+          "guest_id": "1657",
+          "guest_name": "Julian Cole",
+          "voyages": "4",
+          "spend": "1597.64"
+        },
+        {
+          "guest_id": "5",
+          "guest_name": "Theo Hart",
+          "voyages": "4",
+          "spend": "1476.91"
+        },
+        {
+          "guest_id": "1267",
+          "guest_name": "Caleb Lopez",
+          "voyages": "4",
+          "spend": "1451.71"
+        }
+      ],
+      "recipe_sql": "SELECT g.guest_id, g.first_name || ' ' || g.last_name AS guest_name,\n\n        COUNT(DISTINCT r.voyage_id) AS voyages, ROUND(SUM(cl.line_amount), 2) AS spend\n\n        FROM guests g JOIN reservations r ON r.guest_id = g.guest_id\n\n        JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n\n        GROUP BY g.guest_id, guest_name ORDER BY voyages DESC, spend DESC, g.guest_id LIMIT 3",
+      "reference_sql": "SELECT guest_id, guest_name, voyages, ROUND(spend, 2) AS spend FROM (\n\n        SELECT g.guest_id, g.first_name || ' ' || g.last_name guest_name,\n\n        COUNT(DISTINCT r.voyage_id) voyages, SUM(cl.line_amount) spend\n\n        FROM guests g JOIN reservations r ON r.guest_id = g.guest_id\n\n        JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n\n        GROUP BY g.guest_id, guest_name) x ORDER BY voyages DESC, spend DESC, guest_id LIMIT 3",
+      "error": null
+    },
+    {
+      "key": "loyalty_tier_summary",
+      "family": "Guests",
+      "plain_english": "Compare spend and returning share by loyalty tier.",
+      "example_question": "How do spend and repeat behavior differ by loyalty tier?",
+      "passed": true,
+      "recipe_rows": [
+        {
+          "loyalty_tier": "Platinum",
+          "avg_spend": "614.88",
+          "repeat_pct": "39.36"
+        },
+        {
+          "loyalty_tier": "Gold",
+          "avg_spend": "510.58",
+          "repeat_pct": "25.55"
+        },
+        {
+          "loyalty_tier": "Silver",
+          "avg_spend": "500.68",
+          "repeat_pct": "30.35"
+        },
+        {
+          "loyalty_tier": "Blue",
+          "avg_spend": "463.49",
+          "repeat_pct": "29.26"
+        }
+      ],
+      "reference_rows": [
+        {
+          "loyalty_tier": "Platinum",
+          "avg_spend": "614.88",
+          "repeat_pct": "39.36"
+        },
+        {
+          "loyalty_tier": "Gold",
+          "avg_spend": "510.58",
+          "repeat_pct": "25.55"
+        },
+        {
+          "loyalty_tier": "Silver",
+          "avg_spend": "500.68",
+          "repeat_pct": "30.35"
+        },
+        {
+          "loyalty_tier": "Blue",
+          "avg_spend": "463.49",
+          "repeat_pct": "29.26"
+        }
+      ],
+      "recipe_sql": "WITH guest_stats AS (SELECT g.guest_id, g.loyalty_tier, COUNT(DISTINCT r.voyage_id) voyages,\n\n        SUM(cl.line_amount) spend FROM guests g JOIN reservations r ON r.guest_id = g.guest_id\n\n        JOIN charge_lines cl ON cl.reservation_id = r.reservation_id GROUP BY g.guest_id, g.loyalty_tier),\n\n        tier AS (SELECT loyalty_tier, AVG(spend) avg_spend,\n\n        100.0*AVG(CASE WHEN voyages > 1 THEN 1 ELSE 0 END) repeat_pct FROM guest_stats GROUP BY loyalty_tier)\n\n        SELECT loyalty_tier, ROUND(avg_spend, 2) avg_spend, ROUND(repeat_pct, 2) repeat_pct FROM tier\n\n        ORDER BY avg_spend DESC, loyalty_tier",
+      "reference_sql": "SELECT loyalty_tier, ROUND(AVG(spend), 2) avg_spend,\n\n        ROUND(100.0*AVG(CASE WHEN voyages > 1 THEN 1 ELSE 0 END), 2) repeat_pct\n\n        FROM (SELECT g.loyalty_tier, g.guest_id, COUNT(DISTINCT r.voyage_id) voyages,\n\n        SUM(cl.line_amount) spend FROM guests g JOIN reservations r ON r.guest_id = g.guest_id\n\n        JOIN charge_lines cl ON cl.reservation_id = r.reservation_id\n\n        GROUP BY g.loyalty_tier, g.guest_id) x GROUP BY loyalty_tier\n\n        ORDER BY avg_spend DESC, loyalty_tier",
+      "error": null
+    },
+    {
+      "key": "ship_category_extremes",
+      "family": "Revenue",
+      "plain_english": "Find each ship's highest and lowest revenue categories and the gap.",
+      "example_question": "For each ship, which category is highest, which is lowest, and what is the gap?",
+      "passed": true,
+      "recipe_rows": [
+        {
+          "ship_name": "Aurora",
+          "highest_category": "Dining",
+          "highest_revenue": "103018.10",
+          "lowest_category": "Beverage",
+          "lowest_revenue": "24798.84",
+          "gap": "78219.26"
+        },
+        {
+          "ship_name": "Horizon",
+          "highest_category": "Dining",
+          "highest_revenue": "103966.22",
+          "lowest_category": "Beverage",
+          "lowest_revenue": "26490.67",
+          "gap": "77475.55"
+        },
+        {
+          "ship_name": "Solstice",
+          "highest_category": "Dining",
+          "highest_revenue": "114806.05",
+          "lowest_category": "Beverage",
+          "lowest_revenue": "26139.14",
+          "gap": "88666.91"
+        }
+      ],
+      "reference_rows": [
+        {
+          "ship_name": "Aurora",
+          "highest_category": "Dining",
+          "highest_revenue": "103018.10",
+          "lowest_category": "Beverage",
+          "lowest_revenue": "24798.84",
+          "gap": "78219.26"
+        },
+        {
+          "ship_name": "Horizon",
+          "highest_category": "Dining",
+          "highest_revenue": "103966.22",
+          "lowest_category": "Beverage",
+          "lowest_revenue": "26490.67",
+          "gap": "77475.55"
+        },
+        {
+          "ship_name": "Solstice",
+          "highest_category": "Dining",
+          "highest_revenue": "114806.05",
+          "lowest_category": "Beverage",
+          "lowest_revenue": "26139.14",
+          "gap": "88666.91"
+        }
+      ],
+      "recipe_sql": "WITH cats AS (SELECT s.ship_name, p.category, SUM(cl.line_amount) revenue\n\n        FROM charge_lines cl JOIN products p ON p.product_id = cl.product_id\n\n        JOIN outlets o ON o.outlet_id = p.outlet_id JOIN ships s ON s.ship_id = o.ship_id\n\n        GROUP BY s.ship_name, p.category), ranked AS (SELECT *,\n\n        ROW_NUMBER() OVER (PARTITION BY ship_name ORDER BY revenue DESC, category) hi,\n\n        ROW_NUMBER() OVER (PARTITION BY ship_name ORDER BY revenue, category) lo FROM cats)\n\n        SELECT ship_name, MAX(category) FILTER (WHERE hi=1) highest_category,\n\n        ROUND(MAX(revenue) FILTER (WHERE hi=1), 2) highest_revenue,\n\n        MAX(category) FILTER (WHERE lo=1) lowest_category,\n\n        ROUND(MAX(revenue) FILTER (WHERE lo=1), 2) lowest_revenue,\n\n        ROUND(MAX(revenue) FILTER (WHERE hi=1)-MAX(revenue) FILTER (WHERE lo=1), 2) gap\n\n        FROM ranked GROUP BY ship_name ORDER BY ship_name",
+      "reference_sql": "SELECT ship_name, highest_category, ROUND(highest_revenue,2) highest_revenue,\n\n        lowest_category, ROUND(lowest_revenue,2) lowest_revenue,\n\n        ROUND(highest_revenue-lowest_revenue,2) gap FROM (SELECT ship_name,\n\n        (ARRAY_AGG(category ORDER BY revenue DESC, category))[1] highest_category,\n\n        MAX(revenue) highest_revenue, (ARRAY_AGG(category ORDER BY revenue, category))[1] lowest_category,\n\n        MIN(revenue) lowest_revenue FROM (SELECT s.ship_name,p.category,SUM(cl.line_amount) revenue\n\n        FROM charge_lines cl JOIN products p ON p.product_id=cl.product_id JOIN outlets o ON o.outlet_id=p.outlet_id\n\n        JOIN ships s ON s.ship_id=o.ship_id GROUP BY s.ship_name,p.category) z GROUP BY ship_name) q\n\n        ORDER BY ship_name",
+      "error": null
+    },
+    {
+      "key": "onboard_revenue_per_guest_day",
+      "family": "Leadership",
+      "plain_english": "Compare onboard revenue per guest day by ship.",
+      "example_question": "Which ship earns the most onboard revenue per guest day?",
+      "passed": true,
+      "recipe_rows": [
+        {
+          "ship_name": "Horizon",
+          "revenue_per_guest_day": "53.60"
+        },
+        {
+          "ship_name": "Solstice",
+          "revenue_per_guest_day": "52.58"
+        },
+        {
+          "ship_name": "Aurora",
+          "revenue_per_guest_day": "51.42"
+        }
+      ],
+      "reference_rows": [
+        {
+          "ship_name": "Horizon",
+          "revenue_per_guest_day": "53.60"
+        },
+        {
+          "ship_name": "Solstice",
+          "revenue_per_guest_day": "52.58"
+        },
+        {
+          "ship_name": "Aurora",
+          "revenue_per_guest_day": "51.42"
+        }
+      ],
+      "recipe_sql": "WITH revenue AS (SELECT v.ship_id, SUM(cl.line_amount) revenue\n\n        FROM charge_lines cl JOIN reservations r ON r.reservation_id=cl.reservation_id\n\n        JOIN voyages v ON v.voyage_id=r.voyage_id GROUP BY v.ship_id),\n\n        days AS (SELECT ship_id, AVG(end_date-start_date) voyage_days FROM voyages GROUP BY ship_id),\n\n        res AS (SELECT v.ship_id, COUNT(*) reservations FROM reservations r JOIN voyages v ON v.voyage_id=r.voyage_id GROUP BY v.ship_id)\n\n        SELECT s.ship_name, ROUND(revenue/(reservations*voyage_days),2) revenue_per_guest_day\n\n        FROM revenue JOIN days USING(ship_id) JOIN res USING(ship_id) JOIN ships s USING(ship_id)\n\n        ORDER BY revenue_per_guest_day DESC, s.ship_name",
+      "reference_sql": "SELECT ship_name, ROUND(revenue / NULLIF(reservations * voyage_days,0),2) revenue_per_guest_day\n\n        FROM (SELECT s.ship_name, SUM(cl.line_amount) revenue, COUNT(DISTINCT r.reservation_id) reservations,\n\n        AVG(DISTINCT v.end_date-v.start_date) voyage_days FROM charge_lines cl\n\n        JOIN reservations r ON r.reservation_id=cl.reservation_id JOIN voyages v ON v.voyage_id=r.voyage_id\n\n        JOIN ships s ON s.ship_id=v.ship_id GROUP BY s.ship_name) x\n\n        ORDER BY revenue_per_guest_day DESC, ship_name",
+      "error": null
+    },
+    {
+      "key": "booking_lead_time",
+      "family": "Leadership",
+      "plain_english": "Measure how many days before sailing guests book.",
+      "example_question": "How far in advance are guests booking on each ship?",
+      "passed": true,
+      "recipe_rows": [
+        {
+          "ship_name": "Horizon",
+          "avg_lead_days": "102.4",
+          "min_lead_days": "21",
+          "max_lead_days": "180"
+        },
+        {
+          "ship_name": "Aurora",
+          "avg_lead_days": "101.0",
+          "min_lead_days": "21",
+          "max_lead_days": "180"
+        },
+        {
+          "ship_name": "Solstice",
+          "avg_lead_days": "99.5",
+          "min_lead_days": "21",
+          "max_lead_days": "180"
+        }
+      ],
+      "reference_rows": [
+        {
+          "ship_name": "Horizon",
+          "avg_lead_days": "102.4",
+          "min_lead_days": "21",
+          "max_lead_days": "180"
+        },
+        {
+          "ship_name": "Aurora",
+          "avg_lead_days": "101.0",
+          "min_lead_days": "21",
+          "max_lead_days": "180"
+        },
+        {
+          "ship_name": "Solstice",
+          "avg_lead_days": "99.5",
+          "min_lead_days": "21",
+          "max_lead_days": "180"
+        }
+      ],
+      "recipe_sql": "SELECT s.ship_name, ROUND(AVG(v.start_date-r.booked_on),1) avg_lead_days,\n\n        MIN(v.start_date-r.booked_on) min_lead_days, MAX(v.start_date-r.booked_on) max_lead_days\n\n        FROM reservations r JOIN voyages v ON v.voyage_id=r.voyage_id JOIN ships s ON s.ship_id=v.ship_id\n\n        GROUP BY s.ship_name ORDER BY avg_lead_days DESC, s.ship_name",
+      "reference_sql": "SELECT ship_name, ROUND(AVG(lead_days),1) avg_lead_days, MIN(lead_days) min_lead_days, MAX(lead_days) max_lead_days\n\n        FROM (SELECT s.ship_name, v.start_date-r.booked_on lead_days FROM reservations r\n\n        JOIN voyages v ON v.voyage_id=r.voyage_id JOIN ships s ON s.ship_id=v.ship_id) x\n\n        GROUP BY ship_name ORDER BY avg_lead_days DESC, ship_name",
+      "error": null
+    },
+    {
+      "key": "guest_segment_value",
+      "family": "Leadership",
+      "plain_english": "Compare average spend by loyalty tier.",
+      "example_question": "Which loyalty tier spends the most per reservation?",
+      "passed": true,
+      "recipe_rows": [
+        {
+          "loyalty_tier": "Platinum",
+          "reservations": "133",
+          "spend_per_reservation": "434.57"
+        },
+        {
+          "loyalty_tier": "Gold",
+          "reservations": "408",
+          "spend_per_reservation": "396.70"
+        },
+        {
+          "loyalty_tier": "Silver",
+          "reservations": "695",
+          "spend_per_reservation": "370.29"
+        },
+        {
+          "loyalty_tier": "Blue",
+          "reservations": "1164",
+          "spend_per_reservation": "348.42"
+        }
+      ],
+      "reference_rows": [
+        {
+          "loyalty_tier": "Platinum",
+          "reservations": "133",
+          "spend_per_reservation": "434.57"
+        },
+        {
+          "loyalty_tier": "Gold",
+          "reservations": "408",
+          "spend_per_reservation": "396.70"
+        },
+        {
+          "loyalty_tier": "Silver",
+          "reservations": "695",
+          "spend_per_reservation": "370.29"
+        },
+        {
+          "loyalty_tier": "Blue",
+          "reservations": "1164",
+          "spend_per_reservation": "348.42"
+        }
+      ],
+      "recipe_sql": "SELECT g.loyalty_tier, COUNT(DISTINCT r.reservation_id) reservations,\n\n        ROUND(SUM(cl.line_amount)/COUNT(DISTINCT r.reservation_id),2) spend_per_reservation\n\n        FROM guests g JOIN reservations r ON r.guest_id=g.guest_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id\n\n        GROUP BY g.loyalty_tier ORDER BY spend_per_reservation DESC, g.loyalty_tier",
+      "reference_sql": "SELECT loyalty_tier, reservations, ROUND(spend/reservations,2) spend_per_reservation\n\n        FROM (SELECT g.loyalty_tier, COUNT(DISTINCT r.reservation_id) reservations, SUM(cl.line_amount) spend\n\n        FROM guests g JOIN reservations r ON r.guest_id=g.guest_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id\n\n        GROUP BY g.loyalty_tier) x ORDER BY spend_per_reservation DESC, loyalty_tier",
+      "error": null
+    },
+    {
+      "key": "port_call_spend_profile",
+      "family": "Leadership",
+      "plain_english": "Compare spend during port-call windows with other voyage time.",
+      "example_question": "How much onboard spending happens during port calls versus other times?",
+      "passed": true,
+      "recipe_rows": [
+        {
+          "period": "Other voyage time",
+          "charge_lines": "21379",
+          "revenue": "620963.98",
+          "avg_charge": "29.05"
+        },
+        {
+          "period": "During port call",
+          "charge_lines": "8786",
+          "revenue": "261596.18",
+          "avg_charge": "29.77"
+        }
+      ],
+      "reference_rows": [
+        {
+          "period": "Other voyage time",
+          "charge_lines": "21379",
+          "revenue": "620963.98",
+          "avg_charge": "29.05"
+        },
+        {
+          "period": "During port call",
+          "charge_lines": "8786",
+          "revenue": "261596.18",
+          "avg_charge": "29.77"
+        }
+      ],
+      "recipe_sql": "WITH tagged AS (SELECT CASE WHEN EXISTS (SELECT 1 FROM voyage_stops vs\n\n        JOIN reservations r ON r.voyage_id=vs.voyage_id WHERE r.reservation_id=cl.reservation_id\n\n        AND cl.charged_at BETWEEN vs.arrival_at AND vs.departure_at) THEN 'During port call' ELSE 'Other voyage time' END period,\n\n        cl.line_amount FROM charge_lines cl) SELECT period, COUNT(*) charge_lines, ROUND(SUM(line_amount),2) revenue,\n\n        ROUND(AVG(line_amount),2) avg_charge FROM tagged GROUP BY period ORDER BY period DESC",
+      "reference_sql": "SELECT period, COUNT(*) charge_lines, ROUND(SUM(line_amount),2) revenue, ROUND(AVG(line_amount),2) avg_charge\n\n        FROM (SELECT CASE WHEN EXISTS (SELECT 1 FROM voyage_stops vs WHERE vs.voyage_id=v.voyage_id\n\n        AND cl.charged_at >= vs.arrival_at AND cl.charged_at <= vs.departure_at)\n\n        THEN 'During port call' ELSE 'Other voyage time' END period, cl.line_amount FROM charge_lines cl\n\n        JOIN reservations r ON r.reservation_id=cl.reservation_id JOIN voyages v ON v.voyage_id=r.voyage_id) x\n\n        GROUP BY period ORDER BY period DESC",
+      "error": null
+    },
+    {
+      "key": "ship_age_performance",
+      "family": "Leadership",
+      "plain_english": "Compare ship age with total onboard revenue.",
+      "example_question": "How does onboard revenue compare with ship age?",
+      "passed": true,
+      "recipe_rows": [
+        {
+          "ship_name": "Horizon",
+          "age_years": "6",
+          "revenue": "300156.37"
+        },
+        {
+          "ship_name": "Solstice",
+          "age_years": "4",
+          "revenue": "294428.09"
+        },
+        {
+          "ship_name": "Aurora",
+          "age_years": "8",
+          "revenue": "287975.70"
+        }
+      ],
+      "reference_rows": [
+        {
+          "ship_name": "Horizon",
+          "age_years": "6",
+          "revenue": "300156.37"
+        },
+        {
+          "ship_name": "Solstice",
+          "age_years": "4",
+          "revenue": "294428.09"
+        },
+        {
+          "ship_name": "Aurora",
+          "age_years": "8",
+          "revenue": "287975.70"
+        }
+      ],
+      "recipe_sql": "SELECT s.ship_name, 2026-s.launched_year AS age_years, ROUND(SUM(cl.line_amount),2) revenue\n\n        FROM ships s JOIN voyages v ON v.ship_id=s.ship_id JOIN reservations r ON r.voyage_id=v.voyage_id\n\n        JOIN charge_lines cl ON cl.reservation_id=r.reservation_id GROUP BY s.ship_name,s.launched_year\n\n        ORDER BY revenue DESC, s.ship_name",
+      "reference_sql": "SELECT ship_name, age_years, ROUND(revenue,2) revenue FROM (SELECT s.ship_name,\n\n        2026-s.launched_year age_years, SUM(cl.line_amount) revenue FROM charge_lines cl\n\n        JOIN reservations r ON r.reservation_id=cl.reservation_id JOIN voyages v ON v.voyage_id=r.voyage_id\n\n        JOIN ships s ON s.ship_id=v.ship_id GROUP BY s.ship_name,s.launched_year) x\n\n        ORDER BY revenue DESC, ship_name",
+      "error": null
+    },
+    {
+      "key": "itinerary_port_performance",
+      "family": "Leadership",
+      "plain_english": "Rank ports by the onboard revenue of their visited voyages.",
+      "example_question": "Which ports appear on the highest-revenue itineraries?",
+      "passed": true,
+      "recipe_rows": [
+        {
+          "port_name": "Meridian Bay",
+          "region": "Sun Coast",
+          "voyages": "4",
+          "avg_voyage_revenue": "75039.09"
+        },
+        {
+          "port_name": "Mirage Cove",
+          "region": "Island Arc",
+          "voyages": "4",
+          "avg_voyage_revenue": "75039.09"
+        },
+        {
+          "port_name": "Solara Point",
+          "region": "Sun Coast",
+          "voyages": "4",
+          "avg_voyage_revenue": "75039.09"
+        },
+        {
+          "port_name": "Cape Ember",
+          "region": "Northern Passage",
+          "voyages": "4",
+          "avg_voyage_revenue": "73607.02"
+        },
+        {
+          "port_name": "Lumen Harbor",
+          "region": "Northern Passage",
+          "voyages": "4",
+          "avg_voyage_revenue": "73607.02"
+        }
+      ],
+      "reference_rows": [
+        {
+          "port_name": "Meridian Bay",
+          "region": "Sun Coast",
+          "voyages": "4",
+          "avg_voyage_revenue": "75039.09"
+        },
+        {
+          "port_name": "Mirage Cove",
+          "region": "Island Arc",
+          "voyages": "4",
+          "avg_voyage_revenue": "75039.09"
+        },
+        {
+          "port_name": "Solara Point",
+          "region": "Sun Coast",
+          "voyages": "4",
+          "avg_voyage_revenue": "75039.09"
+        },
+        {
+          "port_name": "Cape Ember",
+          "region": "Northern Passage",
+          "voyages": "4",
+          "avg_voyage_revenue": "73607.02"
+        },
+        {
+          "port_name": "Lumen Harbor",
+          "region": "Northern Passage",
+          "voyages": "4",
+          "avg_voyage_revenue": "73607.02"
+        }
+      ],
+      "recipe_sql": "SELECT p.port_name, p.region, COUNT(DISTINCT v.voyage_id) voyages,\n\n        ROUND(AVG(voyage_revenue),2) avg_voyage_revenue FROM voyage_stops vs\n\n        JOIN ports p ON p.port_id=vs.port_id JOIN voyages v ON v.voyage_id=vs.voyage_id\n\n        JOIN (SELECT r.voyage_id, SUM(cl.line_amount) voyage_revenue FROM reservations r\n\n        JOIN charge_lines cl ON cl.reservation_id=r.reservation_id GROUP BY r.voyage_id) rev\n\n        ON rev.voyage_id=v.voyage_id GROUP BY p.port_name,p.region\n\n        ORDER BY avg_voyage_revenue DESC,p.port_name LIMIT 5",
+      "reference_sql": "SELECT port_name, region, COUNT(*) voyages, ROUND(AVG(voyage_revenue),2) avg_voyage_revenue\n\n        FROM (SELECT p.port_name,p.region,v.voyage_id,SUM(cl.line_amount) voyage_revenue FROM voyage_stops vs\n\n        JOIN ports p ON p.port_id=vs.port_id JOIN voyages v ON v.voyage_id=vs.voyage_id\n\n        JOIN reservations r ON r.voyage_id=v.voyage_id JOIN charge_lines cl ON cl.reservation_id=r.reservation_id\n\n        GROUP BY p.port_name,p.region,v.voyage_id) x GROUP BY port_name,region\n\n        ORDER BY avg_voyage_revenue DESC,port_name LIMIT 5",
+      "error": null
+    }
+  ]
+}

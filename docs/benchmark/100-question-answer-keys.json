@@ -1,0 +1,2678 @@
+{
+  "status": "frozen",
+  "database": "synthetic cruise_intelligence snapshot",
+  "question_count": 100,
+  "keys": [
+    {
+      "id": "Q001",
+      "question": "What is total onboard revenue across all completed voyages?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT ROUND(SUM(line_amount), 2) AS total_onboard_revenue FROM facts",
+      "expected_columns": [
+        "total_onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "882560.16"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q002",
+      "question": "Show onboard revenue for each ship across all completed voyages.",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT ship_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY ship_name ORDER BY onboard_revenue DESC, ship_name ASC",
+      "expected_columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Horizon",
+          "300156.37"
+        ],
+        [
+          "Solstice",
+          "294428.09"
+        ],
+        [
+          "Aurora",
+          "287975.70"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q003",
+      "question": "Which ship generated the most onboard revenue, and how much?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT ship_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY ship_name ORDER BY onboard_revenue DESC, ship_name ASC LIMIT 1",
+      "expected_columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Horizon",
+          "300156.37"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q004",
+      "question": "Which ship generated the least onboard revenue, and how much?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT ship_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY ship_name ORDER BY onboard_revenue ASC, ship_name ASC LIMIT 1",
+      "expected_columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Aurora",
+          "287975.70"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q005",
+      "question": "How much onboard revenue did Aurora generate across all completed voyages?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Aurora'\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "287975.70"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q006",
+      "question": "How much onboard revenue did Horizon generate across all completed voyages?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Horizon'\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "300156.37"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q007",
+      "question": "How much onboard revenue did Solstice generate across all completed voyages?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Solstice'\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "294428.09"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q008",
+      "question": "Rank all ships by onboard revenue across all completed voyages, highest first.",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT ship_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY ship_name ORDER BY onboard_revenue DESC, ship_name ASC",
+      "expected_columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Horizon",
+          "300156.37"
+        ],
+        [
+          "Solstice",
+          "294428.09"
+        ],
+        [
+          "Aurora",
+          "287975.70"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q009",
+      "question": "Show total onboard revenue for Aurora, Horizon, and Solstice in alphabetical ship order.",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT ship_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY ship_name ORDER BY ship_name ASC",
+      "expected_columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Aurora",
+          "287975.70"
+        ],
+        [
+          "Horizon",
+          "300156.37"
+        ],
+        [
+          "Solstice",
+          "294428.09"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q010",
+      "question": "Which two ships generated the most onboard revenue across all completed voyages?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT ship_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY ship_name ORDER BY onboard_revenue DESC, ship_name ASC LIMIT 2",
+      "expected_columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Horizon",
+          "300156.37"
+        ],
+        [
+          "Solstice",
+          "294428.09"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q011",
+      "question": "Which ship ranked second in onboard revenue across all completed voyages?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT ship_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY ship_name ORDER BY onboard_revenue DESC, ship_name ASC OFFSET 1 LIMIT 1",
+      "expected_columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Solstice",
+          "294428.09"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q012",
+      "question": "Give the highest-revenue ship and the next-highest-revenue ship, with both totals.",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT ship_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY ship_name ORDER BY onboard_revenue DESC, ship_name ASC LIMIT 2",
+      "expected_columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Horizon",
+          "300156.37"
+        ],
+        [
+          "Solstice",
+          "294428.09"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q013",
+      "question": "Show total onboard revenue for each ship, highest first.",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT ship_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY ship_name ORDER BY onboard_revenue DESC, ship_name ASC",
+      "expected_columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Horizon",
+          "300156.37"
+        ],
+        [
+          "Solstice",
+          "294428.09"
+        ],
+        [
+          "Aurora",
+          "287975.70"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q014",
+      "question": "Show each ship's total onboard revenue and rank it from highest to lowest.",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT ship_name, ROUND(SUM(line_amount), 2) AS onboard_revenue, RANK() OVER (ORDER BY SUM(line_amount) DESC) AS revenue_rank FROM facts GROUP BY ship_name ORDER BY revenue_rank ASC, ship_name ASC",
+      "expected_columns": [
+        "ship_name",
+        "onboard_revenue",
+        "revenue_rank"
+      ],
+      "expected_rows": [
+        [
+          "Horizon",
+          "300156.37",
+          "1"
+        ],
+        [
+          "Solstice",
+          "294428.09",
+          "2"
+        ],
+        [
+          "Aurora",
+          "287975.70",
+          "3"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q015",
+      "question": "Between Aurora and Horizon, which ship generated more onboard revenue, and by how much?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT ship_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts WHERE ship_name IN ('Aurora','Horizon') GROUP BY ship_name ORDER BY onboard_revenue DESC, ship_name ASC",
+      "expected_columns": [
+        "ship_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Horizon",
+          "300156.37"
+        ],
+        [
+          "Aurora",
+          "287975.70"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q016",
+      "question": "Give the voyage code, ship name, and total revenue for the voyage with the highest revenue.",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT voyage_code, ship_name, ROUND(SUM(line_amount), 2) AS total_revenue FROM facts GROUP BY voyage_code, ship_name, end_date, voyage_id ORDER BY total_revenue DESC, end_date DESC, voyage_id DESC LIMIT 1",
+      "expected_columns": [
+        "voyage_code",
+        "ship_name",
+        "total_revenue"
+      ],
+      "expected_rows": [
+        [
+          "VY-20250217-2",
+          "Horizon",
+          "76855.57"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q017",
+      "question": "How much onboard revenue did Aurora generate on its most recent completed voyage?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Aurora'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 1\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "74687.30"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q018",
+      "question": "How much onboard revenue did Horizon generate on its most recent completed voyage?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Horizon'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 1\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "73460.80"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q019",
+      "question": "How much onboard revenue did Solstice generate on its most recent completed voyage?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Solstice'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 1\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "73506.77"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q020",
+      "question": "How much onboard revenue did Aurora generate across its last two completed voyages?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Aurora'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 2\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "145414.05"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q021",
+      "question": "How much onboard revenue did Horizon generate across its last two completed voyages?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Horizon'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 2\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "149342.00"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q022",
+      "question": "How much onboard revenue did Solstice generate across its last two completed voyages?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Solstice'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 2\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "148630.23"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q023",
+      "question": "How much onboard revenue did Aurora generate across its last three completed voyages?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Aurora'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "215399.57"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q024",
+      "question": "How much onboard revenue did Horizon generate across its last three completed voyages?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Horizon'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "223300.80"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q025",
+      "question": "How much onboard revenue did Solstice generate across its last three completed voyages?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Solstice'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "220953.09"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q026",
+      "question": "Show onboard revenue by voyage for Aurora's last three completed voyages in chronological order.",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Aurora'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT voyage_code, start_date, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY voyage_code, start_date ORDER BY start_date ASC, voyage_code ASC",
+      "expected_columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "VY-20250519-1",
+          "2025-05-19",
+          "69985.52"
+        ],
+        [
+          "VY-20251006-1",
+          "2025-10-06",
+          "70726.75"
+        ],
+        [
+          "VY-20260302-1",
+          "2026-03-02",
+          "74687.30"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q027",
+      "question": "Show onboard revenue by voyage for Horizon's last three completed voyages in chronological order.",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Horizon'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT voyage_code, start_date, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY voyage_code, start_date ORDER BY start_date ASC, voyage_code ASC",
+      "expected_columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "VY-20250707-2",
+          "2025-07-07",
+          "73958.80"
+        ],
+        [
+          "VY-20251124-2",
+          "2025-11-24",
+          "75881.20"
+        ],
+        [
+          "VY-20260420-2",
+          "2026-04-20",
+          "73460.80"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q028",
+      "question": "Show onboard revenue by voyage for Solstice's last three completed voyages in chronological order.",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Solstice'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT voyage_code, start_date, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY voyage_code, start_date ORDER BY start_date ASC, voyage_code ASC",
+      "expected_columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "VY-20250825-3",
+          "2025-08-25",
+          "72322.86"
+        ],
+        [
+          "VY-20260112-3",
+          "2026-01-12",
+          "75123.46"
+        ],
+        [
+          "VY-20260601-3",
+          "2026-06-01",
+          "73506.77"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q029",
+      "question": "Which of Aurora's last three completed voyages generated the most onboard revenue?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Aurora'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT voyage_code, start_date, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY voyage_code, start_date ORDER BY onboard_revenue DESC, start_date DESC, voyage_code DESC LIMIT 1",
+      "expected_columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "VY-20260302-1",
+          "2026-03-02",
+          "74687.30"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q030",
+      "question": "Which of Horizon's last three completed voyages generated the most onboard revenue?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Horizon'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT voyage_code, start_date, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY voyage_code, start_date ORDER BY onboard_revenue DESC, start_date DESC, voyage_code DESC LIMIT 1",
+      "expected_columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "VY-20251124-2",
+          "2025-11-24",
+          "75881.20"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q031",
+      "question": "Which of Solstice's last three completed voyages generated the most onboard revenue?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Solstice'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT voyage_code, start_date, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY voyage_code, start_date ORDER BY onboard_revenue DESC, start_date DESC, voyage_code DESC LIMIT 1",
+      "expected_columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "VY-20260112-3",
+          "2026-01-12",
+          "75123.46"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q032",
+      "question": "Show onboard revenue by voyage for Aurora's last four completed voyages in chronological order.",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Aurora'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 4\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT voyage_code, start_date, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY voyage_code, start_date ORDER BY start_date ASC, voyage_code ASC",
+      "expected_columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "VY-20250106-1",
+          "2025-01-06",
+          "72576.13"
+        ],
+        [
+          "VY-20250519-1",
+          "2025-05-19",
+          "69985.52"
+        ],
+        [
+          "VY-20251006-1",
+          "2025-10-06",
+          "70726.75"
+        ],
+        [
+          "VY-20260302-1",
+          "2026-03-02",
+          "74687.30"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q033",
+      "question": "Show onboard revenue by voyage for Horizon's last four completed voyages in chronological order.",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Horizon'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 4\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT voyage_code, start_date, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY voyage_code, start_date ORDER BY start_date ASC, voyage_code ASC",
+      "expected_columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "VY-20250217-2",
+          "2025-02-17",
+          "76855.57"
+        ],
+        [
+          "VY-20250707-2",
+          "2025-07-07",
+          "73958.80"
+        ],
+        [
+          "VY-20251124-2",
+          "2025-11-24",
+          "75881.20"
+        ],
+        [
+          "VY-20260420-2",
+          "2026-04-20",
+          "73460.80"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q034",
+      "question": "Show onboard revenue by voyage for Solstice's last four completed voyages in chronological order.",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Solstice'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 4\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT voyage_code, start_date, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY voyage_code, start_date ORDER BY start_date ASC, voyage_code ASC",
+      "expected_columns": [
+        "voyage_code",
+        "start_date",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "VY-20250407-3",
+          "2025-04-07",
+          "73475.00"
+        ],
+        [
+          "VY-20250825-3",
+          "2025-08-25",
+          "72322.86"
+        ],
+        [
+          "VY-20260112-3",
+          "2026-01-12",
+          "75123.46"
+        ],
+        [
+          "VY-20260601-3",
+          "2026-06-01",
+          "73506.77"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q035",
+      "question": "How much onboard revenue did Aurora generate on voyage VY-20260302-1?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Aurora' AND v.voyage_code='VY-20260302-1'\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "74687.30"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q036",
+      "question": "How much onboard revenue did Horizon generate on voyage VY-20260420-2?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Horizon' AND v.voyage_code='VY-20260420-2'\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "73460.80"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q037",
+      "question": "What is onboard revenue by product category across all completed voyages?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY category ORDER BY category ASC",
+      "expected_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Activities",
+          "206827.64"
+        ],
+        [
+          "Beverage",
+          "77428.65"
+        ],
+        [
+          "Dining",
+          "321790.37"
+        ],
+        [
+          "Retail",
+          "122001.25"
+        ],
+        [
+          "Spa",
+          "154512.25"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q038",
+      "question": "Which product category generated the most onboard revenue across all completed voyages?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY category ORDER BY onboard_revenue DESC, category ASC LIMIT 1",
+      "expected_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Dining",
+          "321790.37"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q039",
+      "question": "Which product category generated the least onboard revenue across all completed voyages?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY category ORDER BY onboard_revenue ASC, category ASC LIMIT 1",
+      "expected_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Beverage",
+          "77428.65"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q040",
+      "question": "How much Dining revenue was generated across all completed voyages?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts WHERE category='Dining'",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "321790.37"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q041",
+      "question": "How much Beverage revenue was generated across all completed voyages?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts WHERE category='Beverage'",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "77428.65"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q042",
+      "question": "How much Retail revenue was generated across all completed voyages?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts WHERE category='Retail'",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "122001.25"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q043",
+      "question": "How much Spa revenue was generated across all completed voyages?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts WHERE category='Spa'",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "154512.25"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q044",
+      "question": "How much Activities revenue was generated across all completed voyages?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts WHERE category='Activities'",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "206827.64"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q045",
+      "question": "Show Aurora's onboard revenue by product category across all completed voyages.",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Aurora'\n) SELECT category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY category ORDER BY category ASC",
+      "expected_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Activities",
+          "65675.98"
+        ],
+        [
+          "Beverage",
+          "24798.84"
+        ],
+        [
+          "Dining",
+          "103018.10"
+        ],
+        [
+          "Retail",
+          "46814.19"
+        ],
+        [
+          "Spa",
+          "47668.59"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q046",
+      "question": "Show Horizon's onboard revenue by product category across all completed voyages.",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Horizon'\n) SELECT category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY category ORDER BY category ASC",
+      "expected_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Activities",
+          "68628.70"
+        ],
+        [
+          "Beverage",
+          "26490.67"
+        ],
+        [
+          "Dining",
+          "103966.22"
+        ],
+        [
+          "Retail",
+          "39789.86"
+        ],
+        [
+          "Spa",
+          "61280.92"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q047",
+      "question": "Show Solstice's onboard revenue by product category across all completed voyages.",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Solstice'\n) SELECT category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY category ORDER BY category ASC",
+      "expected_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Activities",
+          "72522.96"
+        ],
+        [
+          "Beverage",
+          "26139.14"
+        ],
+        [
+          "Dining",
+          "114806.05"
+        ],
+        [
+          "Retail",
+          "35397.20"
+        ],
+        [
+          "Spa",
+          "45562.74"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q048",
+      "question": "For Aurora's last three completed voyages, which product category generated the most revenue?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Aurora'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY category ORDER BY onboard_revenue DESC, category ASC LIMIT 1",
+      "expected_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Dining",
+          "77152.94"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q049",
+      "question": "For Horizon's last three completed voyages, which product category generated the most revenue?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Horizon'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY category ORDER BY onboard_revenue DESC, category ASC LIMIT 1",
+      "expected_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Dining",
+          "77928.01"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q050",
+      "question": "For Solstice's last three completed voyages, which product category generated the most revenue?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Solstice'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY category ORDER BY onboard_revenue DESC, category ASC LIMIT 1",
+      "expected_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Dining",
+          "86216.39"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q051",
+      "question": "How much Dining revenue did Aurora generate across its last three completed voyages?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Aurora'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts WHERE category='Dining'",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "77152.94"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q052",
+      "question": "How much Beverage revenue did Horizon generate across its last three completed voyages?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Horizon'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts WHERE category='Beverage'",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "19926.86"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q053",
+      "question": "How much Spa revenue did Solstice generate across its last three completed voyages?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Solstice'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts WHERE category='Spa'",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "34502.07"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q054",
+      "question": "How much Activities revenue did Aurora generate on its most recent completed voyage?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Aurora'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 1\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts WHERE category='Activities'",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "16349.51"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q055",
+      "question": "How much Retail revenue did Horizon generate on its most recent completed voyage?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Horizon'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 1\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts WHERE category='Retail'",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "9398.63"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q056",
+      "question": "How much Dining revenue did Solstice generate across its last two completed voyages?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Solstice'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 2\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts WHERE category='Dining'",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "58167.13"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q057",
+      "question": "For Aurora's last four completed voyages, show onboard revenue by product category.",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Aurora'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 4\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY category ORDER BY category ASC",
+      "expected_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Activities",
+          "65675.98"
+        ],
+        [
+          "Beverage",
+          "24798.84"
+        ],
+        [
+          "Dining",
+          "103018.10"
+        ],
+        [
+          "Retail",
+          "46814.19"
+        ],
+        [
+          "Spa",
+          "47668.59"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q058",
+      "question": "For Horizon's last four completed voyages, show onboard revenue by product category.",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Horizon'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 4\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY category ORDER BY category ASC",
+      "expected_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Activities",
+          "68628.70"
+        ],
+        [
+          "Beverage",
+          "26490.67"
+        ],
+        [
+          "Dining",
+          "103966.22"
+        ],
+        [
+          "Retail",
+          "39789.86"
+        ],
+        [
+          "Spa",
+          "61280.92"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q059",
+      "question": "For each of Aurora's last three completed voyages, show onboard revenue by product category.",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Aurora'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT voyage_code, start_date, category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY voyage_code, start_date, category ORDER BY start_date ASC, voyage_code ASC, category ASC",
+      "expected_columns": [
+        "voyage_code",
+        "start_date",
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "VY-20250519-1",
+          "2025-05-19",
+          "Activities",
+          "16192.24"
+        ],
+        [
+          "VY-20250519-1",
+          "2025-05-19",
+          "Beverage",
+          "6047.55"
+        ],
+        [
+          "VY-20250519-1",
+          "2025-05-19",
+          "Dining",
+          "24427.95"
+        ],
+        [
+          "VY-20250519-1",
+          "2025-05-19",
+          "Retail",
+          "11749.10"
+        ],
+        [
+          "VY-20250519-1",
+          "2025-05-19",
+          "Spa",
+          "11568.68"
+        ],
+        [
+          "VY-20251006-1",
+          "2025-10-06",
+          "Activities",
+          "16324.91"
+        ],
+        [
+          "VY-20251006-1",
+          "2025-10-06",
+          "Beverage",
+          "6159.99"
+        ],
+        [
+          "VY-20251006-1",
+          "2025-10-06",
+          "Dining",
+          "25492.48"
+        ],
+        [
+          "VY-20251006-1",
+          "2025-10-06",
+          "Retail",
+          "11131.75"
+        ],
+        [
+          "VY-20251006-1",
+          "2025-10-06",
+          "Spa",
+          "11617.62"
+        ],
+        [
+          "VY-20260302-1",
+          "2026-03-02",
+          "Activities",
+          "16349.51"
+        ],
+        [
+          "VY-20260302-1",
+          "2026-03-02",
+          "Beverage",
+          "5992.04"
+        ],
+        [
+          "VY-20260302-1",
+          "2026-03-02",
+          "Dining",
+          "27232.51"
+        ],
+        [
+          "VY-20260302-1",
+          "2026-03-02",
+          "Retail",
+          "12083.52"
+        ],
+        [
+          "VY-20260302-1",
+          "2026-03-02",
+          "Spa",
+          "13029.72"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q060",
+      "question": "For each of Horizon's last three completed voyages, show onboard revenue by product category.",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Horizon'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT voyage_code, start_date, category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY voyage_code, start_date, category ORDER BY start_date ASC, voyage_code ASC, category ASC",
+      "expected_columns": [
+        "voyage_code",
+        "start_date",
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "VY-20250707-2",
+          "2025-07-07",
+          "Activities",
+          "16918.83"
+        ],
+        [
+          "VY-20250707-2",
+          "2025-07-07",
+          "Beverage",
+          "6444.69"
+        ],
+        [
+          "VY-20250707-2",
+          "2025-07-07",
+          "Dining",
+          "24869.01"
+        ],
+        [
+          "VY-20250707-2",
+          "2025-07-07",
+          "Retail",
+          "10456.61"
+        ],
+        [
+          "VY-20250707-2",
+          "2025-07-07",
+          "Spa",
+          "15269.66"
+        ],
+        [
+          "VY-20251124-2",
+          "2025-11-24",
+          "Activities",
+          "17083.86"
+        ],
+        [
+          "VY-20251124-2",
+          "2025-11-24",
+          "Beverage",
+          "6259.76"
+        ],
+        [
+          "VY-20251124-2",
+          "2025-11-24",
+          "Dining",
+          "27647.11"
+        ],
+        [
+          "VY-20251124-2",
+          "2025-11-24",
+          "Retail",
+          "9252.07"
+        ],
+        [
+          "VY-20251124-2",
+          "2025-11-24",
+          "Spa",
+          "15638.40"
+        ],
+        [
+          "VY-20260420-2",
+          "2026-04-20",
+          "Activities",
+          "16866.28"
+        ],
+        [
+          "VY-20260420-2",
+          "2026-04-20",
+          "Beverage",
+          "7222.41"
+        ],
+        [
+          "VY-20260420-2",
+          "2026-04-20",
+          "Dining",
+          "25411.89"
+        ],
+        [
+          "VY-20260420-2",
+          "2026-04-20",
+          "Retail",
+          "9398.63"
+        ],
+        [
+          "VY-20260420-2",
+          "2026-04-20",
+          "Spa",
+          "14561.59"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q061",
+      "question": "For each of Solstice's last three completed voyages, show onboard revenue by product category.",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Solstice'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT voyage_code, start_date, category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY voyage_code, start_date, category ORDER BY start_date ASC, voyage_code ASC, category ASC",
+      "expected_columns": [
+        "voyage_code",
+        "start_date",
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "VY-20250825-3",
+          "2025-08-25",
+          "Activities",
+          "18778.16"
+        ],
+        [
+          "VY-20250825-3",
+          "2025-08-25",
+          "Beverage",
+          "6497.76"
+        ],
+        [
+          "VY-20250825-3",
+          "2025-08-25",
+          "Dining",
+          "28049.26"
+        ],
+        [
+          "VY-20250825-3",
+          "2025-08-25",
+          "Retail",
+          "8874.57"
+        ],
+        [
+          "VY-20250825-3",
+          "2025-08-25",
+          "Spa",
+          "10123.11"
+        ],
+        [
+          "VY-20260112-3",
+          "2026-01-12",
+          "Activities",
+          "18513.89"
+        ],
+        [
+          "VY-20260112-3",
+          "2026-01-12",
+          "Beverage",
+          "6045.23"
+        ],
+        [
+          "VY-20260112-3",
+          "2026-01-12",
+          "Dining",
+          "29429.63"
+        ],
+        [
+          "VY-20260112-3",
+          "2026-01-12",
+          "Retail",
+          "8606.77"
+        ],
+        [
+          "VY-20260112-3",
+          "2026-01-12",
+          "Spa",
+          "12527.94"
+        ],
+        [
+          "VY-20260601-3",
+          "2026-06-01",
+          "Activities",
+          "17502.05"
+        ],
+        [
+          "VY-20260601-3",
+          "2026-06-01",
+          "Beverage",
+          "6492.08"
+        ],
+        [
+          "VY-20260601-3",
+          "2026-06-01",
+          "Dining",
+          "28737.50"
+        ],
+        [
+          "VY-20260601-3",
+          "2026-06-01",
+          "Retail",
+          "8924.12"
+        ],
+        [
+          "VY-20260601-3",
+          "2026-06-01",
+          "Spa",
+          "11851.02"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q062",
+      "question": "For each of Aurora's last two completed voyages, show Dining revenue by voyage in chronological order.",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Aurora'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 2\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT voyage_code, start_date, category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts WHERE category='Dining' GROUP BY voyage_code, start_date, category ORDER BY start_date ASC, voyage_code ASC, category ASC",
+      "expected_columns": [
+        "voyage_code",
+        "start_date",
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "VY-20251006-1",
+          "2025-10-06",
+          "Dining",
+          "25492.48"
+        ],
+        [
+          "VY-20260302-1",
+          "2026-03-02",
+          "Dining",
+          "27232.51"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q063",
+      "question": "For each of Horizon's last two completed voyages, show Beverage revenue by voyage in chronological order.",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Horizon'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 2\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT voyage_code, start_date, category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts WHERE category='Beverage' GROUP BY voyage_code, start_date, category ORDER BY start_date ASC, voyage_code ASC, category ASC",
+      "expected_columns": [
+        "voyage_code",
+        "start_date",
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "VY-20251124-2",
+          "2025-11-24",
+          "Beverage",
+          "6259.76"
+        ],
+        [
+          "VY-20260420-2",
+          "2026-04-20",
+          "Beverage",
+          "7222.41"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q064",
+      "question": "For each of Solstice's last two completed voyages, show Spa revenue by voyage in chronological order.",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Solstice'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 2\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT voyage_code, start_date, category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts WHERE category='Spa' GROUP BY voyage_code, start_date, category ORDER BY start_date ASC, voyage_code ASC, category ASC",
+      "expected_columns": [
+        "voyage_code",
+        "start_date",
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "VY-20260112-3",
+          "2026-01-12",
+          "Spa",
+          "12527.94"
+        ],
+        [
+          "VY-20260601-3",
+          "2026-06-01",
+          "Spa",
+          "11851.02"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q065",
+      "question": "On Aurora's most recent completed voyage, show onboard revenue by product category.",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Aurora'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 1\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY category ORDER BY category ASC",
+      "expected_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Activities",
+          "16349.51"
+        ],
+        [
+          "Beverage",
+          "5992.04"
+        ],
+        [
+          "Dining",
+          "27232.51"
+        ],
+        [
+          "Retail",
+          "12083.52"
+        ],
+        [
+          "Spa",
+          "13029.72"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q066",
+      "question": "On Horizon's most recent completed voyage, show onboard revenue by product category.",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Horizon'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 1\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY category ORDER BY category ASC",
+      "expected_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Activities",
+          "16866.28"
+        ],
+        [
+          "Beverage",
+          "7222.41"
+        ],
+        [
+          "Dining",
+          "25411.89"
+        ],
+        [
+          "Retail",
+          "9398.63"
+        ],
+        [
+          "Spa",
+          "14561.59"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q067",
+      "question": "On Solstice's most recent completed voyage, show onboard revenue by product category.",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Solstice'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 1\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY category ORDER BY category ASC",
+      "expected_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Activities",
+          "17502.05"
+        ],
+        [
+          "Beverage",
+          "6492.08"
+        ],
+        [
+          "Dining",
+          "28737.50"
+        ],
+        [
+          "Retail",
+          "8924.12"
+        ],
+        [
+          "Spa",
+          "11851.02"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q068",
+      "question": "Which category generated the most revenue on Aurora voyage VY-20260302-1?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Aurora' AND v.voyage_code='VY-20260302-1'\n) SELECT category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY category ORDER BY onboard_revenue DESC, category ASC LIMIT 1",
+      "expected_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Dining",
+          "27232.51"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q069",
+      "question": "Which category generated the most revenue on Horizon voyage VY-20260420-2?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Horizon' AND v.voyage_code='VY-20260420-2'\n) SELECT category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY category ORDER BY onboard_revenue DESC, category ASC LIMIT 1",
+      "expected_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Dining",
+          "25411.89"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q070",
+      "question": "Which category generated the most revenue on Solstice voyage VY-20260601-3?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Solstice' AND v.voyage_code='VY-20260601-3'\n) SELECT category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY category ORDER BY onboard_revenue DESC, category ASC LIMIT 1",
+      "expected_columns": [
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Dining",
+          "28737.50"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q071",
+      "question": "How much Dining revenue did Aurora generate on voyage VY-20260302-1?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Aurora' AND v.voyage_code='VY-20260302-1'\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts WHERE category='Dining'",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "27232.51"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q072",
+      "question": "How much Beverage revenue did Horizon generate on voyage VY-20260420-2?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Horizon' AND v.voyage_code='VY-20260420-2'\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts WHERE category='Beverage'",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "7222.41"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q073",
+      "question": "How much Spa revenue did Solstice generate on voyage VY-20260601-3?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Solstice' AND v.voyage_code='VY-20260601-3'\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts WHERE category='Spa'",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "11851.02"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q074",
+      "question": "For each of Aurora's last four completed voyages, show onboard revenue by product category.",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Aurora'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 4\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT voyage_code, start_date, category, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY voyage_code, start_date, category ORDER BY start_date ASC, voyage_code ASC, category ASC",
+      "expected_columns": [
+        "voyage_code",
+        "start_date",
+        "category",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "VY-20250106-1",
+          "2025-01-06",
+          "Activities",
+          "16809.32"
+        ],
+        [
+          "VY-20250106-1",
+          "2025-01-06",
+          "Beverage",
+          "6599.26"
+        ],
+        [
+          "VY-20250106-1",
+          "2025-01-06",
+          "Dining",
+          "25865.16"
+        ],
+        [
+          "VY-20250106-1",
+          "2025-01-06",
+          "Retail",
+          "11849.82"
+        ],
+        [
+          "VY-20250106-1",
+          "2025-01-06",
+          "Spa",
+          "11452.57"
+        ],
+        [
+          "VY-20250519-1",
+          "2025-05-19",
+          "Activities",
+          "16192.24"
+        ],
+        [
+          "VY-20250519-1",
+          "2025-05-19",
+          "Beverage",
+          "6047.55"
+        ],
+        [
+          "VY-20250519-1",
+          "2025-05-19",
+          "Dining",
+          "24427.95"
+        ],
+        [
+          "VY-20250519-1",
+          "2025-05-19",
+          "Retail",
+          "11749.10"
+        ],
+        [
+          "VY-20250519-1",
+          "2025-05-19",
+          "Spa",
+          "11568.68"
+        ],
+        [
+          "VY-20251006-1",
+          "2025-10-06",
+          "Activities",
+          "16324.91"
+        ],
+        [
+          "VY-20251006-1",
+          "2025-10-06",
+          "Beverage",
+          "6159.99"
+        ],
+        [
+          "VY-20251006-1",
+          "2025-10-06",
+          "Dining",
+          "25492.48"
+        ],
+        [
+          "VY-20251006-1",
+          "2025-10-06",
+          "Retail",
+          "11131.75"
+        ],
+        [
+          "VY-20251006-1",
+          "2025-10-06",
+          "Spa",
+          "11617.62"
+        ],
+        [
+          "VY-20260302-1",
+          "2026-03-02",
+          "Activities",
+          "16349.51"
+        ],
+        [
+          "VY-20260302-1",
+          "2026-03-02",
+          "Beverage",
+          "5992.04"
+        ],
+        [
+          "VY-20260302-1",
+          "2026-03-02",
+          "Dining",
+          "27232.51"
+        ],
+        [
+          "VY-20260302-1",
+          "2026-03-02",
+          "Retail",
+          "12083.52"
+        ],
+        [
+          "VY-20260302-1",
+          "2026-03-02",
+          "Spa",
+          "13029.72"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q075",
+      "question": "What was average onboard revenue per reservation for each ship?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT ship_name, ROUND(SUM(line_amount)/COUNT(DISTINCT reservation_id), 2) AS average_onboard_revenue_per_reservation FROM facts GROUP BY ship_name ORDER BY ship_name ASC",
+      "expected_columns": [
+        "ship_name",
+        "average_onboard_revenue_per_reservation"
+      ],
+      "expected_rows": [
+        [
+          "Aurora",
+          "359.97"
+        ],
+        [
+          "Horizon",
+          "375.20"
+        ],
+        [
+          "Solstice",
+          "368.04"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q076",
+      "question": "Which ship had the highest average onboard revenue per reservation?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT ship_name, ROUND(SUM(line_amount)/COUNT(DISTINCT reservation_id), 2) AS average_onboard_revenue_per_reservation FROM facts GROUP BY ship_name ORDER BY average_onboard_revenue_per_reservation DESC, ship_name ASC LIMIT 1",
+      "expected_columns": [
+        "ship_name",
+        "average_onboard_revenue_per_reservation"
+      ],
+      "expected_rows": [
+        [
+          "Horizon",
+          "375.20"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q077",
+      "question": "Which ship had the lowest average onboard revenue per reservation?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT ship_name, ROUND(SUM(line_amount)/COUNT(DISTINCT reservation_id), 2) AS average_onboard_revenue_per_reservation FROM facts GROUP BY ship_name ORDER BY average_onboard_revenue_per_reservation ASC, ship_name ASC LIMIT 1",
+      "expected_columns": [
+        "ship_name",
+        "average_onboard_revenue_per_reservation"
+      ],
+      "expected_rows": [
+        [
+          "Aurora",
+          "359.97"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q078",
+      "question": "What was Aurora's average onboard revenue per reservation across all completed voyages?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Aurora'\n) SELECT ROUND(SUM(line_amount)/COUNT(DISTINCT reservation_id), 2) AS average_onboard_revenue_per_reservation FROM facts",
+      "expected_columns": [
+        "average_onboard_revenue_per_reservation"
+      ],
+      "expected_rows": [
+        [
+          "359.97"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q079",
+      "question": "What was Horizon's average onboard revenue per reservation across all completed voyages?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Horizon'\n) SELECT ROUND(SUM(line_amount)/COUNT(DISTINCT reservation_id), 2) AS average_onboard_revenue_per_reservation FROM facts",
+      "expected_columns": [
+        "average_onboard_revenue_per_reservation"
+      ],
+      "expected_rows": [
+        [
+          "375.20"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q080",
+      "question": "What was Solstice's average onboard revenue per reservation across all completed voyages?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Solstice'\n) SELECT ROUND(SUM(line_amount)/COUNT(DISTINCT reservation_id), 2) AS average_onboard_revenue_per_reservation FROM facts",
+      "expected_columns": [
+        "average_onboard_revenue_per_reservation"
+      ],
+      "expected_rows": [
+        [
+          "368.04"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q081",
+      "question": "What was Aurora's average onboard revenue per reservation across its last three completed voyages?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Aurora'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT ROUND(SUM(line_amount)/COUNT(DISTINCT reservation_id), 2) AS average_onboard_revenue_per_reservation FROM facts",
+      "expected_columns": [
+        "average_onboard_revenue_per_reservation"
+      ],
+      "expected_rows": [
+        [
+          "359.00"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q082",
+      "question": "What was Horizon's average onboard revenue per reservation across its last three completed voyages?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Horizon'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT ROUND(SUM(line_amount)/COUNT(DISTINCT reservation_id), 2) AS average_onboard_revenue_per_reservation FROM facts",
+      "expected_columns": [
+        "average_onboard_revenue_per_reservation"
+      ],
+      "expected_rows": [
+        [
+          "372.17"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q083",
+      "question": "What was Solstice's average onboard revenue per reservation across its last three completed voyages?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Solstice'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT ROUND(SUM(line_amount)/COUNT(DISTINCT reservation_id), 2) AS average_onboard_revenue_per_reservation FROM facts",
+      "expected_columns": [
+        "average_onboard_revenue_per_reservation"
+      ],
+      "expected_rows": [
+        [
+          "368.26"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q084",
+      "question": "What was average onboard revenue per reservation on Aurora's most recent completed voyage?",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Aurora'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 1\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT ROUND(SUM(line_amount)/COUNT(DISTINCT reservation_id), 2) AS average_onboard_revenue_per_reservation FROM facts",
+      "expected_columns": [
+        "average_onboard_revenue_per_reservation"
+      ],
+      "expected_rows": [
+        [
+          "373.44"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q085",
+      "question": "Compare onboard revenue per reservation across Aurora's last three completed voyages in chronological order.",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Aurora'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT voyage_code, start_date, ROUND(SUM(line_amount)/COUNT(DISTINCT reservation_id), 2) AS average_onboard_revenue_per_reservation FROM facts GROUP BY voyage_code, start_date ORDER BY start_date ASC, voyage_code ASC",
+      "expected_columns": [
+        "voyage_code",
+        "start_date",
+        "average_onboard_revenue_per_reservation"
+      ],
+      "expected_rows": [
+        [
+          "VY-20250519-1",
+          "2025-05-19",
+          "349.93"
+        ],
+        [
+          "VY-20251006-1",
+          "2025-10-06",
+          "353.63"
+        ],
+        [
+          "VY-20260302-1",
+          "2026-03-02",
+          "373.44"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q086",
+      "question": "How many unique guests sailed on more than one completed voyage?",
+      "reference_sql": "WITH completed_reservations AS (\n    SELECT r.guest_id, r.voyage_id FROM reservations r JOIN voyages v ON v.voyage_id=r.voyage_id WHERE v.status='completed'\n)\nSELECT COUNT(*) AS repeat_guest_count FROM (\n    SELECT guest_id FROM completed_reservations GROUP BY guest_id HAVING COUNT(DISTINCT voyage_id)>1\n) repeated",
+      "expected_columns": [
+        "repeat_guest_count"
+      ],
+      "expected_rows": [
+        [
+          "530"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q087",
+      "question": "Which onboard outlet generated the most revenue across all completed voyages, and how much?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT outlet_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY outlet_name ORDER BY onboard_revenue DESC, outlet_name ASC LIMIT 1",
+      "expected_columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Harbor Kitchen",
+          "321790.37"
+        ]
+      ],
+      "method2_expected_route": "semantic_hit",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q088",
+      "question": "Which onboard outlet generated the least revenue across all completed voyages, and how much?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT outlet_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY outlet_name ORDER BY onboard_revenue ASC, outlet_name ASC LIMIT 1",
+      "expected_columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Blue Current Bar",
+          "77428.65"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q089",
+      "question": "Rank all onboard outlets by revenue across all completed voyages, highest first.",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT outlet_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY outlet_name ORDER BY onboard_revenue DESC, outlet_name ASC",
+      "expected_columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Harbor Kitchen",
+          "321790.37"
+        ],
+        [
+          "Voyager Experiences",
+          "206827.64"
+        ],
+        [
+          "Swell Spa",
+          "154512.25"
+        ],
+        [
+          "Compass Retail",
+          "122001.25"
+        ],
+        [
+          "Blue Current Bar",
+          "77428.65"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q090",
+      "question": "Show Aurora's onboard outlets by revenue across all completed voyages.",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Aurora'\n) SELECT outlet_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY outlet_name ORDER BY onboard_revenue DESC, outlet_name ASC",
+      "expected_columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Harbor Kitchen",
+          "103018.10"
+        ],
+        [
+          "Voyager Experiences",
+          "65675.98"
+        ],
+        [
+          "Swell Spa",
+          "47668.59"
+        ],
+        [
+          "Compass Retail",
+          "46814.19"
+        ],
+        [
+          "Blue Current Bar",
+          "24798.84"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q091",
+      "question": "Show Horizon's onboard outlets by revenue across all completed voyages.",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Horizon'\n) SELECT outlet_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY outlet_name ORDER BY onboard_revenue DESC, outlet_name ASC",
+      "expected_columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Harbor Kitchen",
+          "103966.22"
+        ],
+        [
+          "Voyager Experiences",
+          "68628.70"
+        ],
+        [
+          "Swell Spa",
+          "61280.92"
+        ],
+        [
+          "Compass Retail",
+          "39789.86"
+        ],
+        [
+          "Blue Current Bar",
+          "26490.67"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q092",
+      "question": "Show Solstice's onboard outlets by revenue across all completed voyages.",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Solstice'\n) SELECT outlet_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY outlet_name ORDER BY onboard_revenue DESC, outlet_name ASC",
+      "expected_columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Harbor Kitchen",
+          "114806.05"
+        ],
+        [
+          "Voyager Experiences",
+          "72522.96"
+        ],
+        [
+          "Swell Spa",
+          "45562.74"
+        ],
+        [
+          "Compass Retail",
+          "35397.20"
+        ],
+        [
+          "Blue Current Bar",
+          "26139.14"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q093",
+      "question": "Rank Aurora's onboard outlets by revenue across its last three completed voyages.",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Aurora'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT outlet_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY outlet_name ORDER BY onboard_revenue DESC, outlet_name ASC",
+      "expected_columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Harbor Kitchen",
+          "77152.94"
+        ],
+        [
+          "Voyager Experiences",
+          "48866.66"
+        ],
+        [
+          "Swell Spa",
+          "36216.02"
+        ],
+        [
+          "Compass Retail",
+          "34964.37"
+        ],
+        [
+          "Blue Current Bar",
+          "18199.58"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q094",
+      "question": "Rank Horizon's onboard outlets by revenue across its last three completed voyages.",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Horizon'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT outlet_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY outlet_name ORDER BY onboard_revenue DESC, outlet_name ASC",
+      "expected_columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Harbor Kitchen",
+          "77928.01"
+        ],
+        [
+          "Voyager Experiences",
+          "50868.97"
+        ],
+        [
+          "Swell Spa",
+          "45469.65"
+        ],
+        [
+          "Compass Retail",
+          "29107.31"
+        ],
+        [
+          "Blue Current Bar",
+          "19926.86"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q095",
+      "question": "Rank Solstice's onboard outlets by revenue across its last three completed voyages.",
+      "reference_sql": "WITH selected_voyages AS (\n    SELECT v.voyage_id\n    FROM voyages v JOIN ships s ON s.ship_id=v.ship_id\n    WHERE v.status='completed' AND s.ship_name='Solstice'\n    ORDER BY v.end_date DESC, v.voyage_id DESC\n    LIMIT 3\n), facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.voyage_id IN (SELECT voyage_id FROM selected_voyages)\n) SELECT outlet_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY outlet_name ORDER BY onboard_revenue DESC, outlet_name ASC",
+      "expected_columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Harbor Kitchen",
+          "86216.39"
+        ],
+        [
+          "Voyager Experiences",
+          "54794.10"
+        ],
+        [
+          "Swell Spa",
+          "34502.07"
+        ],
+        [
+          "Compass Retail",
+          "26405.46"
+        ],
+        [
+          "Blue Current Bar",
+          "19035.07"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q096",
+      "question": "Which outlet generated the most revenue on Aurora voyage VY-20260302-1?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Aurora' AND v.voyage_code='VY-20260302-1'\n) SELECT outlet_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY outlet_name ORDER BY onboard_revenue DESC, outlet_name ASC LIMIT 1",
+      "expected_columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Harbor Kitchen",
+          "27232.51"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q097",
+      "question": "Which outlet generated the most revenue on Horizon voyage VY-20260420-2?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Horizon' AND v.voyage_code='VY-20260420-2'\n) SELECT outlet_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY outlet_name ORDER BY onboard_revenue DESC, outlet_name ASC LIMIT 1",
+      "expected_columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Harbor Kitchen",
+          "25411.89"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q098",
+      "question": "Which outlet generated the most revenue on Solstice voyage VY-20260601-3?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed' AND s.ship_name='Solstice' AND v.voyage_code='VY-20260601-3'\n) SELECT outlet_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY outlet_name ORDER BY onboard_revenue DESC, outlet_name ASC LIMIT 1",
+      "expected_columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Harbor Kitchen",
+          "28737.50"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q099",
+      "question": "How much revenue did Harbor Kitchen generate across all completed voyages?",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts WHERE outlet_name='Harbor Kitchen'",
+      "expected_columns": [
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "321790.37"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "method1_fallback",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    },
+    {
+      "id": "Q100",
+      "question": "Show the top three onboard outlets by revenue across all completed voyages.",
+      "reference_sql": "WITH facts AS (\n    SELECT s.ship_name, v.voyage_id, v.voyage_code, v.start_date, v.end_date,\n           r.reservation_id, r.guest_id, cl.line_amount, p.category, o.outlet_name\n    FROM charge_lines cl\n    JOIN reservations r ON r.reservation_id=cl.reservation_id\n    JOIN voyages v ON v.voyage_id=r.voyage_id\n    JOIN ships s ON s.ship_id=v.ship_id\n    JOIN products p ON p.product_id=cl.product_id\n    JOIN outlets o ON o.outlet_id=p.outlet_id\n    WHERE v.status='completed'\n) SELECT outlet_name, ROUND(SUM(line_amount), 2) AS onboard_revenue FROM facts GROUP BY outlet_name ORDER BY onboard_revenue DESC, outlet_name ASC LIMIT 3",
+      "expected_columns": [
+        "outlet_name",
+        "onboard_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Harbor Kitchen",
+          "321790.37"
+        ],
+        [
+          "Voyager Experiences",
+          "206827.64"
+        ],
+        [
+          "Swell Spa",
+          "154512.25"
+        ]
+      ],
+      "method2_expected_route": "method1_fallback",
+      "method3_expected_route": "card_hit",
+      "method2_route_label_source": "active-registry validation",
+      "method3_route_label_source": "local MiniLM retrieval audit on final wording"
+    }
+  ]
+}
